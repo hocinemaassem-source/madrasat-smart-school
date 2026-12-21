@@ -7,6 +7,7 @@ import { db } from './services/db';
 import { packManager } from './services/packManager';
 import { voiceGuide } from './services/voiceGuide';
 import { exitLock } from './services/exitLock';
+import { checkRemoteControl, getPersistedLockState } from './services/remoteControl';
 
 import ProfileSelectionScreen from './screens/ProfileSelectionScreen';
 import GradesHubScreen from './screens/GradesHubScreen';
@@ -19,11 +20,12 @@ import ParentPortalScreen from './screens/ParentPortalScreen';
 import StickerAlbumModal from './components/StickerAlbumModal';
 import PdfBookViewer from './components/PdfBookViewer';
 import ExitPinModal from './components/ExitPinModal';
+import ForceUpdateLockScreen from './components/ForceUpdateLockScreen';
 
 /**
  * مدرسة عبد الرحمان — Complete Offline-First 2.5D Interactive School World
  * Navigation Stack & Android Hardware Back Button hierarchy:
- * Modal (ExitPin / PDF / Sticker Album) → Lesson → Subject Map / Voice Coach → G3 Courtyard → Grades Hub → Profile Select
+ * Remote Force Update Lock (unbypassable) → Modal (ExitPin / PDF / Sticker Album) → Lesson → Subject Map / Voice Coach → G3 Courtyard → Grades Hub → Profile Select
  * On Profile Select (root): if Child Exit Lock is enabled, opens ExitPinModal instead of exiting.
  */
 export default function App() {
@@ -34,6 +36,11 @@ export default function App() {
   const [rewards, setRewards] = useState([]);
   const [mistakes, setMistakes] = useState([]);
   const [muted, setMuted] = useState(false);
+
+  // Remote App Control / Force Update Lock State (hydrates synchronously from localStorage)
+  const [remoteLock, setRemoteLock] = useState(() => getPersistedLockState());
+  const [recheckingRemote, setRecheckingRemote] = useState(false);
+  const [recheckNote, setRecheckNote] = useState('');
 
   // Screen Router State
   // 'profiles' | 'grades_hub' | 'pack_download' | 'g3_courtyard' | 'subject_map' | 'lesson_room' | 'voice_coach' | 'parent_portal'
@@ -47,7 +54,36 @@ export default function App() {
 
   // Keep refs for Capacitor Android hardware back button listener
   const navRef = useRef({});
-  navRef.current = { screen, showAlbum, pdfModal, showExitPinModal, previousScreenBeforeParent };
+  navRef.current = {
+    screen,
+    showAlbum,
+    pdfModal,
+    showExitPinModal,
+    previousScreenBeforeParent,
+    remoteLocked: remoteLock.locked,
+  };
+
+  const runRemoteControlCheck = useCallback(async (manual = false) => {
+    if (manual) {
+      setRecheckingRemote(true);
+      setRecheckNote('');
+    }
+    try {
+      const result = await checkRemoteControl();
+      setRemoteLock({ locked: result.locked, config: result.config });
+      if (manual) {
+        if (result.offline && result.locked) {
+          setRecheckNote('لا يوجد اتصال بالإنترنت حالياً — يرجى الاتصال للتحقق من التحديث.');
+        } else if (result.locked) {
+          setRecheckNote('التحديث لا يزال مطلوباً، يرجى تحميل النسخة الجديدة أولاً.');
+        } else {
+          setRecheckNote('');
+        }
+      }
+    } finally {
+      if (manual) setRecheckingRemote(false);
+    }
+  }, []);
 
   const refreshProfileData = useCallback(async (profileId) => {
     const [allProfiles, prog, rew, mist] = await Promise.all([
@@ -66,7 +102,7 @@ export default function App() {
     }
   }, []);
 
-  // Boot SQLite / IndexedDB + Legacy Migration + Saved Voice Profile + Exit Lock State
+  // Boot SQLite / IndexedDB + Legacy Migration + Saved Voice Profile + Exit Lock State + Remote Check
   useEffect(() => {
     let mounted = true;
     db.init()
@@ -86,15 +122,49 @@ export default function App() {
         console.error('Database init error:', err);
         if (mounted) setReady(true);
       });
+
+    // Non-blocking startup remote control check (respects offline-first!)
+    runRemoteControlCheck(false);
+
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [runRemoteControlCheck]);
 
-  // Android Hardware Back Button Handling (@capacitor/app) + Child Exit Lock Guard
+  // Re-check remote control whenever app resumes (Capacitor appStateChange + Web visibilitychange)
+  useEffect(() => {
+    const onVisChange = () => {
+      if (document.visibilityState === 'visible') {
+        runRemoteControlCheck(false);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisChange);
+
+    let appStateHandle = null;
+    if (Capacitor.isNativePlatform()) {
+      CapApp.addListener('appStateChange', ({ isActive }) => {
+        if (isActive) {
+          runRemoteControlCheck(false);
+        }
+      }).then((listener) => {
+        appStateHandle = listener;
+      });
+    }
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisChange);
+      if (appStateHandle) appStateHandle.remove();
+    };
+  }, [runRemoteControlCheck]);
+
+  // Android Hardware Back Button Handling (@capacitor/app) + Force Update Block + Child Exit Lock Guard
   useEffect(() => {
     const handleHardwareBack = () => {
       const cur = navRef.current;
+      // Block hardware back-button bypass completely while Force Update Lock Screen is active
+      if (cur.remoteLocked) {
+        return;
+      }
       voiceGuide.stop();
       if (cur.showExitPinModal) {
         setShowExitPinModal(false);
@@ -364,7 +434,7 @@ export default function App() {
 
       {/* Child Exit Lock 4-Digit Parent PIN Modal */}
       <AnimatePresence>
-        {showExitPinModal && (
+        {showExitPinModal && !remoteLock.locked && (
           <ExitPinModal
             onVerified={async () => {
               setShowExitPinModal(false);
@@ -374,6 +444,16 @@ export default function App() {
           />
         )}
       </AnimatePresence>
+
+      {/* Unbypassable Remote App Control / Force Update Lock Overlay */}
+      {remoteLock.locked && (
+        <ForceUpdateLockScreen
+          config={remoteLock.config}
+          checking={recheckingRemote}
+          recheckNote={recheckNote}
+          onRecheck={() => runRemoteControlCheck(true)}
+        />
+      )}
     </div>
   );
 }

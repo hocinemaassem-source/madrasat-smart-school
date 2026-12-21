@@ -1,0 +1,8 @@
+{
+  "minVersion": "3.4.0",
+  "latestVersion": "3.4.0",
+  "forceLock": false,
+  "title": "تحديث جديد متوفر",
+  "message": "يرجى تحميل وتثبيت التحديث الجديد لمواصلة استخدام تطبيق مدرسة الإخوة.",
+  "updateUrl": "https://github.com/hocinemaassem-source/madrasat-smart-school/releases/latest"
+}
