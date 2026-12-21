@@ -1,12 +1,13 @@
-// Independent Child Voice Guidance & Gentle SFX Engine
+// Independent Child Voice Guidance & Gentle SFX Engine (Web + Capacitor Android)
 // - Supports 3 Parent-Controlled Voice Modes:
 //     1. 'cartoon' (رسوم كرتونية): playful, high-energy cartoon pitch & rate
 //     2. 'child'   (طفل): friendly child-like voice profile
 //     3. 'woman'   (امرأة): clear, warm female teacher voice (default)
 // - Persists selection in both localStorage & SQLite (app_settings)
-// - Applies the selected voice globally to BOTH pre-recorded MP3s (using Web Audio API /
-//   HTMLAudio preservesPitch pitch-shifting) AND SpeechSynthesis TTS narrations.
+// - Resumes AudioContext on user tap, logs real playback errors (zero silent failures),
+//   never fakes isPlaying state, and applies voice pitch + speed smoothly on bundled MP3s & TTS.
 
+import { Capacitor } from '@capacitor/core';
 import { resolvePackAssetUrl } from './packManager';
 import { db } from './db';
 
@@ -61,6 +62,7 @@ class VoiceGuideEngine {
     this.rate = 1.0; // 1.0 normal, 0.8 slow-learner friendly
     this.muted = false;
     this.isPlaying = false;
+    this.lastError = null;
     this.audioCtx = null;
     this.listeners = new Set();
     this.voiceProfileId = this._readSyncVoiceProfile();
@@ -123,8 +125,26 @@ class VoiceGuideEngine {
       rate: this.rate,
       muted: this.muted,
       voiceProfileId: this.voiceProfileId,
+      lastError: this.lastError,
     };
     this.listeners.forEach((fn) => fn(state));
+  }
+
+  clearError() {
+    if (this.lastError) {
+      this.lastError = null;
+      this.emit();
+    }
+  }
+
+  /**
+   * Unlock / resume Web AudioContext inside user tap handlers (required by mobile WebViews).
+   */
+  unlockAudio() {
+    const ctx = this._getAudioContext();
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
   }
 
   setRate(newRate) {
@@ -136,6 +156,7 @@ class VoiceGuideEngine {
   }
 
   toggleSlowMode() {
+    this.unlockAudio();
     this.setRate(this.rate === 0.8 ? 1.0 : 0.8);
     return this.rate;
   }
@@ -149,8 +170,15 @@ class VoiceGuideEngine {
   stop() {
     if (this.audio) {
       try {
+        this.audio.onplaying = null;
+        this.audio.onplay = null;
+        this.audio.onpause = null;
+        this.audio.onended = null;
+        this.audio.onerror = null;
         this.audio.pause();
         this.audio.currentTime = 0;
+        this.audio.removeAttribute('src');
+        this.audio.load();
       } catch (_) {}
       this.audio = null;
     }
@@ -168,7 +196,7 @@ class VoiceGuideEngine {
   /**
    * Apply selected voice profile pitch & speed to HTML5 Audio element for pre-recorded MP3s.
    * When preservesPitch is false ('child' or 'cartoon'), playbackRate smoothly shifts
-   * pitch upward with zero extra libraries and full Web + Android WebView support.
+   * pitch upward with zero external libraries across Chrome and Android WebView.
    */
   _applyVoiceProfileToAudioElement(audio, baseRate, overrideProfileId = null) {
     const prof = overrideProfileId ? getVoiceProfileById(overrideProfileId) : this.getVoiceProfile();
@@ -179,16 +207,18 @@ class VoiceGuideEngine {
       audio.webkitPreservesPitch = preserve;
     } catch (_) {}
 
-    const combinedRate = Math.min(1.45, Math.max(0.68, baseRate * prof.mp3PitchRate));
+    const combinedRate = Number(Math.min(1.45, Math.max(0.68, baseRate * prof.mp3PitchRate)).toFixed(3));
     audio.playbackRate = combinedRate;
+    return combinedRate;
   }
 
   /**
    * Preview a voice profile immediately inside بوابة الولي ("تجربة الصوت").
-   * Plays a warm Arabic preview using the selected voice profile (bundled local audio sample
-   * + TTS fallback so parents hear it immediately on both Web and Android).
+   * On Capacitor Android WebView (where speechSynthesis is often silent), plays the bundled
+   * local Arabic MP3 with the chosen voice pitch/speed transformation first!
    */
   async previewVoice(profileId = null) {
+    this.unlockAudio();
     const targetId = profileId ? getVoiceProfileById(profileId).id : this.voiceProfileId;
     const prof = getVoiceProfileById(targetId);
     const wasMuted = this.muted;
@@ -196,15 +226,38 @@ class VoiceGuideEngine {
     this.stop();
     this.playSfx('tap');
 
-    // Speak Arabic preview via TTS when voices are available, or play bundled Arabic MP3 with pitch transform
-    const hasTtsVoices =
+    // On native Android WebView OR whenever bundled MP3 is available, prefer audible local MP3
+    const url = await resolvePackAssetUrl('./audio/arabic/u1-l1.mp3', 'g3');
+    if (Capacitor.isNativePlatform() && url) {
+      const res = await this._playHtmlAudio(
+        url,
+        1.0,
+        () => {
+          this.muted = wasMuted;
+        },
+        targetId,
+        './audio/arabic/u1-l1.mp3'
+      );
+      if (res.ok) {
+        const currentAudio = this.audio;
+        setTimeout(() => {
+          if (this.audio === currentAudio) this.stop();
+          this.muted = wasMuted;
+        }, 4500);
+        return { ok: true, mode: 'mp3', profileId: targetId };
+      }
+    }
+
+    // On desktop/web with Arabic TTS voices, speak the custom Arabic preview sentence
+    const hasArabicTts =
+      !Capacitor.isNativePlatform() &&
       typeof window !== 'undefined' &&
       'speechSynthesis' in window &&
       (window.speechSynthesis.getVoices() || []).some((v) =>
         v.lang?.toLowerCase().startsWith('ar')
       );
 
-    if (hasTtsVoices) {
+    if (hasArabicTts) {
       this.speakText(prof.previewText, {
         lang: 'ar-SA',
         rate: 1.0,
@@ -213,43 +266,53 @@ class VoiceGuideEngine {
           this.muted = wasMuted;
         },
       });
-      return { mode: 'tts', profileId: targetId };
+      return { ok: true, mode: 'tts', profileId: targetId };
     }
 
-    // Fallback to bundled Grade 3 Arabic lesson MP3 transformed with the selected pitch profile
-    const url = await resolvePackAssetUrl('./audio/arabic/u1-l1.mp3', 'g3');
+    // Fallback to bundled Arabic MP3 with pitch transform on Web without Arabic TTS voices
     if (url) {
-      const played = await this._playHtmlAudio(url, 1.0, () => {
-        this.muted = wasMuted;
-      }, targetId);
-      if (played) {
-        // Trim preview cleanly to 4.5 seconds
+      const res = await this._playHtmlAudio(
+        url,
+        1.0,
+        () => {
+          this.muted = wasMuted;
+        },
+        targetId,
+        './audio/arabic/u1-l1.mp3'
+      );
+      if (res.ok) {
         const currentAudio = this.audio;
         setTimeout(() => {
           if (this.audio === currentAudio) this.stop();
           this.muted = wasMuted;
         }, 4500);
-        return { mode: 'mp3', profileId: targetId };
+        return { ok: true, mode: 'mp3', profileId: targetId };
       }
     }
 
-    this.speakText(prof.previewText, {
-      lang: 'ar-SA',
-      rate: 1.0,
-      overrideProfileId: targetId,
-      onEnd: () => {
-        this.muted = wasMuted;
-      },
-    });
-    return { mode: 'tts_fallback', profileId: targetId };
+    this.muted = wasMuted;
+    return { ok: false, mode: 'none', profileId: targetId };
   }
 
   /**
    * Play a local bundled/pack MP3 (e.g. "./audio/arabic/u1-l1.mp3") with global voice profile applied.
+   * Returns { ok, url, missingFile, error } and NEVER fakes isPlaying state.
    */
-  async playAudio(audioPath, { fallbackText = '', lang = 'ar-SA', rate = null, onEnd = null } = {}) {
-    if (this.muted) return;
+  async playAudio(
+    audioPath,
+    { fallbackText = '', lang = 'ar-SA', rate = null, onEnd = null, userInitiated = false } = {}
+  ) {
+    if (userInitiated) {
+      this.unlockAudio();
+      // If user explicitly tapped Play/Replay while muted, unmute so sound plays immediately
+      if (this.muted) {
+        this.muted = false;
+      }
+    }
+    if (this.muted) return { ok: false, reason: 'muted' };
+
     this.stop();
+    this.clearError();
 
     const effectiveRate = rate ?? this.rate;
 
@@ -257,61 +320,131 @@ class VoiceGuideEngine {
       try {
         const resolvedUrl = await resolvePackAssetUrl(audioPath, 'g3');
         if (resolvedUrl) {
-          const played = await this._playHtmlAudio(resolvedUrl, effectiveRate, onEnd);
-          if (played) return;
+          const res = await this._playHtmlAudio(resolvedUrl, effectiveRate, onEnd, null, audioPath);
+          if (res.ok) return res;
+
+          // Only report a missing-file error if the file itself failed to load (not autoplay block)
+          if (res.missingFile) {
+            console.error('[VoiceGuide] Missing or unreadable audio file:', audioPath, res.error);
+            this.lastError = {
+              message: 'تعذّر تشغيل ملف الشرح الصوتي لهذا الدرس.',
+              file: audioPath,
+            };
+            this.emit();
+          } else if (res.autoplayBlocked) {
+            console.warn('[VoiceGuide] Autoplay deferred until user tap for:', audioPath);
+            // Do not show an error toast for browser autoplay policy; user tap will play cleanly
+            return res;
+          }
         }
-      } catch (_) {
-        // Fall through to TTS gracefully
+      } catch (err) {
+        console.error('[VoiceGuide] Unexpected audio error:', audioPath, err);
+        this.lastError = {
+          message: 'تعذّر تشغيل ملف الشرح الصوتي لهذا الدرس.',
+          file: audioPath,
+        };
+        this.emit();
       }
     }
 
-    if (fallbackText) {
-      this.speakText(fallbackText, { lang, rate: effectiveRate, onEnd });
-    } else if (onEnd) {
-      onEnd();
+    // Fallback to TTS only when MP3 was not provided or genuinely missing
+    if (fallbackText && !Capacitor.isNativePlatform()) {
+      const spoke = this.speakText(fallbackText, { lang, rate: effectiveRate, onEnd });
+      if (spoke) return { ok: true, mode: 'tts' };
     }
+
+    if (onEnd) onEnd();
+    return {
+      ok: false,
+      missingFile: Boolean(audioPath),
+      file: audioPath || null,
+    };
   }
 
-  _playHtmlAudio(url, baseRate, onEnd, overrideProfileId = null) {
+  _playHtmlAudio(url, baseRate, onEnd, overrideProfileId = null, originalPath = '') {
     return new Promise((resolve) => {
       try {
-        const audio = new Audio(url);
+        const audio = new Audio();
+        audio.preload = 'auto';
+        audio.src = url;
         this._applyVoiceProfileToAudioElement(audio, baseRate, overrideProfileId);
         this.audio = audio;
 
         let settled = false;
-        const finish = (ok) => {
+        const finish = (result) => {
           if (settled) return;
           settled = true;
-          resolve(ok);
+          resolve(result);
         };
 
-        audio.onplay = () => {
-          this.isPlaying = true;
-          this.emit();
-          finish(true);
+        const markPlaying = () => {
+          if (this.audio !== audio) return;
+          // Re-apply playbackRate right as playback starts (Android WebView sometimes resets rate on load)
+          this._applyVoiceProfileToAudioElement(audio, baseRate, overrideProfileId);
+          if (!audio.paused) {
+            this.isPlaying = true;
+            this.lastError = null;
+            this.emit();
+            finish({ ok: true, url, playbackRate: audio.playbackRate });
+          }
         };
+
+        audio.onplaying = markPlaying;
+        audio.onplay = markPlaying;
+
+        audio.onpause = () => {
+          if (this.audio !== audio) return;
+          if (this.isPlaying) {
+            this.isPlaying = false;
+            this.emit();
+          }
+        };
+
         audio.onended = () => {
+          if (this.audio !== audio) return;
           this.isPlaying = false;
           this.emit();
           if (onEnd) onEnd();
         };
+
         audio.onerror = () => {
-          this.isPlaying = false;
-          this.emit();
-          finish(false);
+          const code = audio.error?.code;
+          const msg = audio.error?.message || `MEDIA_ERR_${code || 'UNKNOWN'}`;
+          console.error('[VoiceGuide] HTMLAudio error:', originalPath || url, msg);
+          if (this.audio === audio) {
+            this.isPlaying = false;
+            this.emit();
+          }
+          finish({ ok: false, url, missingFile: true, error: msg });
         };
 
         const p = audio.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => {
-            this.isPlaying = false;
-            this.emit();
-            finish(false);
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (!settled && !audio.paused) {
+              markPlaying();
+            }
+          }).catch((err) => {
+            const isAutoplay = err?.name === 'NotAllowedError';
+            if (!isAutoplay) {
+              console.error('[VoiceGuide] audio.play() rejected:', originalPath || url, err);
+            }
+            if (this.audio === audio) {
+              this.isPlaying = false;
+              this.emit();
+            }
+            finish({
+              ok: false,
+              url,
+              autoplayBlocked: isAutoplay,
+              missingFile: !isAutoplay,
+              error: err?.message || String(err),
+            });
           });
         }
-      } catch (_) {
-        resolve(false);
+      } catch (err) {
+        console.error('[VoiceGuide] Failed creating Audio:', url, err);
+        resolve({ ok: false, url, missingFile: true, error: String(err) });
       }
     });
   }
@@ -322,13 +455,13 @@ class VoiceGuideEngine {
   speakText(text, { lang = 'ar-SA', rate = null, onEnd = null, overrideProfileId = null } = {}) {
     if (this.muted || !text) {
       if (onEnd) onEnd();
-      return;
+      return false;
     }
     this.stop();
 
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
       if (onEnd) onEnd();
-      return;
+      return false;
     }
 
     try {
@@ -363,10 +496,12 @@ class VoiceGuideEngine {
         if (onEnd) onEnd();
       };
       window.speechSynthesis.speak(utter);
+      return true;
     } catch (_) {
       this.isPlaying = false;
       this.emit();
       if (onEnd) onEnd();
+      return false;
     }
   }
 
@@ -428,3 +563,6 @@ class VoiceGuideEngine {
 }
 
 export const voiceGuide = new VoiceGuideEngine();
+if (typeof window !== 'undefined') {
+  window.__madrasatVoiceGuide = voiceGuide;
+}

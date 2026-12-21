@@ -125,6 +125,7 @@ export default function LessonRoomScreen({
   const [quizIdx, setQuizIdx] = useState(0);
   const [slowMode, setSlowMode] = useState(voiceGuide.rate === 0.8);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [audioToast, setAudioToast] = useState(null);
   const [teacherState, setTeacherState] = useState({
     mood: 'explaining',
     text: `مرحباً يا ${profile?.name || 'بطل'}! اليوم سنتعلّم معاً درس «${lesson.title}».`,
@@ -165,6 +166,7 @@ export default function LessonRoomScreen({
         badge: `نقطة مهمّة ${Math.floor(i / 2) + 1}`,
         title: 'أفهم وأتعلّم 💡',
         points: chunk,
+        audioFile: lesson.audioFile,
         fallbackText: chunk.join('. '),
       });
     }
@@ -177,6 +179,7 @@ export default function LessonRoomScreen({
         vocab,
         bilingual,
         tip: lesson.explanation?.tip,
+        audioFile: lesson.audioFile,
         fallbackText: 'اضغط على أي بطاقة كلمة لتسمع نطقها الواضح وتكررها معي!',
       });
     }
@@ -192,15 +195,42 @@ export default function LessonRoomScreen({
     return arr;
   }, [lesson, book]);
 
-  // Subscribe to VoiceGuide playback status
+  // Subscribe to real VoiceGuide playback status & missing-file errors
   useEffect(() => {
     return voiceGuide.subscribe((s) => {
-      setIsSpeaking(s.isPlaying);
+      setIsSpeaking(Boolean(s.isPlaying));
       setSlowMode(s.rate === 0.8);
+      if (s.lastError) {
+        setAudioToast(s.lastError);
+      }
     });
   }, []);
 
-  // Reset when lesson changes
+  // Auto-dismiss audio error toast after 4.5s
+  useEffect(() => {
+    if (!audioToast) return;
+    const t = setTimeout(() => {
+      setAudioToast(null);
+      voiceGuide.clearError();
+    }, 4500);
+    return () => clearTimeout(t);
+  }, [audioToast]);
+
+  const playLessonAudio = async (userInitiated = false) => {
+    setAudioToast(null);
+    const fallback = lesson.audioText || lesson.explanation?.summary || lesson.title;
+    if (lesson.audioFile) {
+      return voiceGuide.playAudio(lesson.audioFile, {
+        fallbackText: fallback,
+        lang: 'ar-SA',
+        userInitiated,
+      });
+    }
+    voiceGuide.speakText(fallback, { lang: 'ar-SA' });
+    return { ok: true };
+  };
+
+  // Reset when lesson changes & start bundled lesson MP3 immediately
   useEffect(() => {
     setStageIdx(0);
     setSlideIdx(0);
@@ -208,31 +238,39 @@ export default function LessonRoomScreen({
     setFirstTryCount(0);
     setTotalAnswered(0);
     setRewardResult(null);
+    setAudioToast(null);
     startTimeRef.current = Date.now();
-    playWelcomeAudio();
+    const intro = `مرحباً يا ${profile?.name || 'بطل'}! هدفنا اليوم في ${building.title} أن نتعلّم درس «${lesson.title}». استمع للشرح الصوتي أو اضغط «شرح صوتي»!`;
+    setTeacherState({ mood: 'explaining', text: intro });
+    playLessonAudio(false);
     return () => voiceGuide.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.id]);
 
-  const playWelcomeAudio = () => {
-    const intro = `مرحباً يا ${profile?.name || 'بطل'}! هدفنا اليوم في ${building.title} أن نتعلّم درس ${lesson.title}. هيا نبدأ!`;
-    setTeacherState({ mood: 'explaining', text: intro });
-    voiceGuide.speakText(intro, { lang: 'ar-SA' });
-  };
-
-  const playCurrentStageAudio = () => {
+  const playCurrentStageAudio = (userInitiated = true) => {
+    if (userInitiated) {
+      voiceGuide.unlockAudio();
+    }
     if (stage === 'welcome') {
-      playWelcomeAudio();
+      playLessonAudio(userInitiated);
     } else if (stage === 'explain') {
       const s = slides[slideIdx];
-      if (!s) return;
-      if (s.audioFile) {
-        voiceGuide.playAudio(s.audioFile, { fallbackText: s.fallbackText, lang: 'ar-SA' });
+      const audioTarget = s?.audioFile || lesson.audioFile;
+      if (audioTarget) {
+        voiceGuide.playAudio(audioTarget, {
+          fallbackText: s?.fallbackText || lesson.audioText || lesson.title,
+          lang: 'ar-SA',
+          userInitiated,
+        });
       } else {
-        voiceGuide.speakText(s.fallbackText || s.body || lesson.title, { lang: 'ar-SA' });
+        voiceGuide.speakText(s?.fallbackText || s?.body || lesson.title, { lang: 'ar-SA' });
       }
     } else if (stage === 'quick_check') {
-      voiceGuide.speakText(quickCheck.question, { lang: 'ar-SA' });
+      if (lesson.audioFile && userInitiated && !('speechSynthesis' in window)) {
+        playLessonAudio(true);
+      } else {
+        voiceGuide.speakText(quickCheck.question, { lang: 'ar-SA' });
+      }
     } else if (stage === 'practice') {
       voiceGuide.speakText(practiceQuestion.question, { lang: 'ar-SA' });
     } else if (stage === 'quiz') {
@@ -245,19 +283,24 @@ export default function LessonRoomScreen({
     }
   };
 
-  // Auto-play audio when entering explain slide
+  // Auto-play bundled lesson MP3 when entering explain slide 0
   useEffect(() => {
     if (stage === 'explain') {
       const s = slides[slideIdx];
       if (s) {
         setTeacherState({
           mood: 'explaining',
-          text: s.badge === 'ملخص الدرس' ? 'استمع جيداً لشرح الدرس، ويمكنك الإعادة أو الإبطاء متى شئت!' : s.title,
+          text:
+            s.badge === 'ملخص الدرس'
+              ? 'استمع جيداً لشرح الدرس، ويمكنك الإعادة أو الإبطاء متى شئت!'
+              : s.title,
         });
-        if (s.audioFile) {
-          voiceGuide.playAudio(s.audioFile, { fallbackText: s.fallbackText, lang: 'ar-SA' });
-        } else {
-          voiceGuide.speakText(s.fallbackText || s.title, { lang: 'ar-SA' });
+        if (slideIdx === 0 && (s.audioFile || lesson.audioFile)) {
+          voiceGuide.playAudio(s.audioFile || lesson.audioFile, {
+            fallbackText: s.fallbackText,
+            lang: 'ar-SA',
+            userInitiated: false,
+          });
         }
       }
     }
@@ -385,9 +428,24 @@ export default function LessonRoomScreen({
             speechText={teacherState.text}
             isSpeaking={isSpeaking}
             size={stage === 'rewards' ? 'lg' : 'md'}
-            onTap={playCurrentStageAudio}
+            onTap={() => playCurrentStageAudio(true)}
           />
         </div>
+
+        {/* Brief Arabic Error Toast — shown ONLY if an audio file is genuinely missing */}
+        {audioToast && (
+          <div
+            role="alert"
+            className="mb-4 rounded-2xl border-2 border-rose-200 bg-rose-50 px-4 py-3 text-sm font-extrabold text-rose-800 shadow-sm"
+          >
+            <div>⚠️ {audioToast.message}</div>
+            {import.meta.env.DEV && audioToast.file && (
+              <div dir="ltr" className="mt-1 text-left font-mono text-xs text-rose-600">
+                Missing: {audioToast.file}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* STAGE 1: WELCOME & OBJECTIVE */}
         {stage === 'welcome' && (
@@ -407,15 +465,37 @@ export default function LessonRoomScreen({
                 'سنستمع معاً إلى شرح المعلّم بالصوت، ثم نتدرّب بألعاب ممتعة لنجمع 3 نجوم ذهبية!'}
             </p>
             <div className="mt-5 grid grid-cols-3 gap-2.5 text-center">
-              <div className="rounded-2xl bg-sky-50 p-3">
-                <div className="text-xl">🎧</div>
-                <div className="mt-1 text-xs font-extrabold text-sky-900">شرح صوتي</div>
-              </div>
-              <div className="rounded-2xl bg-amber-50 p-3">
+              <button
+                type="button"
+                data-testid="lesson-audio-btn"
+                onClick={() => {
+                  voiceGuide.unlockAudio();
+                  playLessonAudio(true);
+                }}
+                className={`touch-target flex flex-col items-center justify-center rounded-2xl border-2 p-3 transition active:scale-95 ${
+                  isSpeaking
+                    ? 'border-sky-500 bg-sky-100 ring-2 ring-sky-300 shadow-sm'
+                    : 'border-sky-200 bg-sky-50 hover:border-sky-400'
+                }`}
+              >
+                <div className="text-xl">{isSpeaking ? '🔊' : '🎧'}</div>
+                <div className="mt-1 text-xs font-extrabold text-sky-900">
+                  {isSpeaking ? 'جاري الشرح...' : 'شرح صوتي'}
+                </div>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  voiceGuide.stop();
+                  voiceGuide.playSfx('step');
+                  setStageIdx(2);
+                }}
+                className="touch-target flex flex-col items-center justify-center rounded-2xl border-2 border-amber-200 bg-amber-50 p-3 transition hover:border-amber-400 active:scale-95"
+              >
                 <div className="text-xl">🎮</div>
                 <div className="mt-1 text-xs font-extrabold text-amber-900">تدريب ممتع</div>
-              </div>
-              <div className="rounded-2xl bg-emerald-50 p-3">
+              </button>
+              <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-emerald-100 bg-emerald-50 p-3">
                 <div className="text-xl">⭐</div>
                 <div className="mt-1 text-xs font-extrabold text-emerald-900">3 نجوم وملصق</div>
               </div>
@@ -431,13 +511,28 @@ export default function LessonRoomScreen({
             animate={{ opacity: 1, x: 0 }}
             className="rounded-[2rem] bg-white p-6 shadow-card ring-2 ring-sky-100"
           >
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <span className="rounded-full bg-sky-100 px-3.5 py-1 text-xs font-black text-sky-800">
                 {slides[slideIdx].badge}
               </span>
-              <span className="text-xs font-extrabold text-slate-400">
-                بطاقة {slideIdx + 1} من {slides.length}
-              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-testid="explain-audio-btn"
+                  onClick={() => playCurrentStageAudio(true)}
+                  className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-black transition active:scale-95 ${
+                    isSpeaking
+                      ? 'bg-teal-600 text-white shadow-sm'
+                      : 'bg-sky-100 text-sky-900 hover:bg-sky-200'
+                  }`}
+                >
+                  <Volume2 className="h-4 w-4" />
+                  <span>{isSpeaking ? 'جاري التشغيل...' : 'شرح صوتي'}</span>
+                </button>
+                <span className="text-xs font-extrabold text-slate-400">
+                  {slideIdx + 1} / {slides.length}
+                </span>
+              </div>
             </div>
 
             <h2 className="mb-3 font-display text-xl font-black text-slate-900">
@@ -741,9 +836,10 @@ export default function LessonRoomScreen({
             {/* Replay Audio */}
             <button
               type="button"
+              data-testid="replay-audio-btn"
               onClick={() => {
-                voiceGuide.playSfx('tap');
-                playCurrentStageAudio();
+                voiceGuide.unlockAudio();
+                playCurrentStageAudio(true);
               }}
               className="touch-target flex items-center justify-center gap-1.5 rounded-2xl bg-sky-100 px-4 py-3 text-sm font-black text-sky-900 active:scale-95 transition"
             >
