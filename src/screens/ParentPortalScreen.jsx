@@ -6,6 +6,7 @@ import {
   Clock,
   Download,
   Lock,
+  LogOut,
   ShieldCheck,
   Star,
   Trash2,
@@ -21,6 +22,7 @@ import {
 import { db } from '../services/db';
 import { packManager } from '../services/packManager';
 import { VOICE_PROFILES, voiceGuide } from '../services/voiceGuide';
+import { exitLock } from '../services/exitLock';
 
 const PIN_STORAGE_KEY = 'madrasat_parent_pin';
 
@@ -30,6 +32,7 @@ const PIN_STORAGE_KEY = 'madrasat_parent_pin';
  * - Per-child progress across the 8 subjects, total study time, stars & XP
  * - "المفاهيم التي تحتاج مراجعة" from mistakes_log
  * - Parent-Controlled Voice Selector (رسوم كرتونية / طفل / امرأة) + Preview
+ * - Child Exit Lock ("قفل خروج الطفل — وضع التركيز") with 4-digit PIN + Android Screen Pinning
  * - Pack Manager UI: download, verify, or delete grade packs (G3 now, others later)
  * - Profile Management
  */
@@ -37,6 +40,7 @@ export default function ParentPortalScreen({
   profiles = [],
   onRefreshProfiles,
   onStartPackDownload,
+  onRequestExitApp,
   onBack,
 }) {
   // Math gate challenge
@@ -67,6 +71,12 @@ export default function ParentPortalScreen({
   const [voiceProfileId, setVoiceProfileId] = useState(() => voiceGuide.getVoiceProfileId());
   const [voiceSavedMsg, setVoiceSavedMsg] = useState('');
   const [previewingVoice, setPreviewingVoice] = useState(false);
+
+  // Child Exit Lock state ("قفل خروج الطفل — وضع التركيز")
+  const [exitLockEnabled, setExitLockEnabled] = useState(() => exitLock.isEnabled());
+  const [exitPinInput, setExitPinInput] = useState('');
+  const [exitLockMsg, setExitLockMsg] = useState('');
+  const [isDefaultExitPin, setIsDefaultExitPin] = useState(() => exitLock.isUsingDefaultPin());
 
   useEffect(() => {
     if (!unlocked) return;
@@ -410,6 +420,133 @@ export default function ParentPortalScreen({
               {voiceSavedMsg}
             </div>
           )}
+        </section>
+
+        {/* Child Exit Lock ("قفل خروج الطفل — وضع التركيز") */}
+        <section
+          aria-label="قفل خروج الطفل (وضع التركيز)"
+          className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <h2 className="flex items-center gap-2 font-display text-lg font-black text-slate-900">
+                <Lock className="h-5 w-5 text-amber-600" />
+                <span>قفل خروج الطفل (وضع التركيز)</span>
+              </h2>
+              <p className="mt-0.5 text-xs font-bold leading-relaxed text-slate-500">
+                يمنع الطفل من الخروج من التطبيق عبر زر الرجوع أو تثبيت شاشة أندرويد حتى يُدخل الولي الكود المكوّن من 4 أرقام.
+              </p>
+            </div>
+
+            {/* Accessible Toggle Switch */}
+            <button
+              type="button"
+              role="switch"
+              aria-checked={exitLockEnabled}
+              data-testid="exit-lock-toggle"
+              onClick={async () => {
+                if (exitLockEnabled) {
+                  await exitLock.disableLock();
+                  setExitLockEnabled(false);
+                  setExitLockMsg('تم تعطيل قفل خروج الطفل وفك تثبيت الشاشة ✓');
+                } else {
+                  await exitLock.enableLock();
+                  setExitLockEnabled(true);
+                  setExitLockMsg(
+                    `تم تفعيل قفل خروج الطفل وتثبيت الشاشة ✓ (الكود الحالي: ${
+                      exitLock.isUsingDefaultPin() ? '1234 الافتراضي' : 'كودك المخصص'
+                    })`
+                  );
+                }
+                voiceGuide.playSfx('success');
+              }}
+              className={`touch-target flex items-center gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-black transition active:scale-95 ${
+                exitLockEnabled
+                  ? 'bg-emerald-600 text-white shadow-md'
+                  : 'bg-slate-200 text-slate-700'
+              }`}
+            >
+              <span
+                className={`inline-block h-3.5 w-3.5 rounded-full ${
+                  exitLockEnabled ? 'bg-amber-300' : 'bg-slate-400'
+                }`}
+              />
+              <span>{exitLockEnabled ? 'مُفعّل 🔒' : 'مُعطّل'}</span>
+            </button>
+          </div>
+
+          {/* 4-Digit Exit PIN Setter */}
+          <div className="mt-4 rounded-2xl bg-amber-50/70 p-4 ring-1 ring-amber-200">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-amber-950">
+              <label htmlFor="exit-lock-pin-input">تعيين / تغيير كود الخروج (4 أرقام):</label>
+              <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-black text-amber-800 ring-1 ring-amber-200">
+                {isDefaultExitPin ? 'الكود الافتراضي: 1234' : 'تم تعيين كود مخصص ✓'}
+              </span>
+            </div>
+
+            <div className="flex gap-2">
+              <input
+                id="exit-lock-pin-input"
+                data-testid="exit-pin-input"
+                type="text"
+                inputMode="numeric"
+                maxLength={4}
+                value={exitPinInput}
+                onChange={(e) => setExitPinInput(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                placeholder="أدخل 4 أرقام جديدة..."
+                className="flex-1 rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-center text-base font-black tracking-widest text-slate-800 outline-none focus:border-amber-500"
+              />
+              <button
+                type="button"
+                data-testid="save-exit-pin-btn"
+                disabled={exitPinInput.length !== 4}
+                onClick={async () => {
+                  try {
+                    await exitLock.setPin(exitPinInput);
+                    setIsDefaultExitPin(exitLock.isUsingDefaultPin());
+                    setExitPinInput('');
+                    setExitLockMsg('تم حفظ كود خروج الطفل الجديد بنجاح ✓');
+                    voiceGuide.playSfx('success');
+                  } catch (err) {
+                    setExitLockMsg(err.message);
+                  }
+                }}
+                className="glossy-btn-3d rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-black text-white disabled:opacity-45"
+              >
+                حفظ الكود
+              </button>
+            </div>
+          </div>
+
+          {exitLockMsg && (
+            <div
+              role="status"
+              className="mt-3 rounded-2xl bg-emerald-50 p-3 text-xs font-extrabold text-emerald-800 ring-1 ring-emerald-200"
+            >
+              {exitLockMsg}
+            </div>
+          )}
+
+          {/* PIN-Protected App Exit Button */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+            <span className="text-xs font-bold text-slate-500">
+              {exitLockEnabled
+                ? 'للخروج الآمن من التطبيق وفك تثبيت الشاشة، اضغط الزر وأدخل كود الولي:'
+                : 'يمكنك إغلاق التطبيق مباشرةً من هنا:'}
+            </span>
+            <button
+              type="button"
+              data-testid="exit-app-btn"
+              onClick={() => {
+                voiceGuide.playSfx('tap');
+                if (onRequestExitApp) onRequestExitApp();
+              }}
+              className="touch-target flex items-center justify-center gap-2 rounded-2xl bg-rose-600 px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-rose-700 active:scale-95"
+            >
+              <LogOut className="h-4 w-4" />
+              <span>خروج من التطبيق</span>
+            </button>
+          </div>
         </section>
 
         {/* Pack Manager UI */}

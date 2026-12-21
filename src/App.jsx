@@ -6,6 +6,7 @@ import { AnimatePresence } from 'framer-motion';
 import { db } from './services/db';
 import { packManager } from './services/packManager';
 import { voiceGuide } from './services/voiceGuide';
+import { exitLock } from './services/exitLock';
 
 import ProfileSelectionScreen from './screens/ProfileSelectionScreen';
 import GradesHubScreen from './screens/GradesHubScreen';
@@ -17,11 +18,13 @@ import VoiceReadingCoachScreen from './screens/VoiceReadingCoachScreen';
 import ParentPortalScreen from './screens/ParentPortalScreen';
 import StickerAlbumModal from './components/StickerAlbumModal';
 import PdfBookViewer from './components/PdfBookViewer';
+import ExitPinModal from './components/ExitPinModal';
 
 /**
  * مدرسة عبد الرحمان — Complete Offline-First 2.5D Interactive School World
  * Navigation Stack & Android Hardware Back Button hierarchy:
- * Modal (PDF / Sticker Album) → Lesson → Subject Map / Voice Coach → G3 Courtyard → Grades Hub → Profile Select
+ * Modal (ExitPin / PDF / Sticker Album) → Lesson → Subject Map / Voice Coach → G3 Courtyard → Grades Hub → Profile Select
+ * On Profile Select (root): if Child Exit Lock is enabled, opens ExitPinModal instead of exiting.
  */
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -40,10 +43,11 @@ export default function App() {
   const [activeLessonCtx, setActiveLessonCtx] = useState(null); // { building, book, unit, lesson, flatLessons }
   const [showAlbum, setShowAlbum] = useState(false);
   const [pdfModal, setPdfModal] = useState(null); // { book, page }
+  const [showExitPinModal, setShowExitPinModal] = useState(false);
 
   // Keep refs for Capacitor Android hardware back button listener
   const navRef = useRef({});
-  navRef.current = { screen, showAlbum, pdfModal, previousScreenBeforeParent };
+  navRef.current = { screen, showAlbum, pdfModal, showExitPinModal, previousScreenBeforeParent };
 
   const refreshProfileData = useCallback(async (profileId) => {
     const [allProfiles, prog, rew, mist] = await Promise.all([
@@ -62,11 +66,17 @@ export default function App() {
     }
   }, []);
 
-  // Boot SQLite / IndexedDB + Legacy Migration + Saved Voice Profile
+  // Boot SQLite / IndexedDB + Legacy Migration + Saved Voice Profile + Exit Lock State
   useEffect(() => {
     let mounted = true;
     db.init()
-      .then(() => Promise.all([db.getProfiles(), voiceGuide.loadSavedVoiceProfile()]))
+      .then(() =>
+        Promise.all([
+          db.getProfiles(),
+          voiceGuide.loadSavedVoiceProfile(),
+          exitLock.loadState(),
+        ])
+      )
       .then(([list]) => {
         if (!mounted) return;
         setProfiles(list);
@@ -81,13 +91,15 @@ export default function App() {
     };
   }, []);
 
-  // Android Hardware Back Button Handling (@capacitor/app)
+  // Android Hardware Back Button Handling (@capacitor/app) + Child Exit Lock Guard
   useEffect(() => {
-    if (!Capacitor.isNativePlatform()) return;
-    let handle = null;
-    CapApp.addListener('backButton', () => {
+    const handleHardwareBack = () => {
       const cur = navRef.current;
       voiceGuide.stop();
+      if (cur.showExitPinModal) {
+        setShowExitPinModal(false);
+        return;
+      }
       if (cur.pdfModal) {
         setPdfModal(null);
         return;
@@ -107,13 +119,26 @@ export default function App() {
       } else if (cur.screen === 'grades_hub') {
         setScreen('profiles');
       } else {
-        CapApp.exitApp();
+        // Attempting to exit from root screen: enforce Child Exit Lock if active
+        if (exitLock.isEnabled()) {
+          setShowExitPinModal(true);
+        } else if (Capacitor.isNativePlatform()) {
+          CapApp.exitApp();
+        }
       }
-    }).then((listener) => {
-      handle = listener;
-    });
+    };
+
+    window.addEventListener('madrasat:hardware-back', handleHardwareBack);
+
+    let handle = null;
+    if (Capacitor.isNativePlatform()) {
+      CapApp.addListener('backButton', handleHardwareBack).then((listener) => {
+        handle = listener;
+      });
+    }
 
     return () => {
+      window.removeEventListener('madrasat:hardware-back', handleHardwareBack);
       if (handle) handle.remove();
     };
   }, []);
@@ -306,6 +331,13 @@ export default function App() {
           profiles={profiles}
           onRefreshProfiles={() => refreshProfileData(activeProfile?.id)}
           onStartPackDownload={() => setScreen('pack_download')}
+          onRequestExitApp={() => {
+            if (exitLock.isEnabled()) {
+              setShowExitPinModal(true);
+            } else {
+              exitLock.exitAppWithUnlock();
+            }
+          }}
           onBack={() => setScreen(previousScreenBeforeParent || 'profiles')}
         />
       )}
@@ -329,6 +361,19 @@ export default function App() {
           onClose={() => setPdfModal(null)}
         />
       )}
+
+      {/* Child Exit Lock 4-Digit Parent PIN Modal */}
+      <AnimatePresence>
+        {showExitPinModal && (
+          <ExitPinModal
+            onVerified={async () => {
+              setShowExitPinModal(false);
+              await exitLock.exitAppWithUnlock();
+            }}
+            onCancel={() => setShowExitPinModal(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
