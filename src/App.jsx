@@ -62,12 +62,12 @@ export default function App() {
     }
   }, []);
 
-  // Boot SQLite / IndexedDB + Legacy Migration
+  // Boot SQLite / IndexedDB + Legacy Migration + Saved Voice Profile
   useEffect(() => {
     let mounted = true;
     db.init()
-      .then(() => db.getProfiles())
-      .then((list) => {
+      .then(() => Promise.all([db.getProfiles(), voiceGuide.loadSavedVoiceProfile()]))
+      .then(([list]) => {
         if (!mounted) return;
         setProfiles(list);
         setReady(true);

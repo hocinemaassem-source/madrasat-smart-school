@@ -1,11 +1,12 @@
 {
   "name": "madrasat-abdelrahman",
   "private": true,
-  "version": "3.0.0",
+  "version": "3.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0 --port 5173",
-    "build": "vite build",
+    "dev": "node scripts/sync-bundled-g3.mjs && vite --host 0.0.0.0 --port 5173",
+    "sync:g3": "node scripts/sync-bundled-g3.mjs",
+    "build": "node scripts/sync-bundled-g3.mjs && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
     "pack:g3": "node scripts/build-g3-pack.mjs",
     "cap:sync": "npm run build && npx cap sync android"

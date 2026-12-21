@@ -11,6 +11,7 @@ import {
   Trash2,
   UserPlus,
   Users,
+  Volume2,
 } from 'lucide-react';
 import {
   G3_BUILDING_LESSON_COUNTS,
@@ -19,7 +20,7 @@ import {
 } from '../data/gradesRegistry';
 import { db } from '../services/db';
 import { packManager } from '../services/packManager';
-import { voiceGuide } from '../services/voiceGuide';
+import { VOICE_PROFILES, voiceGuide } from '../services/voiceGuide';
 
 const PIN_STORAGE_KEY = 'madrasat_parent_pin';
 
@@ -28,6 +29,7 @@ const PIN_STORAGE_KEY = 'madrasat_parent_pin';
  * - Protected by a simple Math Gate (e.g. 7 × 4 = ?) OR customizable 4-digit PIN
  * - Per-child progress across the 8 subjects, total study time, stars & XP
  * - "المفاهيم التي تحتاج مراجعة" from mistakes_log
+ * - Parent-Controlled Voice Selector (رسوم كرتونية / طفل / امرأة) + Preview
  * - Pack Manager UI: download, verify, or delete grade packs (G3 now, others later)
  * - Profile Management
  */
@@ -62,6 +64,9 @@ export default function ParentPortalScreen({
   const [newPin, setNewPin] = useState('');
   const [newStudentName, setNewStudentName] = useState('');
   const [newStudentGender, setNewStudentGender] = useState('boy');
+  const [voiceProfileId, setVoiceProfileId] = useState(() => voiceGuide.getVoiceProfileId());
+  const [voiceSavedMsg, setVoiceSavedMsg] = useState('');
+  const [previewingVoice, setPreviewingVoice] = useState(false);
 
   useEffect(() => {
     if (!unlocked) return;
@@ -322,6 +327,87 @@ export default function ParentPortalScreen({
                   </button>
                 </div>
               ))}
+            </div>
+          )}
+        </section>
+
+        {/* Parent-Controlled Voice Selector (إعدادات صوت المعلم / القارئ) */}
+        <section
+          aria-label="إعدادات صوت المعلم / القارئ"
+          className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
+        >
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="flex items-center gap-2 font-display text-lg font-black text-slate-900">
+                <Volume2 className="h-5 w-5 text-purple-600" />
+                <span>إعدادات صوت المعلم / القارئ</span>
+              </h2>
+              <p className="mt-0.5 text-xs font-bold text-slate-500">
+                اختر نبرة الصوت المناسبة لطفلك لتُطبّق على جميع الدروس والقراءة الصوتية:
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={async () => {
+                setPreviewingVoice(true);
+                try {
+                  await voiceGuide.previewVoice(voiceProfileId);
+                } finally {
+                  setTimeout(() => setPreviewingVoice(false), 1200);
+                }
+              }}
+              className="glossy-btn-3d touch-target flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-purple-600 to-fuchsia-600 px-5 py-3 text-sm font-black text-white"
+            >
+              <Volume2 className={`h-5 w-5 ${previewingVoice ? 'animate-bounce' : ''}`} />
+              <span>تجربة الصوت</span>
+            </button>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {VOICE_PROFILES.map((vp) => {
+              const active = voiceProfileId === vp.id;
+              return (
+                <button
+                  key={vp.id}
+                  type="button"
+                  data-voice-id={vp.id}
+                  aria-pressed={active}
+                  onClick={async () => {
+                    await voiceGuide.setVoiceProfile(vp.id);
+                    setVoiceProfileId(vp.id);
+                    setVoiceSavedMsg(`تم حفظ صوت «${vp.label}» وتطبيقه على جميع الدروس ✓`);
+                    voiceGuide.playSfx('success');
+                  }}
+                  className={`flex flex-col items-center rounded-2xl border-2 p-4 text-center transition active:scale-98 ${
+                    active
+                      ? 'border-purple-500 bg-purple-50/90 text-purple-950 ring-2 ring-purple-300 shadow-sm'
+                      : 'border-slate-200 bg-slate-50/50 text-slate-700 hover:border-purple-300'
+                  }`}
+                >
+                  <span className="text-3xl" aria-hidden="true">
+                    {vp.emoji}
+                  </span>
+                  <span className="mt-2 font-display text-base font-black">{vp.label}</span>
+                  <span className="mt-1 text-xs font-bold leading-snug text-slate-500">
+                    {vp.subtitle}
+                  </span>
+                  {active && (
+                    <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-purple-600 px-3 py-0.5 text-[11px] font-black text-white">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <span>مُفعّل حالياً</span>
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {voiceSavedMsg && (
+            <div
+              role="status"
+              className="mt-3 rounded-2xl bg-emerald-50 p-3 text-xs font-extrabold text-emerald-800 ring-1 ring-emerald-200"
+            >
+              {voiceSavedMsg}
             </div>
           )}
         </section>

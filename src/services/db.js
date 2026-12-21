@@ -7,7 +7,7 @@ import { GRADES_REGISTRY, G3_SUBJECT_BUILDINGS } from '../data/gradesRegistry';
 import { STICKERS_CATALOG } from '../data/stickers';
 
 const IDB_NAME = 'madrasat_abdelrahman_sqlite_v3';
-const IDB_VERSION = 1;
+const IDB_VERSION = 2;
 const SQLITE_DB_NAME = 'madrasat_abdelrahman';
 const MIGRATION_FLAG_KEY = 'madrasat_v3_migrated';
 
@@ -21,6 +21,7 @@ const TABLES = [
   'rewards',
   'mistakes_log',
   'installed_packs',
+  'app_settings',
 ];
 
 const DEFAULT_PROFILES = [
@@ -115,6 +116,11 @@ CREATE TABLE IF NOT EXISTS installed_packs (
   status TEXT NOT NULL DEFAULT 'not_installed',
   installed_at TEXT
 );
+CREATE TABLE IF NOT EXISTS app_settings (
+  key TEXT PRIMARY KEY NOT NULL,
+  value TEXT,
+  updated_at TEXT NOT NULL
+);
 `;
 
 class SchoolDatabase {
@@ -183,6 +189,7 @@ class SchoolDatabase {
           rewards: 'key',
           mistakes_log: 'id',
           installed_packs: 'pack_id',
+          app_settings: 'key',
         };
         for (const table of TABLES) {
           if (!db.objectStoreNames.contains(table)) {
@@ -621,6 +628,21 @@ class SchoolDatabase {
 
   async deleteInstalledPack(packId) {
     return this.remove('installed_packs', packId);
+  }
+
+  // ---- App Settings Table (voice profile, etc.) ----
+  async getSetting(key, defaultValue = null) {
+    const all = await this.getAll('app_settings');
+    const found = all.find((s) => s.key === key);
+    return found ? found.value : defaultValue;
+  }
+
+  async setSetting(key, value) {
+    return this.put('app_settings', {
+      key,
+      value: String(value ?? ''),
+      updated_at: new Date().toISOString(),
+    });
   }
 }
 

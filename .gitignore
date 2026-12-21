@@ -2,6 +2,10 @@ node_modules/
 dist/
 dist-packs/
 packs-data/
+public/books/
+public/audio/
+public/cmaps/
+public/standard_fonts/
 android/app/build/
 android/.gradle/
 android/build/

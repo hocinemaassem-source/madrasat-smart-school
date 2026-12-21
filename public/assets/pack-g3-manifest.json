@@ -2,63 +2,204 @@
   "packId": "g3",
   "gradeCode": "G3",
   "title": "حزمة السنة الثالثة ابتدائي",
-  "version": "3.0.0",
-  "baseUrl": "https://github.com/hocinemaassem-source/madrasat-smart-school/releases/download/pack-g3-v3.0.0/",
-  "archiveFile": "g3-pack-v3.0.0.zip",
+  "version": "3.1.0",
+  "bundled": true,
   "totalFiles": 1256,
   "totalBytes": 294140304,
   "audioCount": 1248,
   "pdfCount": 8,
-  "sampleFiles": [
+  "verificationFiles": [
+    {
+      "path": "books/activity.pdf",
+      "size": 61317696
+    },
+    {
+      "path": "books/arabic.pdf",
+      "size": 64346233
+    },
+    {
+      "path": "books/english.pdf",
+      "size": 5635278
+    },
+    {
+      "path": "books/history_geo.pdf",
+      "size": 15912211
+    },
+    {
+      "path": "books/islamic.pdf",
+      "size": 16923342
+    },
+    {
+      "path": "books/math.pdf",
+      "size": 43807536
+    },
+    {
+      "path": "books/math_activity.pdf",
+      "size": 24295509
+    },
+    {
+      "path": "books/science.pdf",
+      "size": 26105313
+    },
     {
       "path": "audio/activity/u1-l1.mp3",
-      "size": 103125,
-      "sha256": "fc4c6e04d804e057"
+      "size": 103125
     },
     {
-      "path": "audio/activity/u1-l2.mp3",
-      "size": 83541,
-      "sha256": "7967316c0d4deda4"
+      "path": "audio/arabic/u1-l1.mp3",
+      "size": 149061
     },
     {
-      "path": "audio/activity/u1-l3.mp3",
-      "size": 84189,
-      "sha256": "00424991367cd910"
+      "path": "audio/arabic/u2-l6.mp3",
+      "size": 104493
     },
     {
-      "path": "audio/activity/u2-l1.mp3",
-      "size": 88941,
-      "sha256": "dcb4dbc991808987"
+      "path": "audio/arabic/u7-l1.mp3",
+      "size": 121917
     },
     {
-      "path": "audio/activity/u2-l2.mp3",
-      "size": 93765,
-      "sha256": "66c270c017e66a24"
+      "path": "audio/english/u1-l1-en.mp3",
+      "size": 61797
     },
     {
-      "path": "audio/activity/u2-l3.mp3",
-      "size": 79725,
-      "sha256": "f810f41c251dd1b9"
+      "path": "audio/english/u5-l1-en.mp3",
+      "size": 82317
     },
     {
-      "path": "audio/activity/u3-l1.mp3",
-      "size": 49629,
-      "sha256": "4ca551a068e722b1"
+      "path": "audio/history_geo/u1-l1.mp3",
+      "size": 56253
     },
     {
-      "path": "audio/activity/u3-l2.mp3",
-      "size": 59061,
-      "sha256": "fbb7699f810be0da"
+      "path": "audio/history_geo/u5-l5.mp3",
+      "size": 59133
     },
     {
-      "path": "audio/activity/u3-l3.mp3",
-      "size": 57477,
-      "sha256": "2762f16be43c66fb"
+      "path": "audio/islamic/u1-l1.mp3",
+      "size": 76125
     },
     {
-      "path": "audio/activity/u4-l1.mp3",
-      "size": 58341,
-      "sha256": "d55948a7ca7e8df6"
+      "path": "audio/math/u1-l1.mp3",
+      "size": 67701
+    },
+    {
+      "path": "audio/math/u1-l10.mp3",
+      "size": 62085
+    },
+    {
+      "path": "audio/math/u3-l42.mp3",
+      "size": 40557
+    },
+    {
+      "path": "audio/math_activity/u1-l1.mp3",
+      "size": 93981
+    },
+    {
+      "path": "audio/math_activity/u1-l5.mp3",
+      "size": 98373
+    },
+    {
+      "path": "audio/math_activity/u4-l46.mp3",
+      "size": 87501
+    },
+    {
+      "path": "audio/science/u1-l1.mp3",
+      "size": 77349
+    },
+    {
+      "path": "audio/science/u2-l2.mp3",
+      "size": 64389
+    },
+    {
+      "path": "audio/words/ar/00ab8d6e4966.mp3",
+      "size": 10749
+    },
+    {
+      "path": "audio/words/ar/06a584138705.mp3",
+      "size": 5997
+    },
+    {
+      "path": "audio/words/ar/1672f273b000.mp3",
+      "size": 9309
+    },
+    {
+      "path": "audio/words/ar/288bfe9f2589.mp3",
+      "size": 7437
+    },
+    {
+      "path": "audio/words/ar/37baea3a262a.mp3",
+      "size": 8733
+    },
+    {
+      "path": "audio/words/ar/4561ca4c1575.mp3",
+      "size": 6645
+    },
+    {
+      "path": "audio/words/ar/5333ff8c84cf.mp3",
+      "size": 9453
+    },
+    {
+      "path": "audio/words/ar/61476c8cdd05.mp3",
+      "size": 6933
+    },
+    {
+      "path": "audio/words/ar/6f0faf0ae916.mp3",
+      "size": 8877
+    },
+    {
+      "path": "audio/words/ar/7f0486b9599f.mp3",
+      "size": 8013
+    },
+    {
+      "path": "audio/words/ar/8ac0ed687014.mp3",
+      "size": 8949
+    },
+    {
+      "path": "audio/words/ar/9b006b00e02b.mp3",
+      "size": 9453
+    },
+    {
+      "path": "audio/words/ar/a69b8b1fa44c.mp3",
+      "size": 6357
+    },
+    {
+      "path": "audio/words/ar/b8ce6642b8de.mp3",
+      "size": 7077
+    },
+    {
+      "path": "audio/words/ar/c45321727116.mp3",
+      "size": 6069
+    },
+    {
+      "path": "audio/words/ar/d851f0b60ac5.mp3",
+      "size": 8517
+    },
+    {
+      "path": "audio/words/ar/e6d447b75438.mp3",
+      "size": 6933
+    },
+    {
+      "path": "audio/words/ar/f32209a4abdc.mp3",
+      "size": 8589
+    },
+    {
+      "path": "audio/words/en/1b5ae0b45bab.mp3",
+      "size": 5997
+    },
+    {
+      "path": "audio/words/en/5bf8daef1675.mp3",
+      "size": 5997
+    },
+    {
+      "path": "audio/words/en/98d45500f0ae.mp3",
+      "size": 9525
+    },
+    {
+      "path": "audio/words/en/e5d0d7a00d91.mp3",
+      "size": 5997
+    },
+    {
+      "path": "audio/words/ar/d0068f89a744.mp3",
+      "size": 24364
     }
   ]
 }
