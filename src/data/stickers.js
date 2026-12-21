@@ -50,12 +50,12 @@ export const STICKERS_CATALOG = [
     condition: (stats) => (stats.bySubject.english || 0) >= 1,
   },
   {
-    id: 'french_bloom',
-    title: 'زهرة الفرنسية',
-    desc: 'أكملت درساً في اللغة الفرنسية',
-    emoji: '🌿',
+    id: 'civic_citizen',
+    title: 'المواطن الصغير',
+    desc: 'أكملت درساً في التربية المدنية',
+    emoji: '🏛️',
     color: 'from-green-500 to-emerald-600',
-    condition: (stats) => (stats.bySubject.french || 0) >= 1,
+    condition: (stats) => (stats.bySubject.civic || 0) >= 1,
   },
   {
     id: 'islamic_heart',

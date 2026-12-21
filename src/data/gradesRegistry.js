@@ -261,13 +261,13 @@ export const G3_SUBJECT_BUILDINGS = [
     voiceIntro: 'أهلاً بك في قلعة التاريخ والجغرافيا! هيا نكتشف تاريخ الجزائر والعالم!',
   },
   {
-    id: 'french',
-    title: 'اللغة الفرنسية',
-    shortTitle: 'الفرنسية',
-    buildingDesc: 'حديقة اللغة الفرنسية الزجاجية',
+    id: 'civic',
+    title: 'التربية المدنية',
+    shortTitle: 'المدنية',
+    buildingDesc: 'بيت المواطنة والتربية المدنية',
     color: '#16A34A',
     badgeBg: 'from-green-600 to-emerald-700',
-    bookIds: ['french'],
+    bookIds: ['civic'],
     hotspot: { x: 18, y: 59, width: 30, height: 14 },
     labelPos: { x: 19, y: 51 },
     doorPos: { x: 25, y: 64 },
@@ -276,7 +276,7 @@ export const G3_SUBJECT_BUILDINGS = [
       { x: 42, y: 68 },
       { x: 26, y: 64 },
     ],
-    voiceIntro: 'بونجور! مرحباً بك في حديقة اللغة الفرنسية الجميلة!',
+    voiceIntro: 'مرحباً بك في بيت التربية المدنية والمواطنة الصالحة!',
   },
   {
     id: 'voice_coach',
@@ -308,7 +308,7 @@ const BOOK_LOADERS = {
   english: () => import('./subjects/english.json').then((m) => m.default),
   islamic: () => import('./subjects/islamic.json').then((m) => m.default),
   history_geo: () => import('./subjects/history_geo.json').then((m) => m.default),
-  french: () => import('./subjects/french.json').then((m) => m.default),
+  civic: () => import('./subjects/civic.json').then((m) => m.default),
 };
 
 const bookCache = new Map();
@@ -342,6 +342,6 @@ export const G3_BUILDING_LESSON_COUNTS = {
   english: 18,
   islamic: 31,
   history_geo: 36,
-  french: 7,
+  civic: 19,
   voice_coach: 12,
 };

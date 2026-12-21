@@ -15,14 +15,14 @@ const DEFAULT_PACK_CONFIGS = {
     packId: 'g3',
     gradeCode: 'G3',
     title: 'قرية السنة الثالثة ابتدائي',
-    version: '3.1.0',
+    version: '3.2.0',
     bundled: true,
     manifestUrl:
-      'https://github.com/hocinemaassem-source/madrasat-smart-school/releases/download/pack-g3-v3.1.0/manifest.json',
+      'https://github.com/hocinemaassem-source/madrasat-smart-school/releases/download/pack-g3-v3.2.0/manifest.json',
     localManifestUrl: './assets/pack-g3-manifest.json',
-    estimatedMb: 280.5,
-    audioCount: 1248,
-    pdfCount: 8,
+    estimatedMb: 295.5,
+    audioCount: 1267,
+    pdfCount: 9,
   },
 };
 
@@ -38,6 +38,7 @@ const G3_CORE_VERIFY_FILES = [
   'books/islamic.pdf',
   'books/history_geo.pdf',
   'books/english.pdf',
+  'books/civic.pdf',
   'audio/arabic/u1-l1.mp3',
   'audio/activity/u1-l1.mp3',
   'audio/math/u1-l1.mp3',
@@ -46,6 +47,7 @@ const G3_CORE_VERIFY_FILES = [
   'audio/islamic/u1-l1.mp3',
   'audio/history_geo/u1-l1.mp3',
   'audio/english/u1-l1.mp3',
+  'audio/civic/u1-l1.mp3',
 ];
 
 class PackManager {
@@ -454,7 +456,7 @@ class PackManager {
         valid: true,
         fileCount: record.file_count,
         totalMb: (totalBytes / 1024 / 1024).toFixed(1),
-        message: `تم التحقق الفعلي بنجاح: جميع الكتب الثمانية (PDF) والملفات الصوتية (1,248 MP3) سليمة ومخزّنة محلياً بدون إنترنت ✓`,
+        message: `تم التحقق الفعلي بنجاح: جميع الكتب التسعة (PDF) والملفات الصوتية (1,267 MP3) سليمة ومخزّنة محلياً بدون إنترنت ✓`,
       };
     }
 

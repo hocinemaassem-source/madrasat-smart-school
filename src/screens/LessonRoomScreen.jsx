@@ -154,8 +154,8 @@ export default function LessonRoomScreen({
         audioFile: lesson.audioFile,
         fallbackText: lesson.audioText || lesson.explanation.summary,
         extraAudioFile: book?.id === 'english' ? `./audio/english/${lesson.id}-en.mp3` : null,
-        extraText: lesson.audioEnText || lesson.audioFrText || null,
-        extraLang: book?.id === 'english' ? 'en-US' : book?.id === 'french' ? 'fr-FR' : null,
+        extraText: lesson.audioEnText || null,
+        extraLang: book?.id === 'english' ? 'en-US' : null,
       });
     }
     const pts = lesson.explanation?.points || [];
@@ -525,7 +525,7 @@ export default function LessonRoomScreen({
                     onClick={() =>
                       voiceGuide.playAudio(b.audioFile, {
                         fallbackText: b.en,
-                        lang: book?.id === 'french' ? 'fr-FR' : 'en-US',
+                        lang: 'en-US',
                       })
                     }
                     className="flex items-center justify-between gap-3 rounded-2xl border-2 border-blue-200 bg-blue-50/60 p-3.5 text-right transition hover:border-blue-400 active:scale-95"

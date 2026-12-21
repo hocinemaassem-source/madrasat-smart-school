@@ -297,7 +297,11 @@ class SchoolDatabase {
     }
 
     const existingSubjects = await this.getAll('subjects');
-    if (existingSubjects.length === 0) {
+    const hasFrench = existingSubjects.some((s) => s.id === 'french');
+    if (hasFrench) {
+      await this.remove('subjects', 'french');
+    }
+    if (existingSubjects.length === 0 || hasFrench || !existingSubjects.some((s) => s.id === 'civic')) {
       for (const s of G3_SUBJECT_BUILDINGS) {
         await this.put('subjects', {
           id: s.id,
@@ -407,7 +411,6 @@ class SchoolDatabase {
       }
 
       for (const lp of lessonProgress) {
-        if (lp.bookId === 'civic') continue; // Civic Education removed in G3 Courtyard
         const profileId = idMap.get(lp.studentId) || 'profile_abdelrahman';
         const bookId = lp.bookId || 'arabic';
         const lessonId = lp.lessonId || 'u1-l1';

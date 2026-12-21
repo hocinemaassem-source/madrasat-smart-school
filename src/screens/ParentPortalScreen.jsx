@@ -444,7 +444,7 @@ export default function ParentPortalScreen({
                     </div>
                     <p className="mt-0.5 text-xs font-bold text-slate-500">
                       {isG3
-                        ? `1,248 ملف صوتي MP3 + 8 كتب مدرسية PDF (~280.5 MB)`
+                        ? `1,267 ملف صوتي MP3 + 9 كتب مدرسية PDF (~295.5 MB)`
                         : 'سيتم إضافتها كحزمة مستقلة قابلة للتحميل مستقبلاً'}
                     </p>
                   </div>

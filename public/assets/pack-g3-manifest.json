@@ -4,10 +4,10 @@
   "title": "حزمة السنة الثالثة ابتدائي",
   "version": "3.1.0",
   "bundled": true,
-  "totalFiles": 1256,
-  "totalBytes": 294140304,
-  "audioCount": 1248,
-  "pdfCount": 8,
+  "totalFiles": 1276,
+  "totalBytes": 309803662,
+  "audioCount": 1267,
+  "pdfCount": 9,
   "verificationFiles": [
     {
       "path": "books/activity.pdf",
@@ -16,6 +16,10 @@
     {
       "path": "books/arabic.pdf",
       "size": 64346233
+    },
+    {
+      "path": "books/civic.pdf",
+      "size": 14911026
     },
     {
       "path": "books/english.pdf",
@@ -42,164 +46,164 @@
       "size": 26105313
     },
     {
-      "path": "audio/activity/u1-l1.mp3",
-      "size": 103125
-    },
-    {
-      "path": "audio/arabic/u1-l1.mp3",
-      "size": 149061
-    },
-    {
-      "path": "audio/arabic/u2-l6.mp3",
-      "size": 104493
-    },
-    {
-      "path": "audio/arabic/u7-l1.mp3",
-      "size": 121917
-    },
-    {
-      "path": "audio/english/u1-l1-en.mp3",
-      "size": 61797
-    },
-    {
-      "path": "audio/english/u5-l1-en.mp3",
-      "size": 82317
-    },
-    {
       "path": "audio/history_geo/u1-l1.mp3",
       "size": 56253
-    },
-    {
-      "path": "audio/history_geo/u5-l5.mp3",
-      "size": 59133
-    },
-    {
-      "path": "audio/islamic/u1-l1.mp3",
-      "size": 76125
-    },
-    {
-      "path": "audio/math/u1-l1.mp3",
-      "size": 67701
-    },
-    {
-      "path": "audio/math/u1-l10.mp3",
-      "size": 62085
-    },
-    {
-      "path": "audio/math/u3-l42.mp3",
-      "size": 40557
-    },
-    {
-      "path": "audio/math_activity/u1-l1.mp3",
-      "size": 93981
-    },
-    {
-      "path": "audio/math_activity/u1-l5.mp3",
-      "size": 98373
-    },
-    {
-      "path": "audio/math_activity/u4-l46.mp3",
-      "size": 87501
     },
     {
       "path": "audio/science/u1-l1.mp3",
       "size": 77349
     },
     {
-      "path": "audio/science/u2-l2.mp3",
-      "size": 64389
+      "path": "audio/science/u1-l5.mp3",
+      "size": 49485
+    },
+    {
+      "path": "audio/math_activity/u1-l1.mp3",
+      "size": 93981
+    },
+    {
+      "path": "audio/math_activity/u2-l14.mp3",
+      "size": 96717
+    },
+    {
+      "path": "audio/math_activity/u4-l54.mp3",
+      "size": 61437
+    },
+    {
+      "path": "audio/math/u1-l1.mp3",
+      "size": 67701
+    },
+    {
+      "path": "audio/math/u2-l19.mp3",
+      "size": 64461
+    },
+    {
+      "path": "audio/math/u4-l59.mp3",
+      "size": 62229
+    },
+    {
+      "path": "audio/english/u1-l1-en.mp3",
+      "size": 61797
+    },
+    {
+      "path": "audio/english/u4-l3-en.mp3",
+      "size": 74253
+    },
+    {
+      "path": "audio/activity/u1-l1.mp3",
+      "size": 103125
+    },
+    {
+      "path": "audio/civic/u1-l1.mp3",
+      "size": 41057
+    },
+    {
+      "path": "audio/civic/u1-l4.mp3",
+      "size": 35806
+    },
+    {
+      "path": "audio/islamic/u1-l1.mp3",
+      "size": 76125
+    },
+    {
+      "path": "audio/islamic/u3-l2.mp3",
+      "size": 62805
+    },
+    {
+      "path": "audio/arabic/u1-l1.mp3",
+      "size": 149061
+    },
+    {
+      "path": "audio/arabic/u4-l4.mp3",
+      "size": 95133
     },
     {
       "path": "audio/words/ar/00ab8d6e4966.mp3",
       "size": 10749
     },
     {
-      "path": "audio/words/ar/06a584138705.mp3",
-      "size": 5997
+      "path": "audio/words/ar/0deba2f667b5.mp3",
+      "size": 27029
     },
     {
-      "path": "audio/words/ar/1672f273b000.mp3",
-      "size": 9309
+      "path": "audio/words/ar/1ebbaa6a4985.mp3",
+      "size": 17860
     },
     {
-      "path": "audio/words/ar/288bfe9f2589.mp3",
-      "size": 7437
+      "path": "audio/words/ar/2b40d55aa18e.mp3",
+      "size": 8157
     },
     {
-      "path": "audio/words/ar/37baea3a262a.mp3",
-      "size": 8733
-    },
-    {
-      "path": "audio/words/ar/4561ca4c1575.mp3",
+      "path": "audio/words/ar/3a20697ce62c.mp3",
       "size": 6645
     },
     {
-      "path": "audio/words/ar/5333ff8c84cf.mp3",
-      "size": 9453
+      "path": "audio/words/ar/48d45ada1dd1.mp3",
+      "size": 7077
     },
     {
-      "path": "audio/words/ar/61476c8cdd05.mp3",
-      "size": 6933
+      "path": "audio/words/ar/56445dbd93ed.mp3",
+      "size": 6645
+    },
+    {
+      "path": "audio/words/ar/62edb2d6db8b.mp3",
+      "size": 8949
     },
     {
       "path": "audio/words/ar/6f0faf0ae916.mp3",
       "size": 8877
     },
     {
-      "path": "audio/words/ar/7f0486b9599f.mp3",
-      "size": 8013
+      "path": "audio/words/ar/7ed00a185460.mp3",
+      "size": 6645
     },
     {
-      "path": "audio/words/ar/8ac0ed687014.mp3",
+      "path": "audio/words/ar/89416579c5a4.mp3",
+      "size": 7149
+    },
+    {
+      "path": "audio/words/ar/9905c110dc8f.mp3",
+      "size": 6501
+    },
+    {
+      "path": "audio/words/ar/a4764d18f30b.mp3",
+      "size": 8373
+    },
+    {
+      "path": "audio/words/ar/b649cfbfcf60.mp3",
+      "size": 6141
+    },
+    {
+      "path": "audio/words/ar/c33415cf1211.mp3",
+      "size": 8733
+    },
+    {
+      "path": "audio/words/ar/d4da07aab823.mp3",
       "size": 8949
     },
     {
-      "path": "audio/words/ar/9b006b00e02b.mp3",
-      "size": 9453
+      "path": "audio/words/ar/e362af7ad25f.mp3",
+      "size": 8085
     },
     {
-      "path": "audio/words/ar/a69b8b1fa44c.mp3",
-      "size": 6357
+      "path": "audio/words/ar/ee9466b68295.mp3",
+      "size": 7005
     },
     {
-      "path": "audio/words/ar/b8ce6642b8de.mp3",
-      "size": 7077
+      "path": "audio/words/ar/fe524fff8281.mp3",
+      "size": 7365
     },
     {
-      "path": "audio/words/ar/c45321727116.mp3",
-      "size": 6069
-    },
-    {
-      "path": "audio/words/ar/d851f0b60ac5.mp3",
-      "size": 8517
-    },
-    {
-      "path": "audio/words/ar/e6d447b75438.mp3",
-      "size": 6933
-    },
-    {
-      "path": "audio/words/ar/f32209a4abdc.mp3",
-      "size": 8589
-    },
-    {
-      "path": "audio/words/en/1b5ae0b45bab.mp3",
+      "path": "audio/words/en/41ffe69d75e4.mp3",
       "size": 5997
     },
     {
-      "path": "audio/words/en/5bf8daef1675.mp3",
-      "size": 5997
+      "path": "audio/words/en/75d8a11efeda.mp3",
+      "size": 6717
     },
     {
-      "path": "audio/words/en/98d45500f0ae.mp3",
-      "size": 9525
-    },
-    {
-      "path": "audio/words/en/e5d0d7a00d91.mp3",
-      "size": 5997
-    },
-    {
-      "path": "audio/words/ar/d0068f89a744.mp3",
-      "size": 24364
+      "path": "audio/words/en/bded896931ef.mp3",
+      "size": 10317
     }
   ]
 }

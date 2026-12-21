@@ -113,7 +113,7 @@ export default function PackDownloadScreen({ packId = 'g3', onReady, onBack }) {
             </span>
             <span className="inline-flex items-center gap-1 text-teal-700">
               <ShieldCheck className="h-4 w-4" />
-              <span>فحص فعلي للكتب الـ 8 والصوتيات</span>
+              <span>فحص فعلي للكتب الـ 9 والصوتيات</span>
             </span>
           </div>
         </div>
