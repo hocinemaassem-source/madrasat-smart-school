@@ -1,0 +1,64 @@
+{
+  "packId": "g3",
+  "gradeCode": "G3",
+  "title": "حزمة السنة الثالثة ابتدائي",
+  "version": "3.0.0",
+  "baseUrl": "https://github.com/hocinemaassem-source/madrasat-smart-school/releases/download/pack-g3-v3.0.0/",
+  "archiveFile": "g3-pack-v3.0.0.zip",
+  "totalFiles": 1256,
+  "totalBytes": 294140304,
+  "audioCount": 1248,
+  "pdfCount": 8,
+  "sampleFiles": [
+    {
+      "path": "audio/activity/u1-l1.mp3",
+      "size": 103125,
+      "sha256": "fc4c6e04d804e057"
+    },
+    {
+      "path": "audio/activity/u1-l2.mp3",
+      "size": 83541,
+      "sha256": "7967316c0d4deda4"
+    },
+    {
+      "path": "audio/activity/u1-l3.mp3",
+      "size": 84189,
+      "sha256": "00424991367cd910"
+    },
+    {
+      "path": "audio/activity/u2-l1.mp3",
+      "size": 88941,
+      "sha256": "dcb4dbc991808987"
+    },
+    {
+      "path": "audio/activity/u2-l2.mp3",
+      "size": 93765,
+      "sha256": "66c270c017e66a24"
+    },
+    {
+      "path": "audio/activity/u2-l3.mp3",
+      "size": 79725,
+      "sha256": "f810f41c251dd1b9"
+    },
+    {
+      "path": "audio/activity/u3-l1.mp3",
+      "size": 49629,
+      "sha256": "4ca551a068e722b1"
+    },
+    {
+      "path": "audio/activity/u3-l2.mp3",
+      "size": 59061,
+      "sha256": "fbb7699f810be0da"
+    },
+    {
+      "path": "audio/activity/u3-l3.mp3",
+      "size": 57477,
+      "sha256": "2762f16be43c66fb"
+    },
+    {
+      "path": "audio/activity/u4-l1.mp3",
+      "size": 58341,
+      "sha256": "d55948a7ca7e8df6"
+    }
+  ]
+}

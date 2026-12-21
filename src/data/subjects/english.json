@@ -1,0 +1,2671 @@
+{
+  "id": "english",
+  "title": "اللغة الإنجليزية",
+  "subtitle": "My Book of English — Year 3 Primary",
+  "pdf": "./books/english.pdf",
+  "pdfFileName": "english.pdf",
+  "totalPages": 19,
+  "language": "en",
+  "icon": "🔤",
+  "theme": {
+    "primary": "#0284C7",
+    "soft": "#E0F2FE",
+    "surface": "#F0F9FF"
+  },
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "Unit 1: Me, My Family and My Friends",
+      "pageRange": "2 – 4",
+      "status": "ready",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "Greetings & Introducing Myself (التَّحِيَّةُ وَالتَّعْريفُ بِالنَّفْسِ)",
+          "category": "I Listen and Repeat",
+          "page": 2,
+          "pages": [
+            2
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "تَعَلَّمْ كَيْفَ تُحَيّي أَصْدِقاءَكَ وَتُعَرِّفَ بِنَفْسِكَ بِاللُّغَةِ الإِنْجِليزِيَّةِ. اسْتَمِعْ لِلنُّطْقِ الإِنْجِليزِيِّ بِالسُّرْعَةِ البَطيئَةِ أَوِ العادِيَّةِ وَكَرِّرْ مَعَ الصَّوْتِ.",
+          "audioEnText": "Hello! Good morning! My name is Meriem. What is your name? Hi, Meriem! I am Yacine. How old are you? I am eight years old. Nice to meet you! Goodbye!",
+          "explanation": {
+            "summary": "في هٰذا الدَّرْسِ نَتَعَلَّمُ كَلِماتِ التَّحِيَّةِ بِاللُّغَةِ الإِنْجِليزِيَّةِ (Hello, Good morning, Goodbye) وَكَيْفَ نَسْأَلُ عَنِ الاِسْمِ وَالعُمْرِ وَنُجيبُ بِطَريقَةٍ مُهَذَّبَةٍ.",
+            "bilingual": [
+              {
+                "en": "Hello! / Hi!",
+                "ar": "مَرْحَباً! / أَهْلاً!",
+                "phonics": "/həˈloʊ/ — هَـلُو",
+                "audioFile": "./audio/words/en/fb2a38013b18.mp3"
+              },
+              {
+                "en": "Good morning!",
+                "ar": "صَباحُ الخَيْرِ!",
+                "phonics": "/ɡʊd ˈmɔːrnɪŋ/",
+                "audioFile": "./audio/words/en/c6234ae78abf.mp3"
+              },
+              {
+                "en": "Good afternoon!",
+                "ar": "مَساءُ الخَيْرِ!",
+                "phonics": "/ɡʊd ˌæftərˈnuːn/",
+                "audioFile": "./audio/words/en/75d8a11efeda.mp3"
+              },
+              {
+                "en": "My name is Adam.",
+                "ar": "اِسْمي آدَمُ.",
+                "phonics": "ماي نَيْم إِز آدَم",
+                "audioFile": "./audio/words/en/e0cf04542798.mp3"
+              },
+              {
+                "en": "How old are you?",
+                "ar": "كَمْ عُمْرُكَ؟",
+                "phonics": "هاو أولْد آر يو؟",
+                "audioFile": "./audio/words/en/c1d7f5893bad.mp3"
+              },
+              {
+                "en": "I am eight years old.",
+                "ar": "عُمْري ثَماني سَنَواتٍ.",
+                "phonics": "آي آم إِيت ييرْز أولْد",
+                "audioFile": "./audio/words/en/67b8c439caab.mp3"
+              },
+              {
+                "en": "Nice to meet you!",
+                "ar": "سَعيدٌ بِلِقائِكَ!",
+                "phonics": "نايْس تو ميت يو",
+                "audioFile": "./audio/words/en/cfbdfc4344d4.mp3"
+              },
+              {
+                "en": "Goodbye! / Bye!",
+                "ar": "إِلى اللِّقاءِ!",
+                "phonics": "غُودْ باي",
+                "audioFile": "./audio/words/en/86a8b12ae60b.mp3"
+              }
+            ],
+            "keyPoints": [
+              "لِلتَّعْريفِ بِاسْمِكَ تَقولُ: My name is ... أَوْ I am ...",
+              "لِلسُّؤالِ عَنِ الاِسْمِ: What is your name?",
+              "لِلسُّؤالِ عَنِ العُمْرِ: How old are you? وَالإِجابَةُ: I am eight years old."
+            ],
+            "tip": "اضْغَطْ عَلى زِرِّ «بَطيء» في مُشَغِّلِ الصَّوْتِ لِتَسْمَعَ نُطْقَ كُلِّ كَلِمَةٍ إِنْجِليزِيَّةٍ بِوُضوحٍ تامٍّ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Complete",
+              "prompt": "Complete: Hello! My ______ is Adam.",
+              "answer": "Hello! My **name** is Adam."
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Answer",
+              "prompt": "Answer: How old are you?",
+              "answer": "I am **eight (8)** years old."
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Match",
+              "prompt": "When do we say 'Good morning'?",
+              "answer": "Good morning  ↔  In the morning (في الصَّباحِ)."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "كَيْفَ نَقولُ «صَباحُ الخَيْرِ» بِاللُّغَةِ الإِنْجِليزِيَّةِ؟",
+              "options": [
+                "Goodbye",
+                "Good morning",
+                "My name",
+                "Thank you"
+              ],
+              "answer": 1,
+              "explanation": "Good morning تعني صباح الخير!"
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ عِبارَةٍ إِنْجِليزِيَّةٍ بِمَعْناها العَرَبِيِّ:",
+              "pairs": [
+                {
+                  "right": "Hello!",
+                  "left": "مَرْحَباً!"
+                },
+                {
+                  "right": "Goodbye!",
+                  "left": "إِلى اللِّقاءِ!"
+                },
+                {
+                  "right": "Nice to meet you!",
+                  "left": "سَعيدٌ بِلِقائِكَ!"
+                }
+              ],
+              "explanation": "Excellent! أَحْسَنْتَ!"
+            },
+            {
+              "type": "tf",
+              "question": "لِلسُّؤالِ عَنِ العُمْرِ بِالإِنْجِليزِيَّةِ نَقولُ: How old are you?",
+              "answer": true,
+              "explanation": "صَحيحٌ! How old are you? تعني: كم عمرك؟"
+            }
+          ],
+          "audioFile": "./audio/english/u1-l1.mp3",
+          "audioEnFile": "./audio/english/u1-l1-en.mp3"
+        },
+        {
+          "id": "u1-l2",
+          "title": "My Family Members (أَفْرادُ عائِلَتي)",
+          "category": "Vocabulary & Grammar",
+          "page": 3,
+          "pages": [
+            3
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "نَتَعَرَّفُ فِي هٰذا الدَّرْسِ عَلى أَفْرادِ العائِلَةِ بِاللُّغَةِ الإِنْجِليزِيَّةِ، وَالفَرْقِ بَيْنَ الضَّميرِ He لِلْمُذَكَّرِ وَShe لِلْمُؤَنَّثِ.",
+          "audioEnText": "This is my family. Father. Mother. Brother. Sister. Grandfather. Grandmother. He is my father. She is my mother. He is my brother. She is my sister.",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ أَسْماءَ أَفْرادِ العائِلَةِ (Father, Mother, Brother, Sister, Grandfather, Grandmother) وَكَيْفَ نَسْتَعْمِلُ الضَّميرَ «He» لِلْمُذَكَّرِ وَ«She» لِلْمُؤَنَّثِ.",
+            "bilingual": [
+              {
+                "en": "Father / Dad",
+                "ar": "الأَبُ",
+                "phonics": "/ˈfɑːðər/",
+                "audioFile": "./audio/words/en/40786fdf9249.mp3"
+              },
+              {
+                "en": "Mother / Mum",
+                "ar": "الأُمُّ",
+                "phonics": "/ˈmʌðər/",
+                "audioFile": "./audio/words/en/487f9381539e.mp3"
+              },
+              {
+                "en": "Brother",
+                "ar": "الأَخُ",
+                "phonics": "/ˈbrʌðər/",
+                "audioFile": "./audio/words/en/b6225bdd14c0.mp3"
+              },
+              {
+                "en": "Sister",
+                "ar": "الأُخْتُ",
+                "phonics": "/ˈsɪstər/",
+                "audioFile": "./audio/words/en/71aafad2b0cd.mp3"
+              },
+              {
+                "en": "Grandfather",
+                "ar": "الجَدُّ",
+                "phonics": "/ˈɡrændfɑːðər/",
+                "audioFile": "./audio/words/en/6e9e70855128.mp3"
+              },
+              {
+                "en": "Grandmother",
+                "ar": "الجَدَّةُ",
+                "phonics": "/ˈɡrændmʌðər/",
+                "audioFile": "./audio/words/en/8f6f1faadfbc.mp3"
+              }
+            ],
+            "keyPoints": [
+              "He = هُوَ (لِلْمُذَكَّرِ: He is my father / He is my brother).",
+              "She = هِيَ (لِلْمُؤَنَّثِ: She is my mother / She is my sister).",
+              "This is my family = هٰذِهِ عائِلَتي."
+            ],
+            "tip": "انْقُرْ عَلى أَيِّ كَلِمَةٍ في البِطاقاتِ أَعْلاهُ لِتَسْمَعَ نُطْقَها مُباشَرَةً!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Use 'He' or 'She'",
+              "prompt": "a) ___ is my father.  b) ___ is my mother.  c) ___ is my sister.  d) ___ is my brother.",
+              "answer": "a) **He** is my father.\nb) **She** is my mother.\nc) **She** is my sister.\nd) **He** is my brother."
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Introduce your family",
+              "prompt": "Read aloud: This is my family. I love my parents!",
+              "answer": "المَعْنى: هٰذِهِ عائِلَتي. أَنا أُحِبُّ والِدَيَّ!"
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "أَيُّ ضَميرٍ نَضَعُ في الجُمْلَةِ: «_____ is my sister»؟",
+              "options": [
+                "He",
+                "She",
+                "It",
+                "We"
+              ],
+              "answer": 1,
+              "explanation": "نَسْتَعْمِلُ «She» لِلْمُؤَنَّثِ (sister = أُخْت)."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ فَرْدٍ مِنَ العائِلَةِ بِتَرْجَمَتِهِ:",
+              "pairs": [
+                {
+                  "right": "Father",
+                  "left": "الأَبُ"
+                },
+                {
+                  "right": "Mother",
+                  "left": "الأُمُّ"
+                },
+                {
+                  "right": "Brother",
+                  "left": "الأَخُ"
+                },
+                {
+                  "right": "Sister",
+                  "left": "الأُخْتُ"
+                }
+              ],
+              "explanation": "Great job! أحسنت!"
+            },
+            {
+              "type": "tf",
+              "question": "كَلِمَةُ «Grandfather» تَعْني الجَدُّ.",
+              "answer": true,
+              "explanation": "صَحيحٌ! Grandfather = الجَدُّ، وَGrandmother = الجَدَّةُ."
+            }
+          ],
+          "audioFile": "./audio/english/u1-l2.mp3",
+          "audioEnFile": "./audio/english/u1-l2-en.mp3"
+        },
+        {
+          "id": "u1-l3",
+          "title": "Numbers (0–10) & Phonics (/i/ and /ai/)",
+          "category": "Numbers & Phonics",
+          "page": 4,
+          "pages": [
+            4
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "نَتَعَلَّمُ اليَوْمَ الأَرْقامَ مِنْ صِفْرٍ إِلى عَشَرَةٍ بِالإِنْجِليزِيَّةِ، وَنُمَيِّزُ بَيْنَ الصَّوْتِ القَصيرِ فِي six وَالصَّوْتِ الطَّويلِ فِي five.",
+          "audioEnText": "Zero, one, two, three, four, five, six, seven, eight, nine, ten. Short sound: six, sister, in, sit. Long sound: five, nine, hi, my.",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ العَدَّ مِنْ 0 إِلى 10 بِاللُّغَةِ الإِنْجِليزِيَّةِ، وَنُقارِنُ بَيْنَ الصَّوْتِ القَصيرِ /i/ مِثْلَ (six, sister) وَالصَّوْتِ الطَّويلِ /ai/ مِثْلَ (five, nine, hi).",
+            "bilingual": [
+              {
+                "en": "Zero - One - Two",
+                "ar": "٠ - ١ - ٢",
+                "phonics": "زيرو - وان - تو",
+                "audioFile": "./audio/words/en/98d45500f0ae.mp3"
+              },
+              {
+                "en": "Three - Four - Five",
+                "ar": "٣ - ٤ - ٥",
+                "phonics": "ثْري - فور - فايْف",
+                "audioFile": "./audio/words/en/14719405287b.mp3"
+              },
+              {
+                "en": "Six - Seven - Eight",
+                "ar": "٦ - ٧ - ٨",
+                "phonics": "سِكْس - سِفِن - إِيت",
+                "audioFile": "./audio/words/en/fe545eb3313d.mp3"
+              },
+              {
+                "en": "Nine - Ten",
+                "ar": "٩ - ١٠",
+                "phonics": "نايْن - تِن",
+                "audioFile": "./audio/words/en/b5818307f1d4.mp3"
+              },
+              {
+                "en": "six / sister",
+                "ar": "صَوْتٌ قَصيرٌ /i/",
+                "phonics": "/sɪks/ — /ˈsɪstər/",
+                "audioFile": "./audio/words/en/f5c3d7fb0d75.mp3"
+              },
+              {
+                "en": "five / nine",
+                "ar": "صَوْتٌ طَويلٌ /ai/",
+                "phonics": "/faɪv/ — /naɪn/",
+                "audioFile": "./audio/words/en/5d9664867ad4.mp3"
+              }
+            ],
+            "keyPoints": [
+              "الصَّوْتُ القَصيرُ /i/ يَظْهَرُ في: six, sister, in, sit.",
+              "الصَّوْتُ الطَّويلُ /ai/ يَظْهَرُ في: five, nine, hi, my."
+            ],
+            "tip": "جَرِّبْ التَّبْديلَ بَيْنَ «بَطيء» وَ«عادي» لِتُساعِدَ أُذُنَكَ عَلى تَمْييزِ الأَصْواتِ الإِنْجِليزِيَّةِ."
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Write in letters",
+              "prompt": "Write in letters: 3 = _____, 8 = _____, 10 = _____",
+              "answer": "3 = **three**, 8 = **eight**, 10 = **ten**"
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 & 3 — Phonics",
+              "prompt": "Circle the word with /i/ sound (six / nine), and the word with /ai/ sound (sister / five).",
+              "answer": "• صَوْتُ /i/ القَصيرُ: **six**\n• صَوْتُ /ai/ الطَّويلُ: **five**"
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "كَيْفَ نَكْتُبُ الرَّقْمَ (8) بِالحُروفِ الإِنْجِليزِيَّةِ؟",
+              "options": [
+                "Seven",
+                "Eight",
+                "Nine",
+                "Six"
+              ],
+              "answer": 1,
+              "explanation": "8 = Eight!"
+            },
+            {
+              "type": "mcq",
+              "question": "أَيُّ كَلِمَةٍ تَحْتَوي عَلى الصَّوْتِ الطَّويلِ /ai/؟",
+              "options": [
+                "six",
+                "sister",
+                "five",
+                "sit"
+              ],
+              "answer": 2,
+              "explanation": "كَلِمَةُ «five» تَحْتَوي عَلى الصَّوْتِ الطَّويلِ /ai/."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ رَقْمٍ بِاسْمِهِ الإِنْجِليزِيِّ:",
+              "pairs": [
+                {
+                  "right": "3",
+                  "left": "Three"
+                },
+                {
+                  "right": "5",
+                  "left": "Five"
+                },
+                {
+                  "right": "10",
+                  "left": "Ten"
+                }
+              ],
+              "explanation": "Well done! عمل رائع!"
+            }
+          ],
+          "audioFile": "./audio/english/u1-l3.mp3",
+          "audioEnFile": "./audio/english/u1-l3-en.mp3"
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "Unit 2: My School (مَدْرَسَتي)",
+      "pageRange": "5 – 7",
+      "status": "ready",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "School Objects & Classroom (الأَدَواتُ المَدْرَسِيَّةُ وَالقِسْمُ)",
+          "category": "I Listen and Repeat",
+          "page": 5,
+          "pages": [
+            5
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "فِي هٰذا الدَّرْسِ نَتَعَلَّمُ أَسْماءَ الأَدَواتِ المَدْرَسِيَّةِ وَأَشْياءِ القِسْمِ بِاللُّغَةِ الإِنْجِليزِيَّةِ، وَكَيْفَ نَسْأَلُ عَنْها بِاسْتِعْمالِ: What is this? وَنُجيبُ بِـ: It is a ...",
+          "audioEnText": "Schoolbag. Book. Copybook. Pen. Pencil. Rubber. Ruler. Slate. Desk. Chair. Board. What is this, Adam? It is a ruler. Is it a pen? No, it is a pencil. This is my schoolbag!",
+          "explanation": {
+            "summary": "نَتَعَرَّفُ عَلى أَسْماءِ الأَدَواتِ المَدْرَسِيَّةِ وَأَثاثِ القِسْمِ (schoolbag, book, pen, pencil, rubber, ruler, slate, desk, chair, board)، وَنَتَعَلَّمُ السُّؤالَ عَنِ الأَشْياءِ: «What is this?» وَالإِجابَةَ: «It is a ...».",
+            "bilingual": [
+              {
+                "en": "Schoolbag",
+                "ar": "المِحْفَظَةُ",
+                "phonics": "/ˈskuːlbæɡ/ — سْكُولْ بَاغْ",
+                "audioFile": "./audio/words/en/6ee4b2b714f1.mp3"
+              },
+              {
+                "en": "Book",
+                "ar": "الكِتابُ",
+                "phonics": "/bʊk/ — بُوكْ",
+                "audioFile": "./audio/words/en/a8e005da78c3.mp3"
+              },
+              {
+                "en": "Copybook",
+                "ar": "الكُرَّاسُ",
+                "phonics": "/ˈkɒpibʊk/ — كُوبِي بُوكْ",
+                "audioFile": "./audio/words/en/437b117ce2aa.mp3"
+              },
+              {
+                "en": "Pen",
+                "ar": "القَلَمُ الحِبْرِيُّ",
+                "phonics": "/pen/ — بِـنْ",
+                "audioFile": "./audio/words/en/6223e6d9b77f.mp3"
+              },
+              {
+                "en": "Pencil",
+                "ar": "قَلَمُ الرَّصاصِ",
+                "phonics": "/ˈpensəl/ — بِـنْـسِلْ",
+                "audioFile": "./audio/words/en/194ff0a47c23.mp3"
+              },
+              {
+                "en": "Rubber",
+                "ar": "المِمْحاةُ",
+                "phonics": "/ˈrʌbər/ — رَابَـرْ",
+                "audioFile": "./audio/words/en/d40f677dcc19.mp3"
+              },
+              {
+                "en": "Ruler",
+                "ar": "المِسْطَرَةُ",
+                "phonics": "/ˈruːlər/ — رُولَـرْ",
+                "audioFile": "./audio/words/en/5f7ad1663cee.mp3"
+              },
+              {
+                "en": "Slate",
+                "ar": "اللَّوْحَةُ",
+                "phonics": "/sleɪt/ — سْلَيْتْ",
+                "audioFile": "./audio/words/en/71548ad87b18.mp3"
+              },
+              {
+                "en": "Desk & Chair",
+                "ar": "الطَّاوِلَةُ وَالكُرْسِيُّ",
+                "phonics": "/desk/ — /tʃeər/",
+                "audioFile": "./audio/words/en/e620d450a1b2.mp3"
+              },
+              {
+                "en": "Board",
+                "ar": "السَّبُّورَةُ",
+                "phonics": "/bɔːrd/ — بُورْدْ",
+                "audioFile": "./audio/words/en/5bf8daef1675.mp3"
+              }
+            ],
+            "keyPoints": [
+              "لِلسُّؤالِ عَنْ أَداةٍ مَدْرَسِيَّةٍ نَقولُ: What is this? (ما هٰذا؟).",
+              "لِلإِجابَةِ نَقولُ: It is a book / It is a pen (إِنَّهُ كِتابٌ / إِنَّهُ قَلَمٌ).",
+              "لِلتَّأَكُّدِ نَسْأَلُ: Is it a ruler? فَنُجيبُ: Yes, it is أَوْ No, it isn't."
+            ],
+            "tip": "أَمْسِكْ كُلَّ أَداةٍ مِنْ مِحْفَظَتِكَ وَقُلِ اسْمَها بِصَوْتٍ عالٍ بِالإِنْجِليزِيَّةِ: It is my book! It is my pen!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Complete",
+              "prompt": "Complete: a) What is this? It is a ______ (مِسْطَرَة).  b) It is a ______ (كِتاب).",
+              "answer": "a) It is a **ruler**.\nb) It is a **book**."
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Yes or No",
+              "prompt": "Answer: Is a 'rubber' used for erasing? (Yes, it is / No, it isn't)",
+              "answer": "**Yes, it is.** (Rubber = المِمْحاةُ)"
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Unscramble",
+              "prompt": "Unscramble the letters: a) e-p-n  b) k-b-o-o  c) d-s-e-k",
+              "answer": "a) **pen**\nb) **book**\nc) **desk**"
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "ما مَعْنى كَلِمَةِ «Copybook» بِالعَرَبِيَّةِ؟",
+              "options": [
+                "الكِتابُ",
+                "الكُرَّاسُ",
+                "المِسْطَرَةُ",
+                "اللَّوْحَةُ"
+              ],
+              "answer": 1,
+              "explanation": "Copybook تَعْني الكُرَّاسُ، أَمَّا Book فَتَعْني الكِتابُ."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ أَداةٍ مَدْرَسِيَّةٍ بِمَعْناها الصَّحيحِ:",
+              "pairs": [
+                {
+                  "right": "Schoolbag",
+                  "left": "المِحْفَظَةُ"
+                },
+                {
+                  "right": "Rubber",
+                  "left": "المِمْحاةُ"
+                },
+                {
+                  "right": "Ruler",
+                  "left": "المِسْطَرَةُ"
+                },
+                {
+                  "right": "Board",
+                  "left": "السَّبُّورَةُ"
+                }
+              ],
+              "explanation": "Excellent! أَحْسَنْتَ في مَعْرِفَةِ الأَدَواتِ المَدْرَسِيَّةِ!"
+            },
+            {
+              "type": "tf",
+              "question": "كَلِمَةُ «Slate» تَعْني السَّبُّورَةُ الكَبيرَةُ في القِسْمِ.",
+              "answer": false,
+              "explanation": "خَطَأٌ! Slate تَعْني اللَّوْحَةُ الصَّغيرَةُ، أَمَّا السَّبُّورَةُ فَهِيَ Board."
+            },
+            {
+              "type": "mcq",
+              "question": "كَيْفَ نُجيبُ عَنِ السُّؤالِ: «What is this?»",
+              "options": [
+                "He is a pen.",
+                "It is a pen.",
+                "I am a pen.",
+                "She is a pen."
+              ],
+              "answer": 1,
+              "explanation": "نَسْتَعْمِلُ الضَّميرَ «It» لِغَيْرِ العاقِلِ وَالأَشْياءِ: It is a pen."
+            }
+          ],
+          "audioFile": "./audio/english/u2-l1.mp3",
+          "audioEnFile": "./audio/english/u2-l1-en.mp3"
+        },
+        {
+          "id": "u2-l2",
+          "title": "Colours & School Subjects (الأَلْوانُ وَالمَوادُّ الدِّراسِيَّةُ)",
+          "category": "Vocabulary & Grammar",
+          "page": 6,
+          "pages": [
+            6
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "نَتَعَلَّمُ اليَوْمَ أَسْماءَ الأَلْوانِ بِاللُّغَةِ الإِنْجِليزِيَّةِ وَأَهَمَّ المَوادِّ الدِّراسِيَّةِ، وَكَيْفَ نَسْأَلُ عَنْ لَوْنِ الأَشْياءِ بِقَوْلِنا: What colour is it?",
+          "audioEnText": "Red. Blue. Yellow. Green. Orange. Black. White. Brown. Pink. Purple. What colour is your schoolbag? It is blue and yellow. What colour is your pen? My pen is red. Arabic, English, Maths, Art, Sport!",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ الأَلْوانَ الأَساسِيَّةَ (red, blue, yellow, green, orange, black, white, brown, pink, purple) وَالمَوادَّ الدِّراسِيَّةَ (Arabic, English, Maths, Art, Sport)، وَكَيْفَ نَسْأَلُ عَنِ اللَّوْنِ: «What colour is it?».",
+            "bilingual": [
+              {
+                "en": "Red / Blue",
+                "ar": "أَحْمَرُ / أَزْرَقُ",
+                "phonics": "/red/ — /bluː/",
+                "audioFile": "./audio/words/en/eec09fc8d5a0.mp3"
+              },
+              {
+                "en": "Yellow / Green",
+                "ar": "أَصْفَرُ / أَخْضَرُ",
+                "phonics": "/ˈjeloʊ/ — /ɡriːn/",
+                "audioFile": "./audio/words/en/9e9c79894462.mp3"
+              },
+              {
+                "en": "Orange / Brown",
+                "ar": "بُرْتُقالِيٌّ / بُنِّيٌّ",
+                "phonics": "/ˈɒrɪndʒ/ — /braʊn/",
+                "audioFile": "./audio/words/en/82d6b7c1fbb2.mp3"
+              },
+              {
+                "en": "Black / White",
+                "ar": "أَسْوَدُ / أَبْيَضُ",
+                "phonics": "/blæk/ — /waɪt/",
+                "audioFile": "./audio/words/en/79d97d33c85b.mp3"
+              },
+              {
+                "en": "Pink / Purple",
+                "ar": "وَرْدِيٌّ / بَنَفْسَجِيٌّ",
+                "phonics": "/pɪŋk/ — /ˈpɜːrpəl/",
+                "audioFile": "./audio/words/en/bbc11032a3a9.mp3"
+              },
+              {
+                "en": "Arabic & English",
+                "ar": "العَرَبِيَّةُ وَالإِنْجِليزِيَّةُ",
+                "phonics": "/ˈærəbɪk/ — /ˈɪŋɡlɪʃ/",
+                "audioFile": "./audio/words/en/a262da9552dd.mp3"
+              },
+              {
+                "en": "Maths & Art",
+                "ar": "الرِّياضِيَّاتُ وَالتَّرْبِيَةُ التَّشْكيلِيَّةُ",
+                "phonics": "/mæθs/ — /ɑːrt/",
+                "audioFile": "./audio/words/en/87bade3db5a4.mp3"
+              },
+              {
+                "en": "What colour is it?",
+                "ar": "ما لَوْنُهُ؟",
+                "phonics": "وَات كَالَـرْ إِز إِت؟",
+                "audioFile": "./audio/words/en/48534863823d.mp3"
+              }
+            ],
+            "keyPoints": [
+              "لِلسُّؤالِ عَنِ اللَّوْنِ نَقولُ: What colour is it? أَوْ What colour is your bag?",
+              "لِلإِجابَةِ نَقولُ: It is green أَوْ My pen is blue.",
+              "تَذَكَّرْ أَنَّ اللَّوْنَ يَأْتي قَبْلَ الاِسْمِ في الإِنْجِليزِيَّةِ: a red pen (قَلَمٌ أَحْمَرُ)."
+            ],
+            "tip": "انْظُرْ إِلى العَلَمِ الجَزائِرِيِّ وَسَمِّ أَلْوانَهُ بِالإِنْجِليزِيَّةِ: Green, White, and Red!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Complete",
+              "prompt": "Complete: What ______ is your copybook? It is ______ (أَخْضَر).",
+              "answer": "What **colour** is your copybook? It is **green**."
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Algerian Flag Colours",
+              "prompt": "Name the three colours of the Algerian flag in English.",
+              "answer": "**Green** (أَخْضَر), **White** (أَبْيَض), and **Red** (أَحْمَر)."
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Order the words",
+              "prompt": "Put in order: a) pen / a / blue  b) yellow / is / ruler / My",
+              "answer": "a) **a blue pen**\nb) **My ruler is yellow.**"
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "كَيْفَ نَقولُ «أَصْفَرُ» بِاللُّغَةِ الإِنْجِليزِيَّةِ؟",
+              "options": [
+                "Green",
+                "Yellow",
+                "Orange",
+                "Purple"
+              ],
+              "answer": 1,
+              "explanation": "Yellow تَعْني أَصْفَرُ!"
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ لَوْنٍ بِاسْمِهِ العَرَبِيِّ:",
+              "pairs": [
+                {
+                  "right": "Red",
+                  "left": "أَحْمَرُ"
+                },
+                {
+                  "right": "Blue",
+                  "left": "أَزْرَقُ"
+                },
+                {
+                  "right": "Green",
+                  "left": "أَخْضَرُ"
+                },
+                {
+                  "right": "White",
+                  "left": "أَبْيَضُ"
+                }
+              ],
+              "explanation": "Bravo! أَلْوانٌ رائِعَةٌ!"
+            },
+            {
+              "type": "tf",
+              "question": "في اللُّغَةِ الإِنْجِليزِيَّةِ نَقولُ «a pen red» وَلَيْسَ «a red pen».",
+              "answer": false,
+              "explanation": "خَطَأٌ! في الإِنْجِليزِيَّةِ يَأْتي اللَّوْنُ قَبْلَ الاِسْمِ، فَنَقولُ: a red pen."
+            },
+            {
+              "type": "mcq",
+              "question": "أَيُّ كَلِمَةٍ تَدُلُّ عَلى مادَّةِ الرِّياضِيَّاتِ؟",
+              "options": [
+                "Art",
+                "Sport",
+                "Maths",
+                "Arabic"
+              ],
+              "answer": 2,
+              "explanation": "Maths تَعْني الرِّياضِيَّاتُ."
+            }
+          ],
+          "audioFile": "./audio/english/u2-l2.mp3",
+          "audioEnFile": "./audio/english/u2-l2-en.mp3"
+        },
+        {
+          "id": "u2-l3",
+          "title": "Days of the Week & Phonics (/ʌ/ and /uː/) (أَيَّامُ الأُسْبوعِ وَالصَّوْتِيَّاتُ)",
+          "category": "Days & Phonics",
+          "page": 7,
+          "pages": [
+            7
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "نَتَعَلَّمُ اليَوْمَ أَيَّامَ الأُسْبوعِ السَّبْعَةَ بِاللُّغَةِ الإِنْجِليزِيَّةِ، وَنُمَيِّزُ بَيْنَ الصَّوْتِ القَصيرِ فِي Sunday وَrubber، وَالصَّوْتِ الطَّويلِ فِي school وَblue.",
+          "audioEnText": "Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday. I go to school from Sunday to Thursday. Short sound u: Sunday, rubber, cup, mum, sun. Long sound oo: school, ruler, blue, Tuesday, two.",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ أَيَّامَ الأُسْبوعِ السَّبْعَةَ (Sunday إِلى Saturday) مَعَ اسْتِعْمالِ حَرْفِ الجَرِّ «on» قَبْلَ الأَيَّامِ، وَنُقارِنُ بَيْنَ الصَّوْتِ القَصيرِ /ʌ/ مِثْلَ (rubber, Sunday, cup) وَالصَّوْتِ الطَّويلِ /uː/ مِثْلَ (school, ruler, blue).",
+            "bilingual": [
+              {
+                "en": "Sunday - Monday",
+                "ar": "الأَحَدُ - الاِثْنَيْنِ",
+                "phonics": "/ˈsʌndeɪ/ — /ˈmʌndeɪ/",
+                "audioFile": "./audio/words/en/a65c98fe37f8.mp3"
+              },
+              {
+                "en": "Tuesday - Wednesday",
+                "ar": "الثُّلاثاءُ - الأَرْبِعاءُ",
+                "phonics": "/ˈtjuːzdeɪ/ — /ˈwenzdeɪ/",
+                "audioFile": "./audio/words/en/a4d2d7da8d5d.mp3"
+              },
+              {
+                "en": "Thursday",
+                "ar": "الخَميسُ",
+                "phonics": "/ˈθɜːrzdeɪ/ — ثُورْزْدَيْ",
+                "audioFile": "./audio/words/en/214e08afb3c0.mp3"
+              },
+              {
+                "en": "Friday - Saturday",
+                "ar": "الجُمُعَةُ - السَّبْتُ",
+                "phonics": "/ˈfraɪdeɪ/ — /ˈsætərdeɪ/",
+                "audioFile": "./audio/words/en/ab1c1d6b88a5.mp3"
+              },
+              {
+                "en": "rubber / Sunday / cup",
+                "ar": "صَوْتٌ قَصيرٌ /ʌ/",
+                "phonics": "/ˈrʌbər/ — /ˈsʌndeɪ/ — /kʌp/",
+                "audioFile": "./audio/words/en/33ec09c0324e.mp3"
+              },
+              {
+                "en": "school / ruler / blue",
+                "ar": "صَوْتٌ طَويلٌ /uː/",
+                "phonics": "/skuːl/ — /ˈruːlər/ — /bluː/",
+                "audioFile": "./audio/words/en/2d9284de5b91.mp3"
+              }
+            ],
+            "keyPoints": [
+              "أَيَّامُ الأُسْبوعِ تَبْدَأُ دائِماً بِحَرْفٍ كَبيرٍ (Capital letter): Sunday, Monday...",
+              "نَسْتَعْمِلُ حَرْفَ الجَرِّ «on» قَبْلَ أَيَّامِ الأُسْبوعِ: I have English on Monday.",
+              "عُطْلَةُ نِهايَةِ الأُسْبوعِ في الجَزائِرِ هِيَ: Friday and Saturday.",
+              "الصَّوْتُ /ʌ/ قَصيرٌ (Sunday, rubber, cup)، وَالصَّوْتُ /uː/ طَويلٌ (school, ruler, blue)."
+            ],
+            "tip": "غَنِّ أَيَّامَ الأُسْبوعِ بِالتَّرْتيبِ كُلَّ صَباحٍ قَبْلَ الذَّهابِ إِلى المَدْرَسَةِ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Complete the days",
+              "prompt": "Complete: Sunday, ______, Tuesday, ______, Thursday, Friday, ______.",
+              "answer": "**Monday**, **Wednesday**, **Saturday**."
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Phonics /ʌ/",
+              "prompt": "Circle the words with the short /ʌ/ sound: ( rubber / blue / Sunday / ruler )",
+              "answer": "الكَلِماتُ ذاتُ الصَّوْتِ القَصيرِ /ʌ/: **rubber**, **Sunday**."
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Phonics /uː/",
+              "prompt": "Circle the words with the long /uː/ sound: ( cup / school / blue / mum )",
+              "answer": "الكَلِماتُ ذاتُ الصَّوْتِ الطَّويلِ /uː/: **school**, **blue**."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "أَيُّ يَوْمٍ يَأْتي مُباشَرَةً بَعْدَ يَوْمِ «Tuesday»؟",
+              "options": [
+                "Monday",
+                "Wednesday",
+                "Thursday",
+                "Sunday"
+              ],
+              "answer": 1,
+              "explanation": "بَعْدَ Tuesday (الثُّلاثاءُ) يَأْتي Wednesday (الأَرْبِعاءُ)."
+            },
+            {
+              "type": "mcq",
+              "question": "أَيُّ كَلِمَةٍ تَحْتَوي عَلى الصَّوْتِ الطَّويلِ /uː/؟",
+              "options": [
+                "rubber",
+                "cup",
+                "school",
+                "mum"
+              ],
+              "answer": 2,
+              "explanation": "كَلِمَةُ «school» تَحْتَوي عَلى الصَّوْتِ الطَّويلِ /uː/."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ يَوْمٍ بِتَرْجَمَتِهِ العَرَبِيَّةِ:",
+              "pairs": [
+                {
+                  "right": "Sunday",
+                  "left": "الأَحَدُ"
+                },
+                {
+                  "right": "Thursday",
+                  "left": "الخَميسُ"
+                },
+                {
+                  "right": "Friday",
+                  "left": "الجُمُعَةُ"
+                },
+                {
+                  "right": "Saturday",
+                  "left": "السَّبْتُ"
+                }
+              ],
+              "explanation": "Well done! أَتْقَنْتَ أَيَّامَ الأُسْبوعِ!"
+            },
+            {
+              "type": "tf",
+              "question": "نَكْتُبُ أَيَّامَ الأُسْبوعِ بِالإِنْجِليزِيَّةِ بِحَرْفٍ كَبيرٍ في بِدايَتِها (مِثْلَ: Sunday).",
+              "answer": true,
+              "explanation": "صَحيحٌ! أَيَّامُ الأُسْبوعِ تَبْدَأُ دائِماً بِحَرْفٍ كَبيرٍ."
+            }
+          ],
+          "audioFile": "./audio/english/u2-l3.mp3",
+          "audioEnFile": "./audio/english/u2-l3-en.mp3"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "Unit 3: My Home (مَنْزِلي)",
+      "pageRange": "8 – 10",
+      "status": "ready",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "Rooms in My House (غُرَفُ مَنْزِلي)",
+          "category": "I Listen and Repeat",
+          "page": 8,
+          "pages": [
+            8
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "فِي هٰذا الدَّرْسِ نَزورُ مَنْزِلي وَنَتَعَرَّفُ عَلى أَسْماءِ الغُرَفِ المُخْتَلِفَةِ بِاللُّغَةِ الإِنْجِليزِيَّةِ، وَنَتَدَرَّبُ عَلى حِوارٍ جَميلٍ لِلتَّرْحيبِ بِالأَصْدِقاءِ.",
+          "audioEnText": "Welcome to my house! Bedroom. Living room. Kitchen. Dining room. Bathroom. Garden. Hall. This is the living room. Where is the kitchen? It is next to the dining room. I love my home!",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ أَسْماءَ غُرَفِ المَنْزِلِ (bedroom, living room, kitchen, dining room, bathroom, garden, hall) وَكَيْفَ نُرَحِّبُ بِضُيوفِنا: «Welcome to my house!».",
+            "bilingual": [
+              {
+                "en": "House / Home",
+                "ar": "المَنْزِلُ / البَيْتُ",
+                "phonics": "/haʊs/ — /hoʊm/",
+                "audioFile": "./audio/words/en/5b1ac1c65a9a.mp3"
+              },
+              {
+                "en": "Bedroom",
+                "ar": "غُرْفَةُ النَّوْمِ",
+                "phonics": "/ˈbedruːm/ — بِدْرُومْ",
+                "audioFile": "./audio/words/en/a2d2db883998.mp3"
+              },
+              {
+                "en": "Living room",
+                "ar": "غُرْفَةُ الجُلوسِ",
+                "phonics": "/ˈlɪvɪŋ ruːm/",
+                "audioFile": "./audio/words/en/6c17f557cb5c.mp3"
+              },
+              {
+                "en": "Kitchen",
+                "ar": "المَطْبَخُ",
+                "phonics": "/ˈkɪtʃɪn/ — كِتْشِنْ",
+                "audioFile": "./audio/words/en/f378045ea869.mp3"
+              },
+              {
+                "en": "Dining room",
+                "ar": "غُرْفَةُ الأَكْلِ",
+                "phonics": "/ˈdaɪnɪŋ ruːm/",
+                "audioFile": "./audio/words/en/73feb4f92b41.mp3"
+              },
+              {
+                "en": "Bathroom",
+                "ar": "الحَمَّامُ",
+                "phonics": "/ˈbɑːθruːm/ — باثْرُومْ",
+                "audioFile": "./audio/words/en/e3a5430fb494.mp3"
+              },
+              {
+                "en": "Garden",
+                "ar": "الحَديقَةُ",
+                "phonics": "/ˈɡɑːrdən/ — غارْدِنْ",
+                "audioFile": "./audio/words/en/db72051517c3.mp3"
+              },
+              {
+                "en": "Welcome to my house!",
+                "ar": "مَرْحَباً بِكَ في مَنْزِلي!",
+                "phonics": "وِلْكَمْ تُو ماي هاوْس",
+                "audioFile": "./audio/words/en/1d999fe30396.mp3"
+              }
+            ],
+            "keyPoints": [
+              "لِلتَّرْحيبِ بِصَديقِكَ في مَنْزِلِكَ تَقولُ: Welcome to my house!",
+              "نَنامُ في الـ bedroom، وَنَطْبُخُ في الـ kitchen، وَنَجْلِسُ مَعَ العائِلَةِ في الـ living room.",
+              "لِلإِشارَةِ إِلى غُرْفَةٍ نَقولُ: This is the kitchen / This is my bedroom."
+            ],
+            "tip": "تَجَوَّلْ في غُرَفِ مَنْزِلِكَ وَسَمِّ كُلَّ غُرْفَةٍ بِالإِنْجِليزِيَّةِ أَمامَ والِدَيْكَ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Complete",
+              "prompt": "Complete: a) I sleep in the ______.  b) Mum cooks in the ______.",
+              "answer": "a) I sleep in the **bedroom**.\nb) Mum cooks in the **kitchen**."
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Match Room & Activity",
+              "prompt": "Match: 1. Watch TV  2. Eat dinner  3. Wash hands  (bathroom / living room / dining room)",
+              "answer": "1. Watch TV ↔ **living room**\n2. Eat dinner ↔ **dining room**\n3. Wash hands ↔ **bathroom**"
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Read Aloud",
+              "prompt": "Read and translate: Welcome to my house! This is our big garden.",
+              "answer": "المَعْنى: **مَرْحَباً بِكَ في مَنْزِلي! هٰذِهِ حَديقَتُنا الكَبيرَةُ.**"
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "أَيْنَ نَطْبُخُ الطَّعامَ بِاللُّغَةِ الإِنْجِليزِيَّةِ؟",
+              "options": [
+                "Bedroom",
+                "Bathroom",
+                "Kitchen",
+                "Garden"
+              ],
+              "answer": 2,
+              "explanation": "Kitchen تَعْني المَطْبَخُ."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ غُرْفَةٍ بِمَعْناها العَرَبِيِّ:",
+              "pairs": [
+                {
+                  "right": "Bedroom",
+                  "left": "غُرْفَةُ النَّوْمِ"
+                },
+                {
+                  "right": "Living room",
+                  "left": "غُرْفَةُ الجُلوسِ"
+                },
+                {
+                  "right": "Bathroom",
+                  "left": "الحَمَّامُ"
+                },
+                {
+                  "right": "Garden",
+                  "left": "الحَديقَةُ"
+                }
+              ],
+              "explanation": "Great work! مُمْتازٌ!"
+            },
+            {
+              "type": "tf",
+              "question": "عِبارَةُ «Welcome to my house!» تَعْني: مَرْحَباً بِكَ في مَنْزِلي!",
+              "answer": true,
+              "explanation": "صَحيحٌ! نَقولُها لِلتَّرْحيبِ بِالأَصْدِقاءِ وَالضُّيوفِ."
+            },
+            {
+              "type": "mcq",
+              "question": "ما هِيَ غُرْفَةُ الأَكْلِ بِالإِنْجِليزِيَّةِ؟",
+              "options": [
+                "Dining room",
+                "Bedroom",
+                "Hall",
+                "Bathroom"
+              ],
+              "answer": 0,
+              "explanation": "Dining room تَعْني غُرْفَةُ الأَكْلِ."
+            }
+          ],
+          "audioFile": "./audio/english/u3-l1.mp3",
+          "audioEnFile": "./audio/english/u3-l1-en.mp3"
+        },
+        {
+          "id": "u3-l2",
+          "title": "Where Is...? & Prepositions (أَيْنَ...؟ وَحُروفُ المَكانِ)",
+          "category": "Vocabulary & Grammar",
+          "page": 9,
+          "pages": [
+            9
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "نَتَعَلَّمُ كَيْفَ نَسْأَلُ عَنْ مَكانِ الأَشْخاصِ وَالأَشْياءِ بِاسْتِعْمالِ «Where is...» وَنُجيبُ بِاسْتِعْمالِ حُروفِ المَكانِ: فِي، عَلى، تَحْتَ، بِجانِبِ، مُقابِلَ.",
+          "audioEnText": "In. On. Under. Next to. Opposite. Where is Mum? She is in the kitchen. Where is Dad? He is in the living room. Where is the book? It is on the table. Where is the cat? It is under the bed. The bedroom is next to the bathroom.",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ السُّؤالَ عَنِ المَكانِ بِأَداةِ الاِسْتِفْهامِ «Where is...?» (أَيْنَ...؟) وَحُروفِ المَكانِ الخَمْسَةِ: in (في)، on (عَلى)، under (تَحْتَ)، next to (بِجانِبِ)، opposite (مُقابِلَ).",
+            "bilingual": [
+              {
+                "en": "Where is...?",
+                "ar": "أَيْنَ...؟",
+                "phonics": "/weər ɪz/ — وِيرْ إِز؟",
+                "audioFile": "./audio/words/en/3e32ff0098b1.mp3"
+              },
+              {
+                "en": "In",
+                "ar": "في / داخِلَ",
+                "phonics": "/ɪn/ — إِنْ",
+                "audioFile": "./audio/words/en/4569d7f34841.mp3"
+              },
+              {
+                "en": "On",
+                "ar": "عَلى / فَوْقَ",
+                "phonics": "/ɒn/ — أُونْ",
+                "audioFile": "./audio/words/en/e5d0d7a00d91.mp3"
+              },
+              {
+                "en": "Under",
+                "ar": "تَحْتَ",
+                "phonics": "/ˈʌndər/ — أَنْدَرْ",
+                "audioFile": "./audio/words/en/1b5ae0b45bab.mp3"
+              },
+              {
+                "en": "Next to",
+                "ar": "بِجانِبِ",
+                "phonics": "/nekst tuː/ — نِكْسْت تُو",
+                "audioFile": "./audio/words/en/812b1824f648.mp3"
+              },
+              {
+                "en": "Opposite",
+                "ar": "مُقابِلَ",
+                "phonics": "/ˈɒpəzɪt/ — أُوبُوزِتْ",
+                "audioFile": "./audio/words/en/dca47e865550.mp3"
+              },
+              {
+                "en": "She is in the kitchen.",
+                "ar": "هِيَ في المَطْبَخِ.",
+                "phonics": "شِي إِز إِن ذَ كِتْشِنْ",
+                "audioFile": "./audio/words/en/6c027eaeb2ac.mp3"
+              },
+              {
+                "en": "It is on the table.",
+                "ar": "إِنَّهُ عَلى الطَّاوِلَةِ.",
+                "phonics": "إِت إِز أُون ذَ تَيْبِلْ",
+                "audioFile": "./audio/words/en/537ff6bafbe4.mp3"
+              }
+            ],
+            "keyPoints": [
+              "لِلسُّؤالِ عَنِ المَكانِ نَسْتَعْمِلُ دائِماً: Where is ...? (Where is Mum? / Where is my bag?).",
+              "نَسْتَعْمِلُ in مَعَ الغُرَفِ: He is in the bedroom / She is in the garden.",
+              "نَسْتَعْمِلُ next to وَopposite لِوَصْفِ مَوْقِعِ الغُرَفِ: The kitchen is next to the dining room."
+            ],
+            "tip": "ضَعْ قَلَمَكَ عَلى الكِتابِ (on)، ثُمَّ تَحْتَهُ (under)، ثُمَّ بِجانِبِهِ (next to) وَانْطِقِ الجُمْلَةَ كُلَّ مَرَّةٍ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Fill in (in / on / under / next to)",
+              "prompt": "a) Mum is ___ the kitchen.  b) The lamp is ___ the table.  c) The shoes are ___ the bed.",
+              "answer": "a) Mum is **in** the kitchen.\nb) The lamp is **on** the table.\nc) The shoes are **under** the bed."
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Put in order",
+              "prompt": "Reorder: a) is / Where / father / ?  b) bathroom / next to / The bedroom / is / the / .",
+              "answer": "a) **Where is father?**\nb) **The bedroom is next to the bathroom.**"
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Answer",
+              "prompt": "Answer: Where is your brother? (in the garden)",
+              "answer": "**He is in the garden.**"
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "أَيُّ كَلِمَةٍ تَعْني «تَحْتَ» بِاللُّغَةِ الإِنْجِليزِيَّةِ؟",
+              "options": [
+                "On",
+                "In",
+                "Under",
+                "Opposite"
+              ],
+              "answer": 2,
+              "explanation": "Under تَعْني تَحْتَ (مِثْلَ: under the bed)."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ حَرْفِ مَكانٍ بِمَعْناهُ الصَّحيحِ:",
+              "pairs": [
+                {
+                  "right": "In",
+                  "left": "في / داخِلَ"
+                },
+                {
+                  "right": "On",
+                  "left": "عَلى"
+                },
+                {
+                  "right": "Next to",
+                  "left": "بِجانِبِ"
+                },
+                {
+                  "right": "Opposite",
+                  "left": "مُقابِلَ"
+                }
+              ],
+              "explanation": "Awesome! أَتْقَنْتَ حُروفَ المَكانِ!"
+            },
+            {
+              "type": "tf",
+              "question": "لِلسُّؤالِ عَنِ المَكانِ نَسْتَعْمِلُ «Where is...?».",
+              "answer": true,
+              "explanation": "صَحيحٌ! Where تَعْني «أَيْنَ»."
+            },
+            {
+              "type": "mcq",
+              "question": "أَكْمِلِ الجُمْلَةَ: «The book is _____ the table.» (الكِتابُ عَلى الطَّاوِلَةِ)",
+              "options": [
+                "on",
+                "under",
+                "opposite",
+                "next"
+              ],
+              "answer": 0,
+              "explanation": "نَسْتَعْمِلُ «on» لِلتَّعْبيرِ عَنْ «عَلى»."
+            }
+          ],
+          "audioFile": "./audio/english/u3-l2.mp3",
+          "audioEnFile": "./audio/english/u3-l2-en.mp3"
+        },
+        {
+          "id": "u3-l3",
+          "title": "Furniture & Phonics (/p/ and /b/) (الأَثاثُ وَالصَّوْتِيَّاتُ)",
+          "category": "Vocabulary & Phonics",
+          "page": 10,
+          "pages": [
+            10
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "نَتَعَرَّفُ فِي هٰذا الدَّرْسِ عَلى أَثاثِ المَنْزِلِ، وَنَتَدَرَّبُ عَلى التَّمْييزِ الدَّقيقِ بَيْنَ نُطْقِ الحَرْفِ p مَعَ دَفْعِ الهَواءِ وَالحَرْفِ b.",
+          "audioEnText": "Bed. Table. Sofa. Carpet. Cupboard. Lamp. Fridge. Television. Sound p: pen, pink, lamp, carpet, play. Sound b: bed, bathroom, bedroom, book, blue, table.",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ أَسْماءَ أَثاثِ المَنْزِلِ (bed, table, sofa, carpet, cupboard, lamp, fridge) وَنُمَيِّزُ بَيْنَ الصَّوْتِ المَهْموسِ /p/ (pen, pink, lamp, carpet) وَالصَّوْتِ المَجْهورِ /b/ (bed, bathroom, book, blue).",
+            "bilingual": [
+              {
+                "en": "Bed",
+                "ar": "السَّريرُ",
+                "phonics": "/bed/ — بِـدْ",
+                "audioFile": "./audio/words/en/20b6eb23b928.mp3"
+              },
+              {
+                "en": "Table",
+                "ar": "الطَّاوِلَةُ",
+                "phonics": "/ˈteɪbəl/ — تَيْبِلْ",
+                "audioFile": "./audio/words/en/947e1ee9bd44.mp3"
+              },
+              {
+                "en": "Sofa",
+                "ar": "الأَريكَةُ",
+                "phonics": "/ˈsoʊfə/ — سُوفَا",
+                "audioFile": "./audio/words/en/ba809e281427.mp3"
+              },
+              {
+                "en": "Carpet",
+                "ar": "الزَّرْبِيَّةُ / السَّجَّادَةُ",
+                "phonics": "/ˈkɑːrpɪt/ — كارْبِتْ",
+                "audioFile": "./audio/words/en/f117df7c5298.mp3"
+              },
+              {
+                "en": "Cupboard",
+                "ar": "الخِزانَةُ",
+                "phonics": "/ˈkʌbərd/ — كابَرْدْ",
+                "audioFile": "./audio/words/en/45396a8123ef.mp3"
+              },
+              {
+                "en": "Lamp",
+                "ar": "المِصْباحُ",
+                "phonics": "/læmp/ — لامْبْ",
+                "audioFile": "./audio/words/en/93d13ad4704c.mp3"
+              },
+              {
+                "en": "Fridge",
+                "ar": "الثَّلَّاجَةُ",
+                "phonics": "/frɪdʒ/ — فْرِدْجْ",
+                "audioFile": "./audio/words/en/347e32482646.mp3"
+              },
+              {
+                "en": "pen / pink / lamp",
+                "ar": "صَوْتُ /p/ مَعَ هَواءٍ",
+                "phonics": "/pen/ — /pɪŋk/ — /læmp/",
+                "audioFile": "./audio/words/en/2c4c2e33e958.mp3"
+              },
+              {
+                "en": "bed / book / blue",
+                "ar": "صَوْتُ /b/ مَجْهورٌ",
+                "phonics": "/bed/ — /bʊk/ — /bluː/",
+                "audioFile": "./audio/words/en/19a5bb6de456.mp3"
+              }
+            ],
+            "keyPoints": [
+              "عِنْدَ نُطْقِ الصَّوْتِ /p/ نَدْفَعُ نَفَساً قَوِيّاً مِنَ الشَّفَتَيْنِ (pen, pink, lamp, carpet).",
+              "عِنْدَ نُطْقِ الصَّوْتِ /b/ تَهْتَزُّ الحَنْجَرَةُ دونَ دَفْعِ هَواءٍ قَوِيٍّ (bed, book, blue, bathroom).",
+              "تَضَعُ العائِلَةُ السَّريرَ (bed) في الـ bedroom وَالأَريكَةَ (sofa) في الـ living room وَالثَّلَّاجَةَ (fridge) في الـ kitchen."
+            ],
+            "tip": "ضَعْ وَرَقَةً صَغيرَةً أَمامَ فَمِكَ: إِذا تَحَرَّكَتْ عِنْدَ النُّطْقِ فَقَدْ نَطَقْتَ /p/ بِشَكْلٍ رائِعٍ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Classify (/p/ or /b/)",
+              "prompt": "Sort into /p/ and /b/: pen, bed, pink, book, lamp, blue",
+              "answer": "• صَوْتُ **/p/**: pen, pink, lamp\n• صَوْتُ **/b/**: bed, book, blue"
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Complete",
+              "prompt": "Complete: a) The ______ (ثَلَّاجَة) is in the kitchen.  b) The ______ (أَريكَة) is in the living room.",
+              "answer": "a) The **fridge** is in the kitchen.\nb) The **sofa** is in the living room."
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Odd One Out",
+              "prompt": "Find the odd sound out: ( bed / bedroom / pen / bathroom )",
+              "answer": "**pen** (تَبْدَأُ بِـ /p/ بَيْنَما البَقِيَّةُ تَبْدَأُ بِـ /b/)."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "أَيُّ كَلِمَةٍ تَبْدَأُ بِالصَّوْتِ /p/؟",
+              "options": [
+                "bed",
+                "blue",
+                "pink",
+                "bathroom"
+              ],
+              "answer": 2,
+              "explanation": "كَلِمَةُ «pink» تَبْدَأُ بِالصَّوْتِ /p/."
+            },
+            {
+              "type": "mcq",
+              "question": "ما مَعْنى كَلِمَةِ «Carpet» بِالعَرَبِيَّةِ؟",
+              "options": [
+                "الأَريكَةُ",
+                "السَّريرُ",
+                "الزَّرْبِيَّةُ",
+                "الثَّلَّاجَةُ"
+              ],
+              "answer": 2,
+              "explanation": "Carpet تَعْني الزَّرْبِيَّةُ أَوِ السَّجَّادَةُ."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ قِطْعَةِ أَثاثٍ بِمَعْناها:",
+              "pairs": [
+                {
+                  "right": "Bed",
+                  "left": "السَّريرُ"
+                },
+                {
+                  "right": "Sofa",
+                  "left": "الأَريكَةُ"
+                },
+                {
+                  "right": "Lamp",
+                  "left": "المِصْباحُ"
+                },
+                {
+                  "right": "Fridge",
+                  "left": "الثَّلَّاجَةُ"
+                }
+              ],
+              "explanation": "Super! أَتْقَنْتَ أَسْماءَ الأَثاثِ!"
+            },
+            {
+              "type": "tf",
+              "question": "كَلِمَةُ «Cupboard» تَعْني المِصْباحُ.",
+              "answer": false,
+              "explanation": "خَطَأٌ! Cupboard تَعْني الخِزانَةُ، أَمَّا المِصْباحُ فَهُوَ Lamp."
+            }
+          ],
+          "audioFile": "./audio/english/u3-l3.mp3",
+          "audioEnFile": "./audio/english/u3-l3-en.mp3"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "number": 4,
+      "title": "Unit 4: My Playtime (وَقْتُ اللَّعِبِ)",
+      "pageRange": "11 – 13",
+      "status": "ready",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "My Favourite Toys (أَلْعابي المُفَضَّلَةُ)",
+          "category": "I Listen and Repeat",
+          "page": 11,
+          "pages": [
+            11
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "مَا أَجْمَلَ وَقْتَ اللَّعِبِ! نَتَعَلَّمُ اليَوْمَ أَسْماءَ الأَلْعابِ بِاللُّغَةِ الإِنْجِليزِيَّةِ وَكَيْفَ نَتَحَدَّثُ عَنْ لُعْبَتِنا المُفَضَّلَةِ.",
+          "audioEnText": "Doll. Ball. Car. Train. Bike. Kite. Robot. Plane. Computer. Teddy bear. What is your favourite toy, Meriem? My favourite toy is my doll. And you, Yacine? My favourite toy is my robot!",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ أَسْماءَ الأَلْعابِ (doll, ball, car, train, bike, kite, robot, plane, computer, teddy bear) وَكَيْفَ نَسْأَلُ عَنِ اللُّعْبَةِ المُفَضَّلَةِ: «What is your favourite toy?».",
+            "bilingual": [
+              {
+                "en": "Doll",
+                "ar": "الدُّمْيَةُ",
+                "phonics": "/dɒl/ — دُولْ",
+                "audioFile": "./audio/words/en/49f510836be6.mp3"
+              },
+              {
+                "en": "Ball",
+                "ar": "الكُرَةُ",
+                "phonics": "/bɔːl/ — بُولْ",
+                "audioFile": "./audio/words/en/2e0a6845d68b.mp3"
+              },
+              {
+                "en": "Car",
+                "ar": "السَّيَّارَةُ",
+                "phonics": "/kɑːr/ — كارْ",
+                "audioFile": "./audio/words/en/71f93b6ebd33.mp3"
+              },
+              {
+                "en": "Train",
+                "ar": "القِطارُ",
+                "phonics": "/treɪn/ — تْرَيْنْ",
+                "audioFile": "./audio/words/en/abc9a6622a7b.mp3"
+              },
+              {
+                "en": "Bike",
+                "ar": "الدَّرَّاجَةُ",
+                "phonics": "/baɪk/ — بايْكْ",
+                "audioFile": "./audio/words/en/57973ac046e3.mp3"
+              },
+              {
+                "en": "Kite",
+                "ar": "الطَّائِرَةُ الوَرَقِيَّةُ",
+                "phonics": "/kaɪt/ — كايْتْ",
+                "audioFile": "./audio/words/en/b6aff4258ee7.mp3"
+              },
+              {
+                "en": "Robot",
+                "ar": "الرُّوبوتُ",
+                "phonics": "/ˈroʊbɒt/ — رُوبُوتْ",
+                "audioFile": "./audio/words/en/73a9c2febb79.mp3"
+              },
+              {
+                "en": "Plane",
+                "ar": "الطَّائِرَةُ",
+                "phonics": "/pleɪn/ — بْلَيْنْ",
+                "audioFile": "./audio/words/en/a2239df46e90.mp3"
+              },
+              {
+                "en": "Teddy bear",
+                "ar": "الدُّبُّ اللُّعْبَةُ",
+                "phonics": "/ˈtedi beər/",
+                "audioFile": "./audio/words/en/a45f0f553fdb.mp3"
+              },
+              {
+                "en": "My favourite toy",
+                "ar": "لُعْبَتي المُفَضَّلَةُ",
+                "phonics": "ماي فَيْفْرِت تُويْ",
+                "audioFile": "./audio/words/en/01c30945d665.mp3"
+              }
+            ],
+            "keyPoints": [
+              "لِلسُّؤالِ عَنِ اللُّعْبَةِ المُفَضَّلَةِ نَقولُ: What is your favourite toy?",
+              "لِلإِجابَةِ نَقولُ: My favourite toy is my ball / My favourite toy is my bike.",
+              "تُلاحِظُ أَنَّ «kite» هِيَ الطَّائِرَةُ الوَرَقِيَّةُ بَيْنَما «plane» هِيَ الطَّائِرَةُ."
+            ],
+            "tip": "ارْسُمْ لُعْبَتَكَ المُفَضَّلَةَ في كُرَّاسِكَ وَاكْتُبْ تَحْتَها: My favourite toy is my ..."
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Complete",
+              "prompt": "Complete: What is your ______ toy? My favourite toy is my ______ (دَرَّاجَة).",
+              "answer": "What is your **favourite** toy? My favourite toy is my **bike**."
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Guess the Toy",
+              "prompt": "Guess: a) It flies in the wind with a string: ______.  b) It has two wheels: ______.",
+              "answer": "a) **kite** (الطَّائِرَةُ الوَرَقِيَّةُ)\nb) **bike** (الدَّرَّاجَةُ)"
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Unscramble",
+              "prompt": "Unscramble: a) l-b-a-l  b) r-t-a-i-n  c) b-o-r-t-o",
+              "answer": "a) **ball**\nb) **train**\nc) **robot**"
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "ما مَعْنى كَلِمَةِ «Kite» بِالعَرَبِيَّةِ؟",
+              "options": [
+                "القِطارُ",
+                "الطَّائِرَةُ الوَرَقِيَّةُ",
+                "الدَّرَّاجَةُ",
+                "الدُّمْيَةُ"
+              ],
+              "answer": 1,
+              "explanation": "Kite تَعْني الطَّائِرَةُ الوَرَقِيَّةُ."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ لُعْبَةٍ بِتَرْجَمَتِها:",
+              "pairs": [
+                {
+                  "right": "Ball",
+                  "left": "الكُرَةُ"
+                },
+                {
+                  "right": "Train",
+                  "left": "القِطارُ"
+                },
+                {
+                  "right": "Bike",
+                  "left": "الدَّرَّاجَةُ"
+                },
+                {
+                  "right": "Doll",
+                  "left": "الدُّمْيَةُ"
+                }
+              ],
+              "explanation": "Fantastic! أَحْسَنْتَ!"
+            },
+            {
+              "type": "tf",
+              "question": "عِبارَةُ «My favourite toy is my car» تَعْني: لُعْبَتي المُفَضَّلَةُ هِيَ سَيَّارَتي.",
+              "answer": true,
+              "explanation": "صَحيحٌ! Favourite تَعْني المُفَضَّلُ."
+            },
+            {
+              "type": "mcq",
+              "question": "أَيُّ لُعْبَةٍ تَطيرُ في السَّماءِ؟",
+              "options": [
+                "Train",
+                "Plane",
+                "Car",
+                "Doll"
+              ],
+              "answer": 1,
+              "explanation": "Plane (الطَّائِرَةُ) تَطيرُ في السَّماءِ!"
+            }
+          ],
+          "audioFile": "./audio/english/u4-l1.mp3",
+          "audioEnFile": "./audio/english/u4-l1-en.mp3"
+        },
+        {
+          "id": "u4-l2",
+          "title": "Games & I Have / Do You Have? (الأَلْعابُ الجَماعِيَّةُ وَالمِلْكِيَّةُ)",
+          "category": "Vocabulary & Grammar",
+          "page": 12,
+          "pages": [
+            12
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "نَتَعَلَّمُ اليَوْمَ أَسْماءَ الأَلْعابِ الجَماعِيَّةِ فِي الحَديقَةِ وَفِناءِ المَدْرَسَةِ، وَكَيْفَ نَسْتَعْمِلُ فِعْلَ المِلْكِيَّةِ I have وَالسُّؤالَ Do you have?",
+          "audioEnText": "Hide and seek. Hopscotch. Football. Skipping rope. Marbles. Swing. Slide. Do you have a ball, Adam? Yes, I do! Do you have a kite? No, I don't. Great! Let's play football together!",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ أَسْماءَ الأَلْعابِ الجَماعِيَّةِ (hide and seek, hopscotch, football, skipping rope, marbles, swing, slide) وَصِيَغَ المِلْكِيَّةِ: «I have...» (لَدَيَّ)، «I don't have...» (لَيْسَ لَدَيَّ)، وَالسُّؤالَ «Do you have...?».",
+            "bilingual": [
+              {
+                "en": "Hide and seek",
+                "ar": "لُعْبَةُ الغُمَّيْضَةِ",
+                "phonics": "/haɪd ænd siːk/",
+                "audioFile": "./audio/words/en/77542b60a911.mp3"
+              },
+              {
+                "en": "Hopscotch",
+                "ar": "لُعْبَةُ الحَجَلَةِ",
+                "phonics": "/ˈhɒpskɒtʃ/ — هُوبْ سْكُوتْش",
+                "audioFile": "./audio/words/en/22a531bc14d9.mp3"
+              },
+              {
+                "en": "Football",
+                "ar": "كُرَةُ القَدَمِ",
+                "phonics": "/ˈfʊtbɔːl/ — فُوتْبُولْ",
+                "audioFile": "./audio/words/en/5f9ea2ef57f7.mp3"
+              },
+              {
+                "en": "Skipping rope",
+                "ar": "حَبْلُ القَفْزِ",
+                "phonics": "/ˈskɪpɪŋ roʊp/",
+                "audioFile": "./audio/words/en/7ca54512e92c.mp3"
+              },
+              {
+                "en": "Marbles",
+                "ar": "الكُرَيَّاتُ الزُّجاجِيَّةُ",
+                "phonics": "/ˈmɑːrbəlz/ — مارْبِلْز",
+                "audioFile": "./audio/words/en/3beff42707b1.mp3"
+              },
+              {
+                "en": "Swing & Slide",
+                "ar": "الأُرْجوحَةُ وَالزُّحْلوقَةُ",
+                "phonics": "/swɪŋ/ — /slaɪd/",
+                "audioFile": "./audio/words/en/d07b3049124e.mp3"
+              },
+              {
+                "en": "I have / I don't have",
+                "ar": "لَدَيَّ / لَيْسَ لَدَيَّ",
+                "phonics": "آي هافْ / آي دُونْت هافْ",
+                "audioFile": "./audio/words/en/2b681f853a98.mp3"
+              },
+              {
+                "en": "Let's play!",
+                "ar": "هَيَّا نَلْعَبْ!",
+                "phonics": "لِتْس بْلَيْ!",
+                "audioFile": "./audio/words/en/d57cf9d385d7.mp3"
+              }
+            ],
+            "keyPoints": [
+              "لِلإِثْباتِ نَقولُ: I have a bike (لَدَيَّ دَرَّاجَةٌ).",
+              "لِلنَّفْيِ نَقولُ: I don't have a kite (لَيْسَ لَدَيَّ طائِرَةٌ وَرَقِيَّةٌ).",
+              "لِلسُّؤالِ نَقولُ: Do you have a ball? وَالإِجابَةُ: Yes, I do أَوْ No, I don't.",
+              "لِاقْتِراحِ اللَّعِبِ نَقولُ: Let's play hide and seek! (هَيَّا نَلْعَبِ الغُمَّيْضَةَ!)."
+            ],
+            "tip": "اسْأَلْ أَخاكَ أَوْ صَديقَكَ بِالإِنْجِليزِيَّةِ: Do you have a ball? Let's play!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Complete",
+              "prompt": "Complete: Do you ______ a ball? Yes, I ______. / No, I ______.",
+              "answer": "Do you **have** a ball? Yes, I **do**. / No, I **don't**."
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Make it Negative",
+              "prompt": "Change to negative: I have a robot. -> I ______ ______ a robot.",
+              "answer": "I **don't have** a robot."
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Translate",
+              "prompt": "What does 'Let's play hide and seek!' mean in Arabic?",
+              "answer": "**هَيَّا نَلْعَبْ لُعْبَةَ الغُمَّيْضَةِ!**"
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "كَيْفَ نُجيبُ بِالإِثْباتِ عَنِ السُّؤالِ: «Do you have a bike?»",
+              "options": [
+                "Yes, I am.",
+                "Yes, I do.",
+                "Yes, it is.",
+                "Yes, he is."
+              ],
+              "answer": 1,
+              "explanation": "السُّؤالُ يَبْدَأُ بِـ Do you... فَتَكونُ الإِجابَةُ القَصيرَةُ: Yes, I do."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ لُعْبَةٍ بِاسْمِها العَرَبِيِّ:",
+              "pairs": [
+                {
+                  "right": "Hide and seek",
+                  "left": "الغُمَّيْضَةُ"
+                },
+                {
+                  "right": "Hopscotch",
+                  "left": "الحَجَلَةُ"
+                },
+                {
+                  "right": "Football",
+                  "left": "كُرَةُ القَدَمِ"
+                },
+                {
+                  "right": "Swing",
+                  "left": "الأُرْجوحَةُ"
+                }
+              ],
+              "explanation": "Wonderful! لَعِبٌ مُمْتِعٌ!"
+            },
+            {
+              "type": "tf",
+              "question": "نَقولُ «I don't have a kite» بِمَعْنى: لَيْسَ لَدَيَّ طائِرَةٌ وَرَقِيَّةٌ.",
+              "answer": true,
+              "explanation": "صَحيحٌ! don't have تُفيدُ النَّفْيَ (لَيْسَ لَدَيَّ)."
+            },
+            {
+              "type": "mcq",
+              "question": "ماذا نَقولُ عِنْدَما نَدْعو صَديقَنا لِلَّعِبِ؟",
+              "options": [
+                "Goodbye!",
+                "Let's play!",
+                "How old are you?",
+                "Where is Mum?"
+              ],
+              "answer": 1,
+              "explanation": "Let's play! تَعْني: هَيَّا نَلْعَبْ!"
+            }
+          ],
+          "audioFile": "./audio/english/u4-l2.mp3",
+          "audioEnFile": "./audio/english/u4-l2-en.mp3"
+        },
+        {
+          "id": "u4-l3",
+          "title": "Toy Colours & Phonics (/æ/ and /eɪ/) (أَلْوانُ الأَلْعابِ وَالصَّوْتِيَّاتُ)",
+          "category": "Phonics & Practice",
+          "page": 13,
+          "pages": [
+            13
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "نَتَدَرَّبُ اليَوْمَ عَلى وَصْفِ الأَلْعابِ بِأَلْوانِها، وَنُمَيِّزُ بَيْنَ صَوْتِ حَرْفِ a القَصيرِ فِي black وَbag، وَصَوْتِهِ الطَّويلِ فِي play وَtrain وَplane.",
+          "audioEnText": "A red car. A blue bike. A green train. A yellow plane. A black robot. A pink doll. Short sound a: black, bag, cat, dad, hat. Long sound ai: play, train, plane, game, name, skate.",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ تَرْتيبَ الصِّفَةِ قَبْلَ الاِسْمِ لِوَصْفِ الأَلْعابِ (a red car, a blue bike)، وَنُمَيِّزُ بَيْنَ الصَّوْتِ القَصيرِ /æ/ مِثْلَ (black, bag, cat, dad) وَالصَّوْتِ الطَّويلِ /eɪ/ مِثْلَ (play, train, plane, game).",
+            "bilingual": [
+              {
+                "en": "A red car",
+                "ar": "سَيَّارَةٌ حَمْراءُ",
+                "phonics": "/ə red kɑːr/",
+                "audioFile": "./audio/words/en/17f9da84ef9e.mp3"
+              },
+              {
+                "en": "A blue bike",
+                "ar": "دَرَّاجَةٌ زَرْقاءُ",
+                "phonics": "/ə bluː baɪk/",
+                "audioFile": "./audio/words/en/2de9ec02aa62.mp3"
+              },
+              {
+                "en": "A green train",
+                "ar": "قِطارٌ أَخْضَرُ",
+                "phonics": "/ə ɡriːn treɪn/",
+                "audioFile": "./audio/words/en/1fccdb3f9d35.mp3"
+              },
+              {
+                "en": "A yellow plane",
+                "ar": "طائِرَةٌ صَفْراءُ",
+                "phonics": "/ə ˈjeloʊ pleɪn/",
+                "audioFile": "./audio/words/en/58fd3a1146cb.mp3"
+              },
+              {
+                "en": "A black robot",
+                "ar": "روبوتٌ أَسْوَدُ",
+                "phonics": "/ə blæk ˈroʊbɒt/",
+                "audioFile": "./audio/words/en/b7819a1f36ba.mp3"
+              },
+              {
+                "en": "black / bag / cat",
+                "ar": "صَوْتٌ قَصيرٌ /æ/",
+                "phonics": "/blæk/ — /bæɡ/ — /kæt/",
+                "audioFile": "./audio/words/en/b793830ff15c.mp3"
+              },
+              {
+                "en": "play / train / plane",
+                "ar": "صَوْتٌ طَويلٌ /eɪ/",
+                "phonics": "/pleɪ/ — /treɪn/ — /pleɪn/",
+                "audioFile": "./audio/words/en/5d96cded8bed.mp3"
+              }
+            ],
+            "keyPoints": [
+              "تَرْتيبُ الوَصْفِ في الإِنْجِليزِيَّةِ: a + اللَّوْنُ + اللُّعْبَةُ (a pink doll / a green train).",
+              "الصَّوْتُ القَصيرُ /æ/ يَظْهَرُ في: black, bag, cat, dad, hat.",
+              "الصَّوْتُ الطَّويلُ /eɪ/ يَظْهَرُ في: play, train, plane, game, name."
+            ],
+            "tip": "قارِنْ بَيْنَ نُطْقِ «hat» القَصيرَةِ وَ«plane» الطَّويلَةِ في مُشَغِّلِ الصَّوْتِ البَطيءِ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Put in Order",
+              "prompt": "Reorder: a) car / a / red  b) bike / have / I / blue / a",
+              "answer": "a) **a red car**\nb) **I have a blue bike.**"
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Phonics /æ/",
+              "prompt": "Circle the words with the short /æ/ sound: ( black / train / bag / play )",
+              "answer": "الكَلِماتُ ذاتُ الصَّوْتِ القَصيرِ /æ/: **black**, **bag**."
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Phonics /eɪ/",
+              "prompt": "Circle the words with the long /eɪ/ sound: ( cat / plane / game / dad )",
+              "answer": "الكَلِماتُ ذاتُ الصَّوْتِ الطَّويلِ /eɪ/: **plane**, **game**."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "أَيُّ كَلِمَةٍ تَحْتَوي عَلى الصَّوْتِ الطَّويلِ /eɪ/؟",
+              "options": [
+                "bag",
+                "black",
+                "train",
+                "dad"
+              ],
+              "answer": 2,
+              "explanation": "كَلِمَةُ «train» تَحْتَوي عَلى الصَّوْتِ الطَّويلِ /eɪ/."
+            },
+            {
+              "type": "mcq",
+              "question": "اخْتَرِ الجُمْلَةَ الصَّحيحَةَ لِـ «لَدَيَّ طائِرَةٌ صَفْراءُ»:",
+              "options": [
+                "I have a plane yellow.",
+                "I have a yellow plane.",
+                "I yellow have plane.",
+                "Have I yellow plane."
+              ],
+              "answer": 1,
+              "explanation": "في الإِنْجِليزِيَّةِ يَأْتي اللَّوْنُ قَبْلَ الاِسْمِ: I have a yellow plane."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ كَلِمَةٍ بِصَوْتِها الصَّحيحِ:",
+              "pairs": [
+                {
+                  "right": "black",
+                  "left": "صَوْتٌ قَصيرٌ /æ/"
+                },
+                {
+                  "right": "bag",
+                  "left": "صَوْتٌ قَصيرٌ /æ/ (مِثْل cat)"
+                },
+                {
+                  "right": "play",
+                  "left": "صَوْتٌ طَويلٌ /eɪ/"
+                },
+                {
+                  "right": "plane",
+                  "left": "صَوْتٌ طَويلٌ /eɪ/ (مِثْل train)"
+                }
+              ],
+              "explanation": "Brilliant! أُذُنُكَ مُمْتازَةٌ في الصَّوْتِيَّاتِ!"
+            },
+            {
+              "type": "tf",
+              "question": "كَلِمَةُ «play» وَكَلِمَةُ «game» لَهُما نَفْسُ الصَّوْتِ الطَّويلِ /eɪ/.",
+              "answer": true,
+              "explanation": "صَحيحٌ! كِلْتاهُما تَحْتَويانِ عَلى الصَّوْتِ /eɪ/."
+            }
+          ],
+          "audioFile": "./audio/english/u4-l3.mp3",
+          "audioEnFile": "./audio/english/u4-l3-en.mp3"
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "number": 5,
+      "title": "Unit 5: My Pets (حَيَواناتِي الأَليفَةُ)",
+      "pageRange": "14 – 16",
+      "status": "ready",
+      "lessons": [
+        {
+          "id": "u5-l1",
+          "title": "My Pets (حَيَواناتِي الأَليفَةُ)",
+          "category": "I Listen and Repeat",
+          "page": 14,
+          "pages": [
+            14
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "نَتَعَرَّفُ اليَوْمَ عَلى أَسْماءِ الحَيَواناتِ الأَليفَةِ بِاللُّغَةِ الإِنْجِليزِيَّةِ، وَكَيْفَ نَتَحَدَّثُ عَنِ الحَيَوانِ الأَليفِ الَّذي نُحِبُّهُ.",
+          "audioEnText": "Cat. Dog. Rabbit. Canary. Goldfish. Turtle. Hamster. Chick. Do you have a pet, Meriem? Yes, I have a white cat. Its name is Mimi! What about you, Yacine? I have a yellow canary and a goldfish.",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ أَسْماءَ الحَيَواناتِ الأَليفَةِ (cat, dog, rabbit, canary, goldfish, turtle, hamster, chick) وَكَيْفَ نَسْأَلُ عَنْها: «Do you have a pet?» وَنُجيبُ بِاسْمِها وَلَوْنِها.",
+            "bilingual": [
+              {
+                "en": "Pet",
+                "ar": "حَيَوانٌ أَليفٌ",
+                "phonics": "/pet/ — بِتْ",
+                "audioFile": "./audio/words/en/92723c45ca94.mp3"
+              },
+              {
+                "en": "Cat",
+                "ar": "القِطُّ",
+                "phonics": "/kæt/ — كاتْ",
+                "audioFile": "./audio/words/en/5a8965f16e7e.mp3"
+              },
+              {
+                "en": "Dog",
+                "ar": "الكَلْبُ",
+                "phonics": "/dɒɡ/ — دُوغْ",
+                "audioFile": "./audio/words/en/5a574a6de79d.mp3"
+              },
+              {
+                "en": "Rabbit",
+                "ar": "الأَرْنَبُ",
+                "phonics": "/ˈræbɪt/ — رابِتْ",
+                "audioFile": "./audio/words/en/8d62dd14305a.mp3"
+              },
+              {
+                "en": "Canary",
+                "ar": "طائِرُ الكَناري",
+                "phonics": "/kəˈneəri/ — كَنارِي",
+                "audioFile": "./audio/words/en/76214f25a877.mp3"
+              },
+              {
+                "en": "Goldfish",
+                "ar": "السَّمَكَةُ الذَّهَبِيَّةُ",
+                "phonics": "/ˈɡoʊldfɪʃ/ — غُولْدْ فِشْ",
+                "audioFile": "./audio/words/en/71250b5412a8.mp3"
+              },
+              {
+                "en": "Turtle",
+                "ar": "السُّلَحْفاةُ",
+                "phonics": "/ˈtɜːrtəl/ — تُورْتِلْ",
+                "audioFile": "./audio/words/en/5cb70c7d7ad1.mp3"
+              },
+              {
+                "en": "Hamster / Chick",
+                "ar": "الهامْسْتَرُ / الكَتْكوتُ",
+                "phonics": "/ˈhæmstər/ — /tʃɪk/",
+                "audioFile": "./audio/words/en/314172431f44.mp3"
+              }
+            ],
+            "keyPoints": [
+              "لِلسُّؤالِ عَنِ الحَيَوانِ الأَليفِ: Do you have a pet? (هَلْ لَدَيْكَ حَيَوانٌ أَليفٌ؟).",
+              "نَسْتَعْمِلُ الضَّميرَ «It» لِلْحَيَوانِ وَ«Its name is...» لِاسْمِهِ: It is a cat. Its name is Mimi.",
+              "يَجِبُ أَنْ نَرْفُقَ بِالحَيَواناتِ الأَليفَةِ وَنُطْعِمَها وَنَعْتَنِيَ بِها."
+            ],
+            "tip": "اخْتَرْ حَيَوانَكَ الأَليفَ المُفَضَّلَ وَقُلْ بِصَوْتٍ عالٍ: I love my pet! It is a ..."
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Complete",
+              "prompt": "Complete: a) It swims in water: a ______.  b) It eats carrots: a ______.",
+              "answer": "a) a **goldfish** (سَمَكَةٌ ذَهَبِيَّةٌ)\nb) a **rabbit** (أَرْنَبٌ)"
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Answer",
+              "prompt": "Answer: Do you have a pet? (Yes, / white cat)",
+              "answer": "**Yes, I do. I have a white cat.**"
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Unscramble",
+              "prompt": "Unscramble: a) t-a-c  b) g-d-o  c) r-u-t-l-e-t",
+              "answer": "a) **cat**\nb) **dog**\nc) **turtle**"
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "أَيُّ حَيَوانٍ أَليفٍ يَعيشُ في الماءِ؟",
+              "options": [
+                "Canary",
+                "Rabbit",
+                "Goldfish",
+                "Cat"
+              ],
+              "answer": 2,
+              "explanation": "Goldfish (السَّمَكَةُ الذَّهَبِيَّةُ) تَعيشُ وَتَسْبَحُ في الماءِ."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ حَيَوانٍ أَليفٍ بِاسْمِهِ العَرَبِيِّ:",
+              "pairs": [
+                {
+                  "right": "Rabbit",
+                  "left": "الأَرْنَبُ"
+                },
+                {
+                  "right": "Turtle",
+                  "left": "السُّلَحْفاةُ"
+                },
+                {
+                  "right": "Canary",
+                  "left": "طائِرُ الكَناري"
+                },
+                {
+                  "right": "Cat",
+                  "left": "القِطُّ"
+                }
+              ],
+              "explanation": "Excellent! تَعْرِفُ كُلَّ الحَيَواناتِ الأَليفَةِ!"
+            },
+            {
+              "type": "tf",
+              "question": "نَسْتَعْمِلُ الضَّميرَ «It» عِنْدَ الحَديثِ عَنِ الحَيَوانِ الأَليفِ.",
+              "answer": true,
+              "explanation": "صَحيحٌ! نَقولُ: It is a rabbit. Its name is Coco."
+            },
+            {
+              "type": "mcq",
+              "question": "ما مَعْنى كَلِمَةِ «Chick» بِالعَرَبِيَّةِ؟",
+              "options": [
+                "الكَلْبُ",
+                "الكَتْكوتُ",
+                "الأَرْنَبُ",
+                "السُّلَحْفاةُ"
+              ],
+              "answer": 1,
+              "explanation": "Chick تَعْني الكَتْكوتُ الصَّغيرُ."
+            }
+          ],
+          "audioFile": "./audio/english/u5-l1.mp3",
+          "audioEnFile": "./audio/english/u5-l1-en.mp3"
+        },
+        {
+          "id": "u5-l2",
+          "title": "Pet Body Parts & Sizes (أَعْضاءُ جِسْمِ الحَيَواناتِ وَأَحْجامُها)",
+          "category": "Vocabulary & Grammar",
+          "page": 15,
+          "pages": [
+            15
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "نَتَعَلَّمُ اليَوْمَ أَعْضاءَ جِسْمِ الحَيَواناتِ وَصِفاتِ الحَجْمِ وَالطُّولِ، وَكَيْفَ نَسْتَعْمِلُ «It has» لِوَصْفِ مَا يَمْلِكُهُ الحَيَوانُ.",
+          "audioEnText": "Head. Ears. Eyes. Nose. Tail. Legs. Wings. Beak. Fin. Shell. Big and small. Long and short. A rabbit has long ears and a short tail. A canary has two wings and a small beak. A turtle has a hard shell.",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ أَعْضاءَ جِسْمِ الحَيَواناتِ (ears, eyes, tail, legs, wings, beak, fin, shell) وَصِفاتِ الحَجْمِ (big, small, long, short) مَعَ اسْتِعْمالِ «It has...» (يَمْلِكُ / لَهُ).",
+            "bilingual": [
+              {
+                "en": "Head & Eyes",
+                "ar": "الرَّأْسُ وَالعَيْنانِ",
+                "phonics": "/hed/ — /aɪz/",
+                "audioFile": "./audio/words/en/168d7c1805fc.mp3"
+              },
+              {
+                "en": "Ears & Tail",
+                "ar": "الأُذُنانِ وَالذَّيْلُ",
+                "phonics": "/ɪərz/ — /teɪl/",
+                "audioFile": "./audio/words/en/260d9d348f06.mp3"
+              },
+              {
+                "en": "Legs",
+                "ar": "الأَرْجُلُ",
+                "phonics": "/leɡz/ — لِغْز",
+                "audioFile": "./audio/words/en/003368c7f160.mp3"
+              },
+              {
+                "en": "Wings & Beak",
+                "ar": "الجَناحانِ وَالمِنْقارُ",
+                "phonics": "/wɪŋz/ — /biːk/",
+                "audioFile": "./audio/words/en/c974b5c7b27e.mp3"
+              },
+              {
+                "en": "Fin",
+                "ar": "الزَّعْنَفَةُ",
+                "phonics": "/fɪn/ — فِنْ",
+                "audioFile": "./audio/words/en/94bc408a9cee.mp3"
+              },
+              {
+                "en": "Shell",
+                "ar": "القَوْقَعَةُ / الدِّرْعُ",
+                "phonics": "/ʃel/ — شِلْ",
+                "audioFile": "./audio/words/en/cbf406c41877.mp3"
+              },
+              {
+                "en": "Big ≠ Small",
+                "ar": "كَبيرٌ ≠ صَغيرٌ",
+                "phonics": "/bɪɡ/ — /smɔːl/",
+                "audioFile": "./audio/words/en/1ea670415307.mp3"
+              },
+              {
+                "en": "Long ≠ Short",
+                "ar": "طَويلٌ ≠ قَصيرٌ",
+                "phonics": "/lɒŋ/ — /ʃɔːrt/",
+                "audioFile": "./audio/words/en/ae410090f693.mp3"
+              }
+            ],
+            "keyPoints": [
+              "نَسْتَعْمِلُ «It has...» مَعَ أَعْضاءِ الجِسْمِ: It has long ears / It has two wings.",
+              "تَضادُّ الصِّفاتِ: big (كَبيرٌ) ≠ small (صَغيرٌ)، وَlong (طَويلٌ) ≠ short (قَصيرٌ).",
+              "الطُّيورُ لَها wings وَbeak، وَالأَسْماكُ لَها fin، وَالسُّلَحْفاةُ لَها shell."
+            ],
+            "tip": "احْفَظِ الصِّفاتِ في أَزْواجٍ مُتَضادَّةٍ: big/small وَlong/short لِتَتَذَكَّرَها بِسُهولَةٍ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Complete (long / short / big / small)",
+              "prompt": "A rabbit has ______ ears and a ______ tail. A canary has a ______ beak.",
+              "answer": "A rabbit has **long** ears and a **short** tail. A canary has a **small** beak."
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Match Body Part & Pet",
+              "prompt": "Match: 1. Wings & beak  2. Fin  3. Shell  (turtle / goldfish / canary)",
+              "answer": "1. Wings & beak ↔ **canary**\n2. Fin ↔ **goldfish**\n3. Shell ↔ **turtle**"
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Use 'has' or 'is'",
+              "prompt": "Complete: My cat ___ white. It ___ four legs and a long tail.",
+              "answer": "My cat **is** white. It **has** four legs and a long tail."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "أَيُّ حَيَوانٍ يَمْلِكُ «two wings and a beak»؟",
+              "options": [
+                "Cat",
+                "Canary",
+                "Turtle",
+                "Rabbit"
+              ],
+              "answer": 1,
+              "explanation": "طائِرُ الكَناري (Canary) يَمْلِكُ جَناحَيْنِ (wings) وَمِنْقاراً (beak)."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ عُضْوٍ بِمَعْناهُ العَرَبِيِّ:",
+              "pairs": [
+                {
+                  "right": "Tail",
+                  "left": "الذَّيْلُ"
+                },
+                {
+                  "right": "Wings",
+                  "left": "الجَناحانِ"
+                },
+                {
+                  "right": "Shell",
+                  "left": "القَوْقَعَةُ"
+                },
+                {
+                  "right": "Ears",
+                  "left": "الأُذُنانِ"
+                }
+              ],
+              "explanation": "Great job! أَحْسَنْتَ!"
+            },
+            {
+              "type": "tf",
+              "question": "عَكْسُ كَلِمَةِ «Long» (طَويلٌ) هُوَ «Short» (قَصيرٌ).",
+              "answer": true,
+              "explanation": "صَحيحٌ! Long ≠ Short."
+            },
+            {
+              "type": "mcq",
+              "question": "أَكْمِلِ الجُمْلَةَ: «The dog _____ four legs.»",
+              "options": [
+                "am",
+                "are",
+                "has",
+                "is"
+              ],
+              "answer": 2,
+              "explanation": "نَسْتَعْمِلُ «has» بِمَعْنى يَمْلِكُ/لَهُ مَعَ المفرد: The dog has four legs."
+            }
+          ],
+          "audioFile": "./audio/english/u5-l2.mp3",
+          "audioEnFile": "./audio/english/u5-l2-en.mp3"
+        },
+        {
+          "id": "u5-l3",
+          "title": "Describing My Pet & Phonics (/ɒ/ and /ɔː/) (وَصْفُ حَيَواني الأَليفِ وَالصَّوْتِيَّاتُ)",
+          "category": "Reading & Phonics",
+          "page": 16,
+          "pages": [
+            16
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "نَقْرَأُ اليَوْمَ فِقْرَةً قَصيرَةً تَصِفُ حَيَواناً أَليفاً، وَنُمَيِّزُ بَيْنَ صَوْتِ o القَصيرِ فِي dog وَbox، وَالصَّوْتِ الطَّويلِ فِي short وَfour وَsmall.",
+          "audioEnText": "This is my pet. It is a small brown dog. Its name is Rex. It has two big ears, four short legs and a long tail. I love my pet! Short sound o: dog, box, doll, hop, hot. Long sound or: short, four, small, ball, tall, door.",
+          "explanation": {
+            "summary": "نَتَدَرَّبُ عَلى قِراءَةِ وَكِتابَةِ وَصْفٍ قَصيرٍ لِحَيَوانٍ أَليفٍ (النوعُ، الاِسْمُ، اللَّوْنُ، أَعْضاءُ الجِسْمِ)، وَنُمَيِّزُ بَيْنَ الصَّوْتِ القَصيرِ /ɒ/ مِثْلَ (dog, box, doll) وَالصَّوْتِ الطَّويلِ /ɔː/ مِثْلَ (short, four, small, ball).",
+            "bilingual": [
+              {
+                "en": "This is my pet.",
+                "ar": "هٰذا حَيَواني الأَليفُ.",
+                "phonics": "ذِس إِز ماي بِتْ",
+                "audioFile": "./audio/words/en/886f785839c7.mp3"
+              },
+              {
+                "en": "It is a small brown dog.",
+                "ar": "إِنَّهُ كَلْبٌ بُنِّيٌّ صَغيرٌ.",
+                "phonics": "/ɪt ɪz ə smɔːl braʊn dɒɡ/",
+                "audioFile": "./audio/words/en/38b960361520.mp3"
+              },
+              {
+                "en": "Its name is Rex.",
+                "ar": "اِسْمُهُ ريكْس.",
+                "phonics": "إِتْس نَيْم إِز رِكْس",
+                "audioFile": "./audio/words/en/4710341ff6ef.mp3"
+              },
+              {
+                "en": "Four short legs",
+                "ar": "أَرْبَعُ أَرْجُلٍ قَصيرَةٍ",
+                "phonics": "/fɔːr ʃɔːrt leɡz/",
+                "audioFile": "./audio/words/en/129a7b0e16a9.mp3"
+              },
+              {
+                "en": "dog / box / doll",
+                "ar": "صَوْتٌ قَصيرٌ /ɒ/",
+                "phonics": "/dɒɡ/ — /bɒks/ — /dɒl/",
+                "audioFile": "./audio/words/en/a7632bb13e26.mp3"
+              },
+              {
+                "en": "short / four / small",
+                "ar": "صَوْتٌ طَويلٌ /ɔː/",
+                "phonics": "/ʃɔːrt/ — /fɔːr/ — /smɔːl/",
+                "audioFile": "./audio/words/en/40c4b6d78662.mp3"
+              }
+            ],
+            "keyPoints": [
+              "لِوَصْفِ حَيَوانِكَ الأَليفِ اذْكُرْ: 1) نَوْعَهُ وَلَوْنَهُ (It is a white cat)، 2) اسْمَهُ (Its name is...)، 3) أَعْضاءَهُ (It has...).",
+              "الصَّوْتُ القَصيرُ /ɒ/ يَظْهَرُ في: dog, box, doll, hop, hot.",
+              "الصَّوْتُ الطَّويلُ /ɔː/ يَظْهَرُ في: short, four, small, ball, tall, door."
+            ],
+            "tip": "اسْتَمِعْ إِلى الفِقْرَةِ عِدَّةَ مَرَّاتٍ ثُمَّ اقْرَأْها بِصَوْتٍ واضِحٍ كَأَنَّكَ تُقَدِّمُ حَيَوانَكَ لِزُمَلائِكَ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Reading Comprehension",
+              "prompt": "Read the text about Rex: a) What is the pet?  b) What colour is it?  c) How many legs does it have?",
+              "answer": "a) It is a **dog**.\nb) It is **brown**.\nc) It has **four** short legs."
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Phonics /ɒ/",
+              "prompt": "Circle the words with the short /ɒ/ sound: ( dog / short / box / small )",
+              "answer": "الكَلِماتُ ذاتُ الصَّوْتِ القَصيرِ /ɒ/: **dog**, **box**."
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Phonics /ɔː/",
+              "prompt": "Circle the words with the long /ɔː/ sound: ( doll / four / ball / hot )",
+              "answer": "الكَلِماتُ ذاتُ الصَّوْتِ الطَّويلِ /ɔː/: **four**, **ball**."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "حَسَبَ النَّصِّ، ما هُوَ لَوْنُ الكَلْبِ Rex؟",
+              "options": [
+                "White",
+                "Black",
+                "Brown",
+                "Yellow"
+              ],
+              "answer": 2,
+              "explanation": "في النَّصِّ: «It is a small brown dog» (إِنَّهُ كَلْبٌ بُنِّيٌّ صَغيرٌ)."
+            },
+            {
+              "type": "mcq",
+              "question": "أَيُّ كَلِمَةٍ تَحْتَوي عَلى الصَّوْتِ الطَّويلِ /ɔː/؟",
+              "options": [
+                "dog",
+                "box",
+                "hot",
+                "short"
+              ],
+              "answer": 3,
+              "explanation": "كَلِمَةُ «short» تَحْتَوي عَلى الصَّوْتِ الطَّويلِ /ɔː/."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ كَلِمَةٍ بِضِدِّها الإِنْجِليزِيِّ:",
+              "pairs": [
+                {
+                  "right": "Big",
+                  "left": "Small"
+                },
+                {
+                  "right": "Long",
+                  "left": "Short"
+                },
+                {
+                  "right": "Black",
+                  "left": "White"
+                }
+              ],
+              "explanation": "Excellent! مُمْتازٌ جِدّاً!"
+            },
+            {
+              "type": "tf",
+              "question": "في النَّصِّ، يَمْلِكُ Rex ذَيْلاً قَصيراً (a short tail).",
+              "answer": false,
+              "explanation": "خَطَأٌ! في النَّصِّ: «four short legs and a long tail» (ذَيْلٌ طَويلٌ)."
+            }
+          ],
+          "audioFile": "./audio/english/u5-l3.mp3",
+          "audioEnFile": "./audio/english/u5-l3-en.mp3"
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "number": 6,
+      "title": "Unit 6: My Fancy Birthday (عيدُ ميلادي الجَميلُ)",
+      "pageRange": "17 – 19",
+      "status": "ready",
+      "lessons": [
+        {
+          "id": "u6-l1",
+          "title": "Birthday Party & Wishes (حَفْلَةُ عيدِ الميلادِ وَالتَّهْنِئَةُ)",
+          "category": "I Listen and Repeat",
+          "page": 17,
+          "pages": [
+            17
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "اليَوْمَ حَفْلَةُ عيدِ ميلادٍ رائِعَةٌ! نَتَعَلَّمُ كَلِماتِ الحَفْلَةِ بِاللُّغَةِ الإِنْجِليزِيَّةِ وَعِباراتِ التَّهْنِئَةِ وَالشُّكْرِ المُهَذَّبَةِ.",
+          "audioEnText": "Birthday. Cake. Candles. Balloons. Present. Party hat. Card. Happy birthday to you, Adam! Thank you very much! Here is a present for you! How many candles are on the cake? Eight candles! Blow out the candles!",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ مُفْرَداتِ حَفْلَةِ عيدِ الميلادِ (birthday, cake, candles, balloons, present, party hat, card) وَعِباراتِ التَّهْنِئَةِ وَالشُّكْرِ: «Happy birthday to you!» — «Thank you!» وَالسُّؤالَ عَنِ العَدَدِ: «How many...?».",
+            "bilingual": [
+              {
+                "en": "Birthday",
+                "ar": "عيدُ الميلادِ",
+                "phonics": "/ˈbɜːrθdeɪ/ — بِيرْثْدَيْ",
+                "audioFile": "./audio/words/en/6c7a46c2e53b.mp3"
+              },
+              {
+                "en": "Cake",
+                "ar": "الكَعْكَةُ",
+                "phonics": "/keɪk/ — كَيْكْ",
+                "audioFile": "./audio/words/en/41ffe69d75e4.mp3"
+              },
+              {
+                "en": "Candles",
+                "ar": "الشُّموعُ",
+                "phonics": "/ˈkændəlz/ — كانْدِلْز",
+                "audioFile": "./audio/words/en/48c2edfa44c6.mp3"
+              },
+              {
+                "en": "Balloons",
+                "ar": "البالوناتُ",
+                "phonics": "/bəˈluːnz/ — بالُونْز",
+                "audioFile": "./audio/words/en/06c6b8fa5043.mp3"
+              },
+              {
+                "en": "Present / Gift",
+                "ar": "الهَدِيَّةُ",
+                "phonics": "/ˈprezənt/ — /ɡɪft/",
+                "audioFile": "./audio/words/en/da8adc96cf56.mp3"
+              },
+              {
+                "en": "Party hat",
+                "ar": "قُبَّعَةُ الحَفْلَةِ",
+                "phonics": "/ˈpɑːrti hæt/",
+                "audioFile": "./audio/words/en/935f78a6dc0d.mp3"
+              },
+              {
+                "en": "Happy birthday!",
+                "ar": "عيدُ ميلادٍ سَعيدٌ!",
+                "phonics": "هابِي بِيرْثْدَيْ!",
+                "audioFile": "./audio/words/en/ed3df21b3312.mp3"
+              },
+              {
+                "en": "Thank you!",
+                "ar": "شُكْراً لَكَ!",
+                "phonics": "/θæŋk juː/ — ثانْكْ يُو",
+                "audioFile": "./audio/words/en/c320210590f8.mp3"
+              }
+            ],
+            "keyPoints": [
+              "لِتَهْنِئَةِ صَديقِكَ نَقولُ: Happy birthday to you!",
+              "عِنْدَ تَلَقِّي التَّهْنِئَةِ أَوِ الهَدِيَّةِ نَقولُ: Thank you! أَوْ Thank you very much!",
+              "لِلسُّؤالِ عَنِ العَدَدِ نَسْتَعْمِلُ: How many candles? (كَمْ عَدَدُ الشُّموعِ؟) -> Eight candles!"
+            ],
+            "tip": "غَنِّ أُغْنِيَةَ Happy Birthday to You بِصَوْتٍ مُرْتَفِعٍ وَعُدَّ الشُّموعَ مِنْ 1 إِلى 10!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Complete the Dialogue",
+              "prompt": "A: ______ birthday to you! Here is a ______.  B: ______ you!",
+              "answer": "A: **Happy** birthday to you! Here is a **present**.\nB: **Thank** you!"
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Count and Answer",
+              "prompt": "Adam is 8 years old. How many candles are on his cake?",
+              "answer": "There are **eight (8) candles** on his cake."
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Unscramble",
+              "prompt": "Unscramble: a) k-c-a-e  b) a-c-d-r  c) g-f-t-i",
+              "answer": "a) **cake**\nb) **card**\nc) **gift**"
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "ماذا نَقولُ لِصَديقِنا في يَوْمِ عيدِ ميلادِهِ؟",
+              "options": [
+                "Good night!",
+                "Happy birthday!",
+                "Where is the cake?",
+                "I am eight."
+              ],
+              "answer": 1,
+              "explanation": "نَقولُ: Happy birthday! (عيدُ ميلادٍ سَعيدٌ!)."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ كَلِمَةٍ مِنَ الحَفْلَةِ بِمَعْناها:",
+              "pairs": [
+                {
+                  "right": "Cake",
+                  "left": "الكَعْكَةُ"
+                },
+                {
+                  "right": "Candles",
+                  "left": "الشُّموعُ"
+                },
+                {
+                  "right": "Balloons",
+                  "left": "البالوناتُ"
+                },
+                {
+                  "right": "Present",
+                  "left": "الهَدِيَّةُ"
+                }
+              ],
+              "explanation": "Awesome! أَتْقَنْتَ كَلِماتِ الحَفْلَةِ!"
+            },
+            {
+              "type": "tf",
+              "question": "نَسْتَعْمِلُ «How many...?» لِلسُّؤالِ عَنِ العَدَدِ.",
+              "answer": true,
+              "explanation": "صَحيحٌ! مِثْلَ: How many balloons? (كَمْ عَدَدُ البالوناتِ؟)."
+            },
+            {
+              "type": "mcq",
+              "question": "ماذا نَقولُ عِنْدَما يُعْطينا صَديقُنا هَدِيَّةً؟",
+              "options": [
+                "Goodbye!",
+                "Thank you!",
+                "Sorry!",
+                "Hello!"
+              ],
+              "answer": 1,
+              "explanation": "نَشْكُرُهُ بِقَوْلِ: Thank you!"
+            }
+          ],
+          "audioFile": "./audio/english/u6-l1.mp3",
+          "audioEnFile": "./audio/english/u6-l1-en.mp3"
+        },
+        {
+          "id": "u6-l2",
+          "title": "Party Food, Drinks & Face Parts (الأَطْعِمَةُ وَالمَشْروباتُ وَأَجْزاءُ الوَجْهِ)",
+          "category": "Vocabulary & Grammar",
+          "page": 18,
+          "pages": [
+            18
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "نَتَعَلَّمُ اليَوْمَ أَسْماءَ الأَطْعِمَةِ وَالمَشْروباتِ فِي الحَفْلَةِ وَأَجْزاءَ الوَجْهِ، وَكَيْفَ نُعَبِّرُ عَمَّا نُحِبُّهُ بِاسْتِعْمالِ I like وَنَطْلُبُ بِأَدَبٍ بِـ Please.",
+          "audioEnText": "Juice. Milk. Water. Sweets. Apple. Banana. Orange. Ice cream. Sandwich. Eyes, nose, mouth, ears, cheeks! I am happy! I like cake and orange juice. I don't like sweets. Would you like some juice? Yes, please! No, thank you!",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ أَسْماءَ الأَطْعِمَةِ وَالمَشْروباتِ (juice, milk, water, sweets, apple, banana, orange, ice cream) وَأَجْزاءَ الوَجْهِ (eyes, nose, mouth, ears, cheeks)، وَالتَّعْبيرَ عَنِ التَّفْضيلِ: «I like...» وَ«I don't like...» وَالطَّلَبِ المُهَذَّبِ: «Yes, please!».",
+            "bilingual": [
+              {
+                "en": "Juice / Milk / Water",
+                "ar": "عَصيرٌ / حَليبٌ / ماءٌ",
+                "phonics": "/dʒuːs/ — /mɪlk/ — /ˈwɔːtər/",
+                "audioFile": "./audio/words/en/26a131c431b6.mp3"
+              },
+              {
+                "en": "Sweets / Ice cream",
+                "ar": "حَلْوَى / مُثَلَّجاتٌ",
+                "phonics": "/swiːts/ — /ˈaɪs kriːm/",
+                "audioFile": "./audio/words/en/25d8c3de0ea2.mp3"
+              },
+              {
+                "en": "Apple / Banana / Orange",
+                "ar": "تُفَّاحَةٌ / مَوْزَةٌ / بُرْتُقالَةٌ",
+                "phonics": "/ˈæpəl/ — /bəˈnɑːnə/ — /ˈɒrɪndʒ/",
+                "audioFile": "./audio/words/en/47d7b2eeadb6.mp3"
+              },
+              {
+                "en": "Eyes / Nose / Mouth",
+                "ar": "عَيْنانِ / أَنْفٌ / فَمٌ",
+                "phonics": "/aɪz/ — /noʊz/ — /maʊθ/",
+                "audioFile": "./audio/words/en/629a762f6c71.mp3"
+              },
+              {
+                "en": "Ears / Cheeks",
+                "ar": "أُذُنانِ / خَدَّانِ",
+                "phonics": "/ɪərz/ — /tʃiːks/",
+                "audioFile": "./audio/words/en/6dd3a5a09f25.mp3"
+              },
+              {
+                "en": "I like / I don't like",
+                "ar": "أُحِبُّ / لا أُحِبُّ",
+                "phonics": "آي لايْكْ / آي دُونْت لايْكْ",
+                "audioFile": "./audio/words/en/57a1690149dd.mp3"
+              },
+              {
+                "en": "Yes, please!",
+                "ar": "نَعَمْ، مِنْ فَضْلِكَ!",
+                "phonics": "يِسْ، بْليز!",
+                "audioFile": "./audio/words/en/e16bf6d3cc17.mp3"
+              },
+              {
+                "en": "No, thank you!",
+                "ar": "لا، شُكْراً لَكَ!",
+                "phonics": "نُو، ثانْكْ يُو!",
+                "audioFile": "./audio/words/en/ddca252e2639.mp3"
+              }
+            ],
+            "keyPoints": [
+              "لِلتَّعْبيرِ عَمَّا تُحِبُّهُ مِنَ الطَّعامِ: I like apples and juice (أُحِبُّ التُّفَّاحَ وَالعَصيرَ).",
+              "لِلتَّعْبيرِ عَمَّا لا تُحِبُّهُ: I don't like sweets (لا أُحِبُّ الحَلْوَى).",
+              "عِنْدَ قَبولِ طَعامٍ أَوْ شَرابٍ نَقولُ بِأَدَبٍ: Yes, please! وَعِنْدَ الرَّفْضِ: No, thank you!",
+              "نَتَذَوَّقُ الطَّعامَ بِفَمِنا (mouth) وَنَشُمُّهُ بِأَنْفِنا (nose) وَنَراهُ بِعَيْنَيْنا (eyes)."
+            ],
+            "tip": "اسْتَعْمِلْ دائِماً كَلِمَتَيِ الأَدَبِ «Please» وَ«Thank you» عَلى مائِدَةِ الطَّعامِ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Classify Food & Drinks",
+              "prompt": "Sort into Food and Drinks: apple, juice, cake, water, banana, milk",
+              "answer": "• **Food (الطَّعامُ)**: apple, cake, banana\n• **Drinks (المَشْروباتُ)**: juice, water, milk"
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Polite Answer",
+              "prompt": "Complete: Would you like some orange juice? -> Yes, ______! / No, ______ ______!",
+              "answer": "Yes, **please**! / No, **thank you**!"
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Face Parts",
+              "prompt": "Complete: I eat cake with my ______ (فَم) and smell it with my ______ (أَنْف).",
+              "answer": "I eat cake with my **mouth** and smell it with my **nose**."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "أَيٌّ مِمَّا يَلي يُعَدُّ مَشْروباً (Drink)؟",
+              "options": [
+                "Apple",
+                "Juice",
+                "Banana",
+                "Sandwich"
+              ],
+              "answer": 1,
+              "explanation": "Juice (العَصيرُ) مِنَ المَشْروباتِ."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ كَلِمَةٍ بِمَعْناها الصَّحيحِ:",
+              "pairs": [
+                {
+                  "right": "Milk",
+                  "left": "الحَليبُ"
+                },
+                {
+                  "right": "Apple",
+                  "left": "التُّفَّاحَةُ"
+                },
+                {
+                  "right": "Mouth",
+                  "left": "الفَمُ"
+                },
+                {
+                  "right": "Nose",
+                  "left": "الأَنْفُ"
+                }
+              ],
+              "explanation": "Superb! عَمَلٌ رائِعٌ!"
+            },
+            {
+              "type": "tf",
+              "question": "عِنْدَما نَقْبَلُ كُوبَ عَصيرٍ بِأَدَبٍ نَقولُ: «Yes, please!».",
+              "answer": true,
+              "explanation": "صَحيحٌ! Yes, please! تَعْني: نَعَمْ، مِنْ فَضْلِكَ!"
+            },
+            {
+              "type": "mcq",
+              "question": "كَيْفَ نَقولُ «أُحِبُّ المُثَلَّجاتِ» بِاللُّغَةِ الإِنْجِليزِيَّةِ؟",
+              "options": [
+                "I don't like ice cream.",
+                "I like ice cream.",
+                "It is ice cream.",
+                "Where is ice cream?"
+              ],
+              "answer": 1,
+              "explanation": "I like ice cream تَعْني: أُحِبُّ المُثَلَّجاتِ."
+            }
+          ],
+          "audioFile": "./audio/english/u6-l2.mp3",
+          "audioEnFile": "./audio/english/u6-l2-en.mp3"
+        },
+        {
+          "id": "u6-l3",
+          "title": "Invitation Card & Phonics (/f/ and /v/) (بِطاقَةُ الدَّعْوَةِ وَالصَّوْتِيَّاتُ)",
+          "category": "Writing & Phonics",
+          "page": 19,
+          "pages": [
+            19
+          ],
+          "status": "ready",
+          "audioLang": "en-US",
+          "audioText": "نَتَعَلَّمُ فِي هٰذا الدَّرْسِ الأَخيرِ كَيْفَ نَقْرَأُ وَنَكْتُبُ بِطاقَةَ دَعْوَةٍ لِعيدِ الميلادِ، وَنُمَيِّزُ بَيْنَ نُطْقِ الحَرْفِ f وَالحَرْفِ v.",
+          "audioEnText": "Dear Friend, Please come to my birthday party! Day: Friday. Time: 3 o'clock. Place: My house. From: Adam. Sound f: four, fish, fork, family, Friday, fancy. Sound v: van, vase, violet, vest, seven.",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ عَناصِرَ بِطاقَةِ دَعْوَةِ عيدِ الميلادِ (Dear, Day, Time, Place, From) وَعِباراتِ الأَدَبِ، وَنُمَيِّزُ بَيْنَ الصَّوْتِ المَهْموسِ /f/ مِثْلَ (four, fish, fork, family, Friday) وَالصَّوْتِ المَجْهورِ /v/ مِثْلَ (van, vase, violet, vest, seven).",
+            "bilingual": [
+              {
+                "en": "Invitation card",
+                "ar": "بِطاقَةُ دَعْوَةٍ",
+                "phonics": "/ˌɪnvɪˈteɪʃən kɑːrd/",
+                "audioFile": "./audio/words/en/fd62e691576a.mp3"
+              },
+              {
+                "en": "Dear Friend",
+                "ar": "صَديقي العَزيزُ",
+                "phonics": "/dɪər frend/",
+                "audioFile": "./audio/words/en/7517a09f5fc8.mp3"
+              },
+              {
+                "en": "Please come!",
+                "ar": "مِنْ فَضْلِكَ تَعالَ!",
+                "phonics": "/pliːz kʌm/",
+                "audioFile": "./audio/words/en/afe6989cee81.mp3"
+              },
+              {
+                "en": "Day / Time / Place",
+                "ar": "اليَوْمُ / الوَقْتُ / المَكانُ",
+                "phonics": "/deɪ/ — /taɪm/ — /pleɪs/",
+                "audioFile": "./audio/words/en/74b5f3a5e925.mp3"
+              },
+              {
+                "en": "You're welcome!",
+                "ar": "عَفْواً! / عَلى الرَّحْبِ وَالسَّعَةِ!",
+                "phonics": "يُورْ وِلْكَمْ!",
+                "audioFile": "./audio/words/en/a2a59c21bd20.mp3"
+              },
+              {
+                "en": "four / fish / Friday",
+                "ar": "صَوْتُ /f/ مَهْموسٌ",
+                "phonics": "/fɔːr/ — /fɪʃ/ — /ˈfraɪdeɪ/",
+                "audioFile": "./audio/words/en/bded896931ef.mp3"
+              },
+              {
+                "en": "van / vase / seven",
+                "ar": "صَوْتُ /v/ مَجْهورٌ",
+                "phonics": "/væn/ — /vɑːz/ — /ˈsevən/",
+                "audioFile": "./audio/words/en/adbedd08c832.mp3"
+              }
+            ],
+            "keyPoints": [
+              "تَحْتَوي بِطاقَةُ الدَّعْوَةِ عَلى: اِسْمِ الصَّديقِ (Dear...)، اليَوْمِ (Day)، الوَقْتِ (Time)، المَكانِ (Place)، وَاسْمِ المُرْسِلِ (From).",
+              "عِنْدَما يَقولُ لَكَ أَحَدٌ «Thank you!»، تَرُدُّ بِأَدَبٍ: «You're welcome!» (عَفْواً!).",
+              "في صَوْتِ /f/ (fish, fork, Friday) لا تَهْتَزُّ الحَنْجَرَةُ، أَمَّا في صَوْتِ /v/ (van, vase, seven) فَتَهْتَزُّ الحَنْجَرَةُ."
+            ],
+            "tip": "ضَعْ إِصْبَعَكَ عَلى رَقَبَتِكَ وَانْطِقْ «ffff» ثُمَّ «vvvv»: سَتَشْعُرُ بِالاِهْتِزازِ مَعَ صَوْتِ /v/!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Exercise 1 — Read the Invitation Card",
+              "prompt": "Read Adam's card: a) What day is the party?  b) What time?  c) Where is it?",
+              "answer": "a) Day: **Friday**\nb) Time: **3 o'clock**\nc) Place: **Adam's house**"
+            },
+            {
+              "number": 2,
+              "section": "Exercise 2 — Phonics /f/",
+              "prompt": "Circle the words with the /f/ sound: ( fish / van / fork / vase )",
+              "answer": "الكَلِماتُ ذاتُ الصَّوْتِ /f/: **fish**, **fork**."
+            },
+            {
+              "number": 3,
+              "section": "Exercise 3 — Phonics /v/",
+              "prompt": "Circle the words with the /v/ sound: ( Friday / violet / four / seven )",
+              "answer": "الكَلِماتُ ذاتُ الصَّوْتِ /v/: **violet**, **seven**."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "حَسَبَ بِطاقَةِ دَعْوَةِ آدَمَ، في أَيِّ يَوْمٍ سَتُقامُ الحَفْلَةُ؟",
+              "options": [
+                "Sunday",
+                "Monday",
+                "Friday",
+                "Wednesday"
+              ],
+              "answer": 2,
+              "explanation": "في البِطاقَةِ: «Day: Friday» (يَوْمُ الجُمُعَةِ)."
+            },
+            {
+              "type": "mcq",
+              "question": "أَيُّ كَلِمَةٍ تَحْتَوي عَلى الصَّوْتِ /v/؟",
+              "options": [
+                "fish",
+                "fork",
+                "family",
+                "vase"
+              ],
+              "answer": 3,
+              "explanation": "كَلِمَةُ «vase» (المَزْهَرِيَّةُ) تَبْدَأُ بِالصَّوْتِ /v/."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ عِبارَةِ أَدَبٍ بِمَعْناها العَرَبِيِّ:",
+              "pairs": [
+                {
+                  "right": "Please",
+                  "left": "مِنْ فَضْلِكَ"
+                },
+                {
+                  "right": "Thank you",
+                  "left": "شُكْراً لَكَ"
+                },
+                {
+                  "right": "You're welcome",
+                  "left": "عَفْواً"
+                },
+                {
+                  "right": "Dear Friend",
+                  "left": "صَديقي العَزيزُ"
+                }
+              ],
+              "explanation": "Congratulations! أَتْمَمْتَ كِتابَ اللُّغَةِ الإِنْجِليزِيَّةِ لِلسَّنَةِ الثَّالِثَةِ ابْتِدائِيٍّ بِنَجاحٍ باهِرٍ!"
+            },
+            {
+              "type": "tf",
+              "question": "كَلِمَةُ «Place» في بِطاقَةِ الدَّعْوَةِ تَعْني: المَكانُ.",
+              "answer": true,
+              "explanation": "صَحيحٌ! Day = اليَوْمُ، Time = الوَقْتُ، Place = المَكانُ."
+            }
+          ],
+          "audioFile": "./audio/english/u6-l3.mp3",
+          "audioEnFile": "./audio/english/u6-l3-en.mp3"
+        }
+      ]
+    }
+  ]
+}

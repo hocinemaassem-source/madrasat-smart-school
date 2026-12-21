@@ -1,0 +1,462 @@
+{
+  "id": "french",
+  "title": "اللغة الفرنسية",
+  "subtitle": "Mon Livre de Français — 3ème Année Primaire",
+  "pdf": null,
+  "pdfFileName": null,
+  "totalPages": 96,
+  "language": "fr",
+  "icon": "🌿",
+  "theme": {
+    "primary": "#16A34A",
+    "soft": "#DCFCE7",
+    "surface": "#F0FDF4"
+  },
+  "units": [
+    {
+      "id": "fr-u1",
+      "number": 1,
+      "title": "Projet 1 : Vive l'école ! (تَحْيا المَدْرَسَةُ!)",
+      "pageRange": "8 – 26",
+      "status": "ready",
+      "lessons": [
+        {
+          "id": "fr-u1-l1",
+          "title": "Bonjour ! Je m'appelle... (التَّحِيَّةُ وَالتَّعْريفُ بِالنَّفْسِ)",
+          "category": "Oral & Vocabulaire",
+          "page": 8,
+          "pages": [8, 9],
+          "status": "ready",
+          "audioLang": "fr-FR",
+          "audioText": "مرحباً يا بطل! في الدرس الأول من اللغة الفرنسية نتعلم كيف نلقي التحية ونعرف بأنفسنا: Bonjour تعني صباح الخير، Salut تعني أهلاً، و Je m'appelle تعني اسمي.",
+          "audioFrText": "Bonjour ! Salut ! Je m'appelle Abderrahmane. Comment tu t'appelles ? Au revoir !",
+          "explanation": {
+            "summary": "في هٰذا الدَّرْسِ نَتَعَلَّمُ كَلِماتِ التَّحِيَّةِ البَسيطَةِ بِاللُّغَةِ الفَرَنْسِيَّةِ وَكَيْفَ نُقَدِّمُ أَنْفُسَنا لِزُمَلائِنا في القِسْمِ.",
+            "points": [
+              "«Bonjour !» نَقولُها في الصَّباحِ لِلتَّحِيَّةِ بِأَدَبٍ (صَباحُ الخَيْرِ).",
+              "«Salut !» نَقولُها لِأَصْدِقائِنا القَريبينَ (أَهْلاً / مَرْحَباً).",
+              "«Je m'appelle ...» تَعْني (اِسْمي ...).",
+              "«Au revoir !» نَقولُها عِنْدَ الوَداعِ (إِلى اللِّقاءِ)."
+            ],
+            "bilingual": [
+              { "en": "Bonjour !", "ar": "صَباحُ الخَيْرِ!", "phonics": "بُونْجُور" },
+              { "en": "Salut !", "ar": "أَهْلاً!", "phonics": "سَالُو" },
+              { "en": "Je m'appelle...", "ar": "اِسْمي...", "phonics": "جُو مَابِيل" },
+              { "en": "Au revoir !", "ar": "إِلى اللِّقاءِ!", "phonics": "أُو رُوفْوَار" },
+              { "en": "Merci !", "ar": "شُكْراً!", "phonics": "مِيرْسِي" }
+            ],
+            "tip": "كَرِّرْ كَلِمَةَ Bonjour وَ Merci كُلَّ صَباحٍ مَعَ أُسْرَتِكَ وَمُعَلِّمَتِكَ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Je salue mes camarades",
+              "prompt": "أَلْقِ التَّحِيَّةَ بِالفَرَنْسِيَّةِ وَعَرِّفْ بِنَفْسِكَ: Bonjour, je m'appelle ...",
+              "answer": "Bonjour ! Je m'appelle Abderrahmane. Merci et au revoir !"
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "ماذا نَقولُ بِاللُّغَةِ الفَرَنْسِيَّةِ لِتَحِيَّةِ المُعَلِّمَةِ في الصَّباحِ؟",
+              "options": ["Au revoir", "Bonjour", "Merci", "Maman"],
+              "answer": 1,
+              "explanation": "كَلِمَةُ Bonjour تَعْني صَباحُ الخَيْرِ وَنَسْتَعْمِلُها لِلتَّحِيَّةِ."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ عِبارَةٍ فَرَنْسِيَّةٍ بِمَعْناها الصَّحيحِ:",
+              "pairs": [
+                { "right": "Bonjour", "left": "صَباحُ الخَيْرِ" },
+                { "right": "Merci", "left": "شُكْراً" },
+                { "right": "Au revoir", "left": "إِلى اللِّقاءِ" }
+              ],
+              "explanation": "مُمْتازٌ! أَتْقَنْتَ عِباراتِ التَّحِيَّةِ وَالأَدَبِ بِالفَرَنْسِيَّةِ."
+            },
+            {
+              "type": "fill_blank",
+              "question": "أَكْمِلِ الجُمْلَةَ لِلتَّعْريفِ بِاِسْمِكَ: «___ m'appelle Abderrahmane.»",
+              "options": ["Je", "Merci", "Salut", "École"],
+              "answer": "Je",
+              "explanation": "نَسْتَعْمِلُ الضَّميرَ Je (أَنا) في عِبارَةِ Je m'appelle."
+            }
+          ]
+        },
+        {
+          "id": "fr-u1-l2",
+          "title": "Les voyelles : a - i - o - u - e (الحُروفُ المُتَحَرِّكَةُ)",
+          "category": "Lecture & Phonétique",
+          "page": 14,
+          "pages": [14, 15],
+          "status": "ready",
+          "audioLang": "fr-FR",
+          "audioText": "هيا نتعرف على الحروف المتحركة الأساسية في اللغة الفرنسية: a مثل ami صديق، i مثل midi منتصف النهار، o مثل moto دراجة، u مثل lune قمر.",
+          "audioFrText": "a, i, o, u, e. Ami, midi, moto, lune, école.",
+          "explanation": {
+            "summary": "الحُروفُ المُتَحَرِّكَةُ (Les voyelles) هِيَ الَّتي تُعْطي الصَّوْتَ لِلْكَلِماتِ الفَرَنْسِيَّةِ، وَأَهَمُّها: a, e, i, o, u.",
+            "points": [
+              "الحَرْفُ a مِثْلَ: ami (صَديقٌ) وَ papa (أَبي).",
+              "الحَرْفُ i مِثْلَ: midi (الظُّهْرُ) وَ livre (كِتابٌ).",
+              "الحَرْفُ o مِثْلَ: moto (دَرّاجَةٌ نارِيَّةٌ) وَ école (مَدْرَسَةٌ).",
+              "الحَرْفُ u مِثْلَ: lune (قَمَرٌ) وَ mur (جِدارٌ)."
+            ],
+            "bilingual": [
+              { "en": "un ami", "ar": "صَديقٌ", "phonics": "أُونْ آمِي" },
+              { "en": "une école", "ar": "مَدْرَسَةٌ", "phonics": "أُونْ إِيكُول" },
+              { "en": "une lune", "ar": "قَمَرٌ", "phonics": "أُونْ لُون" },
+              { "en": "un livre", "ar": "كِتابٌ", "phonics": "أُونْ لِيفْر" }
+            ],
+            "tip": "ابْحَثْ عَنِ الحُروفِ a, i, o, u في أَسْماءِ أَصْدِقائِكَ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Je repère les voyelles",
+              "prompt": "اقْرَأْ بِصَوْتٍ واضِحٍ: a - i - o - u - e ثُمَّ انْطِقْ: ami, école, lune.",
+              "answer": "a (ami), i (livre), o (école), u (lune)."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "أَيُّ كَلِمَةٍ تَبْدَأُ بِالحَرْفِ المُتَحَرِّكِ «a»؟",
+              "options": ["lune", "ami", "moto", "livre"],
+              "answer": 1,
+              "explanation": "كَلِمَةُ ami (صَديقٌ) تَبْدَأُ بِالحَرْفِ a."
+            },
+            {
+              "type": "order",
+              "question": "رَتِّبِ المَقاطِعَ لِتَكْوينِ كَلِمَةٍ تَعْني (مَدْرَسَةٌ):",
+              "items": ["é", "co", "le"],
+              "answer": ["é", "co", "le"],
+              "explanation": "أَحْسَنْتَ! é + co + le = école (مَدْرَسَةٌ)."
+            },
+            {
+              "type": "tf",
+              "question": "كَلِمَةُ «un livre» تَعْني (كِتابٌ) بِاللُّغَةِ الفَرَنْسِيَّةِ.",
+              "answer": true,
+              "explanation": "صَحيحٌ! un livre مَعْناها كِتابٌ."
+            }
+          ]
+        },
+        {
+          "id": "fr-u1-l3",
+          "title": "Dans mon cartable (في مِحْفَظَتي المَدْرَسِيَّةِ)",
+          "category": "Vocabulaire scolaire",
+          "page": 22,
+          "pages": [22, 23],
+          "status": "ready",
+          "audioLang": "fr-FR",
+          "audioText": "ماذا يوجد داخل محفظتي المدرسية؟ un stylo قلم حبر، un cahier كراس، un crayon قلم رصاص، une gomme ممحاة، une règle مسطرة.",
+          "audioFrText": "Dans mon cartable, j'ai un livre, un cahier, un stylo, un crayon et une gomme.",
+          "explanation": {
+            "summary": "نَتَعَرَّفُ في هٰذا الدَّرْسِ عَلى أَسْماءِ الأَدَواتِ المَدْرَسِيَّةِ الَّتي نَضَعُها في مِحْفَظَتِنا كُلَّ يَوْمٍ.",
+            "points": [
+              "un cartable = مِحْفَظَةٌ مَدْرَسِيَّةٌ.",
+              "un cahier = كُرّاسٌ، و un livre = كِتابٌ.",
+              "un stylo = قَلَمُ حِبْرٍ، و un crayon = قَلَمُ رَصاصٍ.",
+              "une gomme = مِمْحاةٌ، و une règle = مِسْطَرَةٌ."
+            ],
+            "bilingual": [
+              { "en": "un cartable", "ar": "مِحْفَظَةٌ", "phonics": "أُونْ كَارْتَابْل" },
+              { "en": "un cahier", "ar": "كُرّاسٌ", "phonics": "أُونْ كَايِي" },
+              { "en": "un stylo", "ar": "قَلَمُ حِبْرٍ", "phonics": "أُونْ سْتِيلُو" },
+              { "en": "une gomme", "ar": "مِمْحاةٌ", "phonics": "أُونْ غُوم" },
+              { "en": "une règle", "ar": "مِسْطَرَةٌ", "phonics": "أُونْ رِيغْل" }
+            ],
+            "tip": "رَتِّبْ أَدَواتِكَ في المِحْفَظَةِ كُلَّ مَساءٍ وَسَمِّها بِالفَرَنْسِيَّةِ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Je nomme mes affaires",
+              "prompt": "أَشِرْ إِلى أَدَواتِكَ وَقُلْ: C'est un stylo / C'est un cahier / C'est une gomme.",
+              "answer": "C'est un stylo (هذا قلم)، C'est un cahier (هذا كراس)، C'est une gomme (هذه ممحاة)."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ أَداةٍ مَدْرَسِيَّةٍ بِاِسْمِها بِالفَرَنْسِيَّةِ:",
+              "pairs": [
+                { "right": "un cahier", "left": "كُرّاسٌ" },
+                { "right": "une gomme", "left": "مِمْحاةٌ" },
+                { "right": "un stylo", "left": "قَلَمُ حِبْرٍ" }
+              ],
+              "explanation": "رائِعٌ جِدّاً! أَنْتَ تَعْرِفُ كُلَّ أَدَواتِكَ بِالفَرَنْسِيَّةِ."
+            },
+            {
+              "type": "tap_place",
+              "question": "ضَعِ الكَلِمَةَ المُناسِبَةَ في المَكانِ الفارِغِ: «Dans mon ___ , j'ai un livre.»",
+              "options": ["cartable", "soleil", "chat"],
+              "answer": "cartable",
+              "explanation": "نَضَعُ الكِتابَ في المِحْفَظَةِ (cartable)."
+            },
+            {
+              "type": "mcq",
+              "question": "ما مَعْنى كَلِمَةِ «une règle»؟",
+              "options": ["كِتابٌ", "مِسْطَرَةٌ", "مَدْرَسَةٌ", "صَديقٌ"],
+              "answer": 1,
+              "explanation": "une règle تَعْني مِسْطَرَةٌ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-u2",
+      "number": 2,
+      "title": "Projet 2 : En famille ! (في الأُسْرَةِ!)",
+      "pageRange": "28 – 48",
+      "status": "ready",
+      "lessons": [
+        {
+          "id": "fr-u2-l1",
+          "title": "Ma famille (أَفْرادُ أُسْرَتي)",
+          "category": "Oral & Lecture",
+          "page": 30,
+          "pages": [30, 31],
+          "status": "ready",
+          "audioLang": "fr-FR",
+          "audioText": "نتعلم اليوم أسماء أفراد الأسرة باللغة الفرنسية: papa أبي، maman أمي، mon frère أخي، ma sœur أختي، grand-père جدي، grand-mère جدتي.",
+          "audioFrText": "Voici ma famille : papa, maman, mon frère, ma sœur, grand-père et grand-mère.",
+          "explanation": {
+            "summary": "أُسْرَتي الحَبيبَةُ (Ma famille) تَضُمُّ أَبي وَأُمّي وَإِخْوَتي وَجَدّي وَجَدَّتي.",
+            "points": [
+              "papa (أَبي) — maman (أُمّي).",
+              "mon frère (أَخي) — ma sœur (أُخْتي).",
+              "grand-père (جَدّي) — grand-mère (جَدَّتي)."
+            ],
+            "bilingual": [
+              { "en": "papa", "ar": "أَبي", "phonics": "بَابَا" },
+              { "en": "maman", "ar": "أُمّي", "phonics": "مَامُون" },
+              { "en": "mon frère", "ar": "أَخي", "phonics": "مُون فْرِير" },
+              { "en": "ma sœur", "ar": "أُخْتي", "phonics": "مَا سُور" },
+              { "en": "grand-père", "ar": "جَدّي", "phonics": "غْرُون بِير" }
+            ],
+            "tip": "أَحِبَّ أُسْرَتَكَ وَساعِدْ والِدَيْكَ كُلَّ يَوْمٍ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Je présente ma famille",
+              "prompt": "قَدِّمْ أَفْرادَ أُسْرَتِكَ بِجُمْلَةٍ بَسيطَةٍ: Voici papa, voici maman...",
+              "answer": "Voici ma famille : papa, maman et mon frère."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "كَيْفَ نَقولُ (أَخي) بِاللُّغَةِ الفَرَنْسِيَّةِ؟",
+              "options": ["ma sœur", "mon frère", "maman", "un livre"],
+              "answer": 1,
+              "explanation": "mon frère تَعْني أَخي."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ فَرْدٍ مِنَ الأُسْرَةِ بِاِسْمِهِ:",
+              "pairs": [
+                { "right": "maman", "left": "أُمّي" },
+                { "right": "papa", "left": "أَبي" },
+                { "right": "ma sœur", "left": "أُخْتي" }
+              ],
+              "explanation": "أَحْسَنْتَ يا بَطَلُ!"
+            },
+            {
+              "type": "tf",
+              "question": "كَلِمَةُ «grand-mère» تَعْني (جَدَّتي).",
+              "answer": true,
+              "explanation": "صَحيحٌ! grand-mère هِيَ الجَدَّةُ."
+            }
+          ]
+        },
+        {
+          "id": "fr-u2-l2",
+          "title": "Les nombres de 1 à 10 (الأَعْدادُ مِنْ 1 إِلى 10)",
+          "category": "Compter en français",
+          "page": 38,
+          "pages": [38, 39],
+          "status": "ready",
+          "audioLang": "fr-FR",
+          "audioText": "هيا نعد معاً من واحد إلى عشرة بالفرنسية: un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix!",
+          "audioFrText": "Un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix.",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ العَدَّ مِنْ 1 إِلى 10 بِاللُّغَةِ الفَرَنْسِيَّةِ بِنُطْقٍ سَليمٍ.",
+            "points": [
+              "1 = un ، 2 = deux ، 3 = trois ، 4 = quatre ، 5 = cinq.",
+              "6 = six ، 7 = sept ، 8 = huit ، 9 = neuf ، 10 = dix."
+            ],
+            "bilingual": [
+              { "en": "un (1) / deux (2)", "ar": "واحِد / اِثْنان", "phonics": "أُون / دُو" },
+              { "en": "trois (3) / quatre (4)", "ar": "ثَلاثَة / أَرْبَعَة", "phonics": "تْرْوَا / كَاتْر" },
+              { "en": "cinq (5) / six (6)", "ar": "خَمْسَة / سِتَّة", "phonics": "سَانْك / سِيس" },
+              { "en": "sept (7) / huit (8)", "ar": "سَبْعَة / ثَمانِيَة", "phonics": "سِيت / وِيت" },
+              { "en": "neuf (9) / dix (10)", "ar": "تِسْعَة / عَشَرَة", "phonics": "نُوف / دِيس" }
+            ],
+            "tip": "عُدَّ أَصابِعَ يَدَيْكَ بِالفَرَنْسِيَّةِ مِنْ un حَتّى dix!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Je compte jusqu'à 10",
+              "prompt": "عُدَّ بِصَوْتٍ عالٍ مِنْ 1 إِلى 10 بِالفَرَنْسِيَّةِ.",
+              "answer": "un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "order",
+              "question": "رَتِّبِ الأَعْدادَ التّالِيَةَ مِنَ الأَصْغَرِ إِلى الأَكْبَرِ:",
+              "items": ["trois", "un", "deux", "quatre"],
+              "answer": ["un", "deux", "trois", "quatre"],
+              "explanation": "مُمْتازٌ! 1 un → 2 deux → 3 trois → 4 quatre."
+            },
+            {
+              "type": "mcq",
+              "question": "أَيُّ كَلِمَةٍ تَعْني العَدَدَ 8 بِالفَرَنْسِيَّةِ؟",
+              "options": ["cinq", "huit", "dix", "trois"],
+              "answer": 1,
+              "explanation": "huit هُوَ العَدَدُ ثَمانِيَةٌ (8)."
+            },
+            {
+              "type": "fill_blank",
+              "question": "أَكْمِلِ التَّسَلْسُلَ: cinq, six, ___, huit.",
+              "options": ["sept", "deux", "dix", "un"],
+              "answer": "sept",
+              "explanation": "بَعْدَ six (6) يَأْتي العَدَدُ sept (7)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-u3",
+      "number": 3,
+      "title": "Projet 3 : Tu connais les animaux ? (هَلْ تَعْرِفُ الحَيَواناتِ؟)",
+      "pageRange": "50 – 72",
+      "status": "ready",
+      "lessons": [
+        {
+          "id": "fr-u3-l1",
+          "title": "Les animaux domestiques et sauvages (الحَيَواناتُ الأَليفَةُ وَالبَرِّيَّةُ)",
+          "category": "Découverte & Lecture",
+          "page": 52,
+          "pages": [52, 53],
+          "status": "ready",
+          "audioLang": "fr-FR",
+          "audioText": "هيا نتعرف على أسماء الحيوانات بالفرنسية: un chat قط، un chien كلب، un lapin أرنب، un lion أسد، un oiseau عصفور.",
+          "audioFrText": "Un chat, un chien, un lapin, un lion, un oiseau, une gazelle.",
+          "explanation": {
+            "summary": "نَتَعَرَّفُ في هٰذا الدَّرْسِ عَلى أَسْماءِ بَعْضِ الحَيَواناتِ الَّتي نَراها في المَزْرَعَةِ أَوْ في الغابَةِ.",
+            "points": [
+              "حَيَواناتٌ أَليفَةٌ: un chat (قِطٌّ)، un lapin (أَرْنَبٌ)، un oiseau (عُصْفورٌ).",
+              "حَيَواناتٌ بَرِّيَّةٌ: un lion (أَسَدٌ)، une gazelle (غَزالَةٌ)، un éléphant (فيلٌ)."
+            ],
+            "bilingual": [
+              { "en": "un chat", "ar": "قِطٌّ", "phonics": "أُونْ شَا" },
+              { "en": "un lapin", "ar": "أَرْنَبٌ", "phonics": "أُونْ لَابَان" },
+              { "en": "un lion", "ar": "أَسَدٌ", "phonics": "أُونْ لِيُون" },
+              { "en": "un oiseau", "ar": "عُصْفورٌ", "phonics": "أُونْ وَازُو" },
+              { "en": "une gazelle", "ar": "غَزالَةٌ", "phonics": "أُونْ غَازِيل" }
+            ],
+            "tip": "الحَرْفُ t في نِهايَةِ كَلِمَةِ chat لا يُنْطَقُ!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Je décris un animal",
+              "prompt": "اخْتَرْ حَيَوانَكَ المُفَضَّلَ وَقُلْ: J'aime le lapin / J'aime la gazelle.",
+              "answer": "J'aime le lapin blanc et le petit chat."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ حَيَوانٍ بِاِسْمِهِ بِاللُّغَةِ الفَرَنْسِيَّةِ:",
+              "pairs": [
+                { "right": "un chat", "left": "قِطٌّ" },
+                { "right": "un lapin", "left": "أَرْنَبٌ" },
+                { "right": "un lion", "left": "أَسَدٌ" }
+              ],
+              "explanation": "عَمَلٌ رائِعٌ! أَنْتَ عالِمُ حَيَواناتٍ صَغيرٌ."
+            },
+            {
+              "type": "mcq",
+              "question": "ما مَعْنى كَلِمَةِ «un oiseau»؟",
+              "options": ["أَسَدٌ", "عُصْفورٌ", "قِطٌّ", "فيلٌ"],
+              "answer": 1,
+              "explanation": "un oiseau تَعْني عُصْفورٌ."
+            },
+            {
+              "type": "tap_place",
+              "question": "أَكْمِلِ الجُمْلَةَ: «Le ___ est le roi de la forêt.» (الأَسَدُ مَلِكُ الغابَةِ)",
+              "options": ["lion", "crayon", "cahier"],
+              "answer": "lion",
+              "explanation": "le lion هُوَ الأَسَدُ."
+            }
+          ]
+        },
+        {
+          "id": "fr-u3-l2",
+          "title": "Les couleurs de la nature (أَلْوانُ الطَّبيعَةِ)",
+          "category": "Vocabulaire & Couleurs",
+          "page": 62,
+          "pages": [62, 63],
+          "status": "ready",
+          "audioLang": "fr-FR",
+          "audioText": "ما أجمل ألوان الطبيعة بالفرنسية: rouge أحمر، bleu أزرق، vert أخضر، jaune أصفر، blanc أبيض.",
+          "audioFrText": "Rouge, bleu, vert, jaune, blanc, orange.",
+          "explanation": {
+            "summary": "نَتَعَلَّمُ أَسْماءَ الأَلْوانِ الأَساسِيَّةِ لِنَصِفَ الزُّهورَ وَالسَّماءَ وَالأَشْجارَ في الحَديقَةِ.",
+            "points": [
+              "vert = أَخْضَرُ (مِثْلَ أَوْراقِ الشَّجَرِ).",
+              "bleu = أَزْرَقُ (مِثْلَ السَّماءِ وَالبَحْرِ).",
+              "rouge = أَحْمَرُ، jaune = أَصْفَرُ، blanc = أَبْيَضُ."
+            ],
+            "bilingual": [
+              { "en": "rouge", "ar": "أَحْمَرُ", "phonics": "رُوج" },
+              { "en": "bleu", "ar": "أَزْرَقُ", "phonics": "بْلُو" },
+              { "en": "vert", "ar": "أَخْضَرُ", "phonics": "فِير" },
+              { "en": "jaune", "ar": "أَصْفَرُ", "phonics": "جُون" },
+              { "en": "blanc", "ar": "أَبْيَضُ", "phonics": "بْلُون" }
+            ],
+            "tip": "أَلْوانُ العَلَمِ الجَزائِرِيِّ هِيَ: vert, blanc et rouge!"
+          },
+          "exercises": [
+            {
+              "number": 1,
+              "section": "Les couleurs du drapeau",
+              "prompt": "اذْكُرْ أَلْوانَ العَلَمِ الوَطَنِيِّ الجَزائِرِيِّ بِاللُّغَةِ الفَرَنْسِيَّةِ.",
+              "answer": "Vert (أخضر), blanc (أبيض) et rouge (أحمر)."
+            }
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "question": "ما هُوَ لَوْنُ أَوْراقِ الأَشْجارِ بِاللُّغَةِ الفَرَنْسِيَّةِ؟",
+              "options": ["rouge", "vert", "jaune", "blanc"],
+              "answer": 1,
+              "explanation": "كَلِمَةُ vert تَعْني أَخْضَرُ."
+            },
+            {
+              "type": "match",
+              "question": "ارْبِطْ كُلَّ لَوْنٍ بِاِسْمِهِ الصَّحيحِ:",
+              "pairs": [
+                { "right": "bleu", "left": "أَزْرَقُ" },
+                { "right": "jaune", "left": "أَصْفَرُ" },
+                { "right": "rouge", "left": "أَحْمَرُ" }
+              ],
+              "explanation": "رائِعٌ! أَتْقَنْتَ أَلْوانَ الطَّبيعَةِ بِالفَرَنْسِيَّةِ."
+            },
+            {
+              "type": "tf",
+              "question": "أَلْوانُ العَلَمِ الجَزائِرِيِّ بِالفَرَنْسِيَّةِ هِيَ: vert, blanc et rouge.",
+              "answer": true,
+              "explanation": "صَحيحٌ! أَخْضَرُ وَأَبْيَضُ وَأَحْمَرُ."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
