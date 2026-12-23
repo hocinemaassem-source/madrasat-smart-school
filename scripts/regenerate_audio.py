@@ -331,41 +331,7 @@ def save_upgrade_tracker(tracker_path: Path, tracker: Dict[str, dict]) -> None:
 
 
 def call_gemini_tts_api(client, job: AudioJob, *, model: str, voice: str) -> Tuple[bytes, str]:
-    """Invoke Gemini TTS via Interactions API (3.8 models) or generate_content (2.5 models)."""
-    if model.startswith("gemini-3.8"):
-        body = clean_text_for_tts(job.text)
-        style_text = ENGLISH_TEACHER_INSTRUCTION if job.lang == "en" else ARABIC_TEACHER_INSTRUCTION
-        interaction = client.interactions.create(
-            model=model,
-            input=[
-                {
-                    "type": "user_input",
-                    "content": [
-                        {
-                            "type": "text",
-                            "text": body,
-                            "annotations": [
-                                {
-                                    "type": "speech_metadata",
-                                    "style": style_text,
-                                }
-                            ],
-                        }
-                    ],
-                }
-            ],
-            response_format={"type": "audio"},
-            generation_config={"speech_config": [{"voice": voice}]},
-        )
-        out_audio = getattr(interaction, "output_audio", None)
-        if not out_audio or not getattr(out_audio, "data", None):
-            raise RuntimeError("Gemini 3.8 TTS interaction returned no output_audio data.")
-        raw = out_audio.data
-        if isinstance(raw, str):
-            raw = base64.b64decode(raw)
-        mime = getattr(out_audio, "mime_type", None) or "audio/wav"
-        return bytes(raw), mime
-
+    """Invoke Gemini Native TTS strictly with the pinned model and prebuilt voice."""
     prompt = build_tts_prompt(job)
     response = client.models.generate_content(
         model=model,
@@ -502,12 +468,11 @@ def synthesize_with_gemini(
 ) -> dict:
     dst_path = output_dir / job.rel_audio_path
     last_err = None
-    active_model = model
     hit_rate_limit = False
 
     for attempt in range(1, max_retries + 1):
         try:
-            raw_bytes, mime_type = call_gemini_tts_api(client, job, model=active_model, voice=voice)
+            raw_bytes, mime_type = call_gemini_tts_api(client, job, model=model, voice=voice)
             if len(raw_bytes) < 200:
                 raise RuntimeError(f"Audio payload unexpectedly small ({len(raw_bytes)} bytes)")
 
@@ -524,7 +489,7 @@ def synthesize_with_gemini(
                 "path": f"audio/{job.rel_audio_path}",
                 "source": job.source,
                 "lang": job.lang,
-                "model": active_model,
+                "model": model,
                 "voice": voice,
                 "mime_in": mime_type,
                 "status": "generated",
@@ -537,16 +502,6 @@ def synthesize_with_gemini(
             # Immediately detect daily quota exhaustion so we save progress cleanly instead of wasting retries
             if is_daily_quota_error(last_err):
                 raise QuotaExhaustedError(last_err) from exc
-
-            # If legacy 2.5 preview TTS model was retired (404 NOT_FOUND), seamlessly fall back to gemini-3.8-flash-tts
-            if "NOT_FOUND" in err_up and active_model != "gemini-3.8-flash-tts":
-                print(
-                    f"  [FALLBACK] Model '{active_model}' returned NOT_FOUND; "
-                    f"switching to 'gemini-3.8-flash-tts' for audio/{job.rel_audio_path}...",
-                    flush=True,
-                )
-                active_model = "gemini-3.8-flash-tts"
-                continue
 
             is_permanent = any(
                 k in err_up
@@ -582,6 +537,12 @@ def synthesize_with_gemini(
     }
 
 
+def is_job_already_upgraded(output_dir: Path, job: AudioJob, tracker: Dict[str, dict]) -> bool:
+    rel_key = f"audio/{job.rel_audio_path}"
+    dst_path = output_dir / job.rel_audio_path
+    return dst_path.exists() and dst_path.stat().st_size > 1024 and rel_key in tracker
+
+
 def run_batch(args: argparse.Namespace) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(line_buffering=True)
@@ -610,11 +571,68 @@ def run_batch(args: argparse.Namespace) -> int:
             flush=True,
         )
 
+    output_dir = Path(args.output_dir)
+    if not output_dir.is_absolute():
+        output_dir = REPO_ROOT / output_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    tracker_path = output_dir / ".gemini-tts-upgraded.json"
+    tracker = load_upgrade_tracker(tracker_path)
+    already_done_count = sum(1 for j in jobs if args.skip_existing and is_job_already_upgraded(output_dir, j, tracker))
+    pending_count = len(jobs) - already_done_count
+
     if args.dry_run:
-        print(f"[DRY RUN] Total mapped audio files: {total_found} | Selected: {len(jobs)}")
+        print(
+            f"[DRY RUN] Total mapped audio files: {total_found} | Selected: {len(jobs)} | "
+            f"Already upgraded: {already_done_count} | Pending: {pending_count}"
+        )
         for j in jobs[:5]:
             print(f"  - audio/{j.rel_audio_path} [{j.lang} | {j.kind}]")
             print(f"    Prompt: {build_tts_prompt(j)[:150]}...")
+        return 0
+
+    print(
+        f"[INFO] Loaded resume tracker: {len(tracker)}/{total_found} files upgraded overall "
+        f"({already_done_count} skipped, {pending_count} pending in this selection).",
+        flush=True,
+    )
+
+    # Zero-API-call early exit once all target files are complete
+    if pending_count == 0:
+        print(
+            f"[ALL COMPLETE] All {len(jobs)}/{total_found} MP3 files are already upgraded with "
+            f"{args.model} ({args.voice}). Exiting immediately with 0 API calls!",
+            flush=True,
+        )
+        report = {
+            "engine": "google-genai-gemini-tts",
+            "backend": "gemini-developer-api",
+            "model": args.model,
+            "voice": args.voice,
+            "test_mode": args.test_mode,
+            "subject_filter": normalized_filter,
+            "stopped_reason": "already_complete",
+            "stop_detail": "All mapped audio files are already upgraded. Zero API calls consumed.",
+            "total_mapped": total_found,
+            "selected": len(jobs),
+            "generated_this_run": 0,
+            "skipped_this_run": len(jobs),
+            "failed_this_run": 0,
+            "total_upgraded_overall": len(tracker),
+            "remaining_overall": max(0, total_found - len(tracker)),
+            "generated_mb": 0.0,
+            "elapsed_seconds": 0.0,
+            "files": [],
+        }
+        if args.report_path:
+            report_path = Path(args.report_path)
+            if not report_path.is_absolute():
+                report_path = REPO_ROOT / report_path
+        else:
+            report_path = (output_dir / "generation-report.json") if args.test_mode else (REPO_ROOT / "audio-generation-report.json")
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[REPORT] Saved -> {report_path}", flush=True)
         return 0
 
     if genai is None or types is None:
@@ -632,28 +650,15 @@ def run_batch(args: argparse.Namespace) -> int:
         return 1
     print(f"[INFO] Using ffmpeg: {ffmpeg_bin}", flush=True)
 
-    output_dir = Path(args.output_dir)
-    if not output_dir.is_absolute():
-        output_dir = REPO_ROOT / output_dir
-    output_dir.mkdir(parents=True, exist_ok=True)
-
     mirror_dir = None
     pack_audio = REPO_ROOT / "packs-data" / "g3" / "audio"
     if args.mirror_pack and pack_audio.exists() and pack_audio.resolve() != output_dir.resolve():
         mirror_dir = pack_audio
         print(f"[INFO] Mirroring generated MP3s to local pack dir: {mirror_dir}", flush=True)
 
-    tracker_path = output_dir / ".gemini-tts-upgraded.json"
-    tracker = load_upgrade_tracker(tracker_path)
-    print(f"[INFO] Loaded resume tracker: {len(tracker)}/{total_found} files already Gemini-upgraded.", flush=True)
-
     use_vertex_express = env_bool("USE_VERTEXAI", False)
     effective_model = args.model
     if use_vertex_express:
-        if effective_model == "gemini-2.5-flash-preview-tts":
-            effective_model = "gemini-2.5-flash-tts"
-        elif effective_model == "gemini-2.5-pro-preview-tts":
-            effective_model = "gemini-2.5-pro-tts"
         print(f"[INFO] Using Vertex AI Express Mode (model={effective_model})", flush=True)
         client = genai.Client(vertexai=True, api_key=api_key)
     else:
