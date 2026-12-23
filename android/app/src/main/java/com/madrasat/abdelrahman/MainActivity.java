@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(KioskLockPlugin.class);
+        registerPlugin(NativeTtsPlugin.class);
         super.onCreate(savedInstanceState);
     }
 

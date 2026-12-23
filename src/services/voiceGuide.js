@@ -7,9 +7,11 @@
 // - Resumes AudioContext on user tap, logs real playback errors (zero silent failures),
 //   never fakes isPlaying state, and applies voice pitch + speed smoothly on bundled MP3s & TTS.
 
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { resolvePackAssetUrl } from './packManager';
 import { db } from './db';
+
+const NativeTts = registerPlugin('NativeTts');
 
 export const VOICE_STORAGE_KEY = 'madrasat_voice_profile';
 
@@ -181,6 +183,9 @@ class VoiceGuideEngine {
         this.audio.load();
       } catch (_) {}
       this.audio = null;
+    }
+    if (Capacitor.isNativePlatform()) {
+      NativeTts.stop().catch(() => {});
     }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try {
@@ -450,31 +455,182 @@ class VoiceGuideEngine {
   }
 
   /**
-   * Speak Arabic/English/French narration via SpeechSynthesis tuned to the active voice profile.
+   * Convenience alias used by concept cards / vocabulary items.
    */
-  speakText(text, { lang = 'ar-SA', rate = null, onEnd = null, overrideProfileId = null } = {}) {
+  async playAudioOrText({
+    audioFile = null,
+    fallbackText = '',
+    lang = 'ar-SA',
+    rate = null,
+    onEnd = null,
+    userInitiated = true,
+  } = {}) {
+    if (audioFile) {
+      const res = await this.playAudio(audioFile, {
+        fallbackText,
+        lang,
+        rate,
+        onEnd,
+        userInitiated,
+      });
+      if (res.ok) return res;
+    }
+    if (fallbackText) {
+      const ok = await this.speakText(fallbackText, {
+        lang,
+        rate,
+        onEnd,
+        userInitiated,
+        fallbackAudioFile: audioFile,
+      });
+      return { ok };
+    }
+    return { ok: false };
+  }
+
+  /**
+   * Speak Arabic/English narration:
+   * - On Capacitor Android: uses native Android TextToSpeech plugin (NativeTts) tuned to parent voice profile,
+   *   automatically falling back to fallbackAudioFile (local MP3) if Android lacks Arabic TTS voice data.
+   * - On Web: uses SpeechSynthesis (with fallbackAudioFile if browser has no matching TTS voice).
+   */
+  async speakText(
+    text,
+    {
+      lang = 'ar-SA',
+      rate = null,
+      onEnd = null,
+      overrideProfileId = null,
+      userInitiated = false,
+      fallbackAudioFile = null,
+    } = {}
+  ) {
+    if (userInitiated) {
+      this.unlockAudio();
+      if (this.muted) {
+        this.muted = false;
+      }
+    }
     if (this.muted || !text) {
       if (onEnd) onEnd();
       return false;
     }
     this.stop();
 
+    const prof = overrideProfileId ? getVoiceProfileById(overrideProfileId) : this.getVoiceProfile();
+    const baseRate = rate ?? this.rate;
+    const effectiveRate = Math.min(1.5, Math.max(0.65, baseRate * prof.ttsRateMult));
+
+    // 1. Native Android Path (Capacitor NativeTtsPlugin -> Android TextToSpeech)
+    if (Capacitor.isNativePlatform()) {
+      try {
+        if (!this._nativeListenersAttached) {
+          this._nativeListenersAttached = true;
+          NativeTts.addListener('ttsDone', () => {
+            this.isPlaying = false;
+            this.emit();
+            if (this._pendingNativeOnEnd) {
+              const cb = this._pendingNativeOnEnd;
+              this._pendingNativeOnEnd = null;
+              cb();
+            }
+          });
+          NativeTts.addListener('ttsError', () => {
+            this.isPlaying = false;
+            this.emit();
+            if (this._pendingNativeOnEnd) {
+              const cb = this._pendingNativeOnEnd;
+              this._pendingNativeOnEnd = null;
+              cb();
+            }
+          });
+        }
+
+        this._pendingNativeOnEnd = onEnd || null;
+        this.isPlaying = true;
+        this.emit();
+
+        const res = await NativeTts.speak({
+          text,
+          lang,
+          pitch: prof.ttsPitch,
+          rate: effectiveRate,
+        });
+
+        if (res && res.ok) {
+          return true;
+        }
+
+        // Native TTS unavailable or Arabic voice data not installed on device -> fall back to bundled MP3!
+        this.isPlaying = false;
+        this._pendingNativeOnEnd = null;
+        this.emit();
+        if (fallbackAudioFile) {
+          const mp3Res = await this.playAudio(fallbackAudioFile, {
+            lang,
+            rate: baseRate,
+            onEnd,
+            userInitiated: true,
+          });
+          if (mp3Res.ok) return true;
+        }
+        if (onEnd) onEnd();
+        return false;
+      } catch (err) {
+        console.warn('[VoiceGuide] NativeTts error:', err);
+        this.isPlaying = false;
+        this._pendingNativeOnEnd = null;
+        this.emit();
+        if (fallbackAudioFile) {
+          const mp3Res = await this.playAudio(fallbackAudioFile, {
+            lang,
+            rate: baseRate,
+            onEnd,
+            userInitiated: true,
+          });
+          if (mp3Res.ok) return true;
+        }
+        if (onEnd) onEnd();
+        return false;
+      }
+    }
+
+    // 2. Web Browser Path (SpeechSynthesis + automatic MP3 fallback if no voices exist)
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      if (fallbackAudioFile) {
+        const mp3Res = await this.playAudio(fallbackAudioFile, {
+          lang,
+          rate: baseRate,
+          onEnd,
+          userInitiated: true,
+        });
+        if (mp3Res.ok) return true;
+      }
       if (onEnd) onEnd();
       return false;
     }
 
     try {
-      const prof = overrideProfileId ? getVoiceProfileById(overrideProfileId) : this.getVoiceProfile();
-      const baseRate = rate ?? this.rate;
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = lang;
-      utter.rate = Math.min(1.5, Math.max(0.65, baseRate * prof.ttsRateMult));
-      utter.pitch = prof.ttsPitch;
-
       const voices = window.speechSynthesis.getVoices() || [];
       const prefix = lang.slice(0, 2).toLowerCase();
       const langVoices = voices.filter((v) => v.lang?.toLowerCase().startsWith(prefix));
+
+      // If browser has zero Arabic voices and user clicked "اقرأ لي" with a lesson MP3 fallback, play the MP3!
+      if (userInitiated && langVoices.length === 0 && fallbackAudioFile) {
+        const mp3Res = await this.playAudio(fallbackAudioFile, {
+          lang,
+          rate: baseRate,
+          onEnd,
+          userInitiated: true,
+        });
+        if (mp3Res.ok) return true;
+      }
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = effectiveRate;
+      utter.pitch = prof.ttsPitch;
+
       const femaleMatch = langVoices.find((v) =>
         /female|woman|salma|zariyah|amina|hoda|laila|sara|zeina|google/i.test(v.name || '')
       );

@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Volume2, XCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Square, Volume2, XCircle } from 'lucide-react';
 import { voiceGuide } from '../../services/voiceGuide';
 import { buildConceptCardsAndCheck } from './lessonDataBuilder';
 
@@ -18,10 +18,43 @@ export default function Stage2ConceptCards({ lesson, building, onCompleteStage }
   const [selectedOpt, setSelectedOpt] = useState(null);
   const [checkPassed, setCheckPassed] = useState(false);
   const [wrongMsg, setWrongMsg] = useState('');
+  const [isReading, setIsReading] = useState(false);
+
+  useEffect(() => {
+    const unsub = voiceGuide.subscribe((st) => {
+      setIsReading(Boolean(st.isPlaying));
+    });
+    return () => {
+      unsub();
+      voiceGuide.stop();
+    };
+  }, []);
 
   const currentCard = cards[cardIdx];
 
+  const handleToggleReadCard = async (e) => {
+    e?.stopPropagation?.();
+    voiceGuide.unlockAudio();
+    if (isReading) {
+      voiceGuide.stop();
+      setIsReading(false);
+      return;
+    }
+    voiceGuide.playSfx('tap');
+    const textToRead =
+      currentCard?.audioText ||
+      [currentCard?.title, currentCard?.body].filter(Boolean).join('. ') ||
+      lesson?.title;
+
+    await voiceGuide.speakText(textToRead, {
+      lang: lesson?.audioLang || 'ar-SA',
+      userInitiated: true,
+      fallbackAudioFile: lesson?.audioFile || null,
+    });
+  };
+
   const handleNextCard = () => {
+    voiceGuide.stop();
     voiceGuide.playSfx('tap');
     if (cardIdx < cards.length - 1) {
       setCardIdx((i) => i + 1);
@@ -31,6 +64,7 @@ export default function Stage2ConceptCards({ lesson, building, onCompleteStage }
   };
 
   const handlePrevCard = () => {
+    voiceGuide.stop();
     voiceGuide.playSfx('tap');
     if (showCheck) {
       setShowCheck(false);
@@ -43,7 +77,10 @@ export default function Stage2ConceptCards({ lesson, building, onCompleteStage }
     setSelectedOpt(optIdx);
     if (optIdx === quickCheck.answer) {
       voiceGuide.playSfx('success');
-      voiceGuide.speakText(quickCheck.explanation || 'ممتاز! إجابة صحيحة!', { lang: 'ar-SA' });
+      voiceGuide.speakText(quickCheck.explanation || 'ممتاز! إجابة صحيحة!', {
+        lang: 'ar-SA',
+        userInitiated: true,
+      });
       setCheckPassed(true);
       setWrongMsg('');
     } else {
@@ -51,6 +88,7 @@ export default function Stage2ConceptCards({ lesson, building, onCompleteStage }
       setWrongMsg('حاول مرة أخرى يا بطل! تذكّر ما قرأناه في البطاقات 💡');
       voiceGuide.speakText('حاول مرة أخرى يا بطل! فكّر قليلاً وستجيب بشكل صحيح!', {
         lang: 'ar-SA',
+        userInitiated: true,
       });
     }
   };
@@ -71,6 +109,7 @@ export default function Stage2ConceptCards({ lesson, building, onCompleteStage }
               type="button"
               aria-label={`البطاقة ${idx + 1}`}
               onClick={() => {
+                voiceGuide.stop();
                 setShowCheck(false);
                 setCardIdx(idx);
               }}
@@ -116,17 +155,18 @@ export default function Stage2ConceptCards({ lesson, building, onCompleteStage }
                 </span>
                 <button
                   type="button"
-                  onClick={() => {
-                    voiceGuide.unlockAudio();
-                    voiceGuide.speakText(currentCard.audioText || currentCard.body, {
-                      lang: lesson?.audioLang || 'ar-SA',
-                    });
-                  }}
-                  aria-label="استمع لقراءة هذه البطاقة"
-                  className="flex h-11 items-center gap-1.5 rounded-xl bg-white/20 px-3 text-xs font-black text-white transition hover:bg-white/30 active:scale-95"
+                  data-testid="stage2-read-aloud-btn"
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onClick={handleToggleReadCard}
+                  aria-label={isReading ? 'إيقاف القراءة' : 'استمع لقراءة هذه البطاقة'}
+                  className={`flex min-h-[46px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-black transition active:scale-95 ${
+                    isReading
+                      ? 'bg-amber-400 text-slate-950 shadow-md ring-2 ring-white/70'
+                      : 'bg-white/25 text-white hover:bg-white/35'
+                  }`}
                 >
-                  <Volume2 className="h-4 w-4" />
-                  <span>اقرأ لي</span>
+                  {isReading ? <Square className="h-4 w-4 fill-current" /> : <Volume2 className="h-4 w-4" />}
+                  <span>{isReading ? 'إيقاف' : 'اقرأ لي'}</span>
                 </button>
               </div>
               <h3 className="mt-3 font-display text-xl font-black leading-snug">
@@ -159,17 +199,21 @@ export default function Stage2ConceptCards({ lesson, building, onCompleteStage }
                     <button
                       key={i}
                       type="button"
-                      onClick={() => {
+                      onPointerDown={(e) => e.stopPropagation()}
+                      onClick={(e) => {
+                        e.stopPropagation();
                         voiceGuide.unlockAudio();
                         if (v.audioFile) {
-                          voiceGuide.playAudioOrText({
-                            audioFile: v.audioFile,
+                          voiceGuide.playAudio(v.audioFile, {
                             fallbackText: `${v.word}. ${v.meaning}`,
                             lang: lesson?.audioLang || 'ar-SA',
+                            userInitiated: true,
                           });
                         } else {
                           voiceGuide.speakText(`${v.word}: ${v.meaning}`, {
                             lang: lesson?.audioLang || 'ar-SA',
+                            userInitiated: true,
+                            fallbackAudioFile: lesson?.audioFile || null,
                           });
                         }
                       }}

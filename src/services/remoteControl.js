@@ -7,7 +7,7 @@
 
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
-export const APP_VERSION = '4.0.0';
+export const APP_VERSION = '4.0.1';
 
 export const CONTROL_CONFIG_URL =
   'https://raw.githubusercontent.com/hocinemaassem-source/madrasat-smart-school/main/app-control.json';
