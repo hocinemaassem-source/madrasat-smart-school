@@ -100,5 +100,77 @@
     "voice": "Aoede",
     "bytes": 317228,
     "updated_at": "2026-12-23T10:00:54Z"
+  },
+  "audio/arabic/u2-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 262508,
+    "updated_at": "2026-12-23T10:50:54Z"
+  },
+  "audio/arabic/u2-l7.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 270956,
+    "updated_at": "2026-12-23T10:50:54Z"
+  },
+  "audio/arabic/u2-l8.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 236012,
+    "updated_at": "2026-12-23T10:50:54Z"
+  },
+  "audio/arabic/u2-l9.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 283820,
+    "updated_at": "2026-12-23T10:50:54Z"
+  },
+  "audio/arabic/u3-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 253292,
+    "updated_at": "2026-12-23T10:50:54Z"
+  },
+  "audio/arabic/u3-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 222764,
+    "updated_at": "2026-12-23T10:50:54Z"
+  },
+  "audio/arabic/u3-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 346988,
+    "updated_at": "2026-12-23T10:59:48Z"
+  },
+  "audio/arabic/u3-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 285164,
+    "updated_at": "2026-12-23T10:59:48Z"
+  },
+  "audio/arabic/u3-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 335852,
+    "updated_at": "2026-12-23T10:59:48Z"
+  },
+  "audio/arabic/u3-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 295148,
+    "updated_at": "2026-12-23T10:59:48Z"
+  },
+  "audio/arabic/u3-l7.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 284396,
+    "updated_at": "2026-12-23T10:59:48Z"
+  },
+  "audio/arabic/u3-l8.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 263660,
+    "updated_at": "2026-12-23T10:59:48Z"
   }
 }
