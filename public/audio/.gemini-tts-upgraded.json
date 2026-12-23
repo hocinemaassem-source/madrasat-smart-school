@@ -22,5 +22,83 @@
     "voice": "Aoede",
     "bytes": 249644,
     "updated_at": "2026-12-23T04:14:19Z"
+  },
+  "audio/arabic/u1-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 334124,
+    "updated_at": "2026-12-23T09:54:17Z"
+  },
+  "audio/arabic/u1-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 236012,
+    "updated_at": "2026-12-23T09:54:52Z"
+  },
+  "audio/arabic/u1-l7.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 226988,
+    "updated_at": "2026-12-23T09:55:28Z"
+  },
+  "audio/arabic/u1-l8.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 289004,
+    "updated_at": "2026-12-23T09:55:56Z"
+  },
+  "audio/arabic/u1-l9.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 254828,
+    "updated_at": "2026-12-23T09:56:27Z"
+  },
+  "audio/arabic/u1-l10.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 491564,
+    "updated_at": "2026-12-23T09:56:54Z"
+  },
+  "audio/arabic/u1-l11.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 243308,
+    "updated_at": "2026-12-23T09:57:18Z"
+  },
+  "audio/arabic/u1-l12.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 280364,
+    "updated_at": "2026-12-23T09:57:36Z"
+  },
+  "audio/arabic/u2-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 320492,
+    "updated_at": "2026-12-23T09:58:11Z"
+  },
+  "audio/arabic/u2-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 252524,
+    "updated_at": "2026-12-23T09:58:35Z"
+  },
+  "audio/arabic/u2-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 345068,
+    "updated_at": "2026-12-23T09:59:12Z"
+  },
+  "audio/arabic/u2-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 280172,
+    "updated_at": "2026-12-23T10:00:24Z"
+  },
+  "audio/arabic/u2-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 317228,
+    "updated_at": "2026-12-23T10:00:54Z"
   }
 }
