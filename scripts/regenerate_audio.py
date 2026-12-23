@@ -467,15 +467,15 @@ def run_batch(args: argparse.Namespace) -> int:
     tracker_path = output_dir / ".gemini-tts-upgraded.json"
     tracker = load_upgrade_tracker(tracker_path)
 
-    use_vertex_express = env_bool("USE_VERTEXAI", api_key.startswith("AQ."))
+    use_vertex_express = env_bool("USE_VERTEXAI", False)
     effective_model = args.model
     if use_vertex_express:
-        # Vertex AI / Gemini Platform Express Mode drops the `-preview-` infix on 2.5 TTS models
+        # Vertex AI / Gemini Platform drops the `-preview-` infix on 2.5 TTS models
         if effective_model == "gemini-2.5-flash-preview-tts":
             effective_model = "gemini-2.5-flash-tts"
         elif effective_model == "gemini-2.5-pro-preview-tts":
             effective_model = "gemini-2.5-pro-tts"
-        print(f"[INFO] Detected Express Mode API key -> using vertexai=True (model={effective_model})")
+        print(f"[INFO] Using Vertex AI Express Mode (model={effective_model})")
         client = genai.Client(vertexai=True, api_key=api_key)
     else:
         print(f"[INFO] Using Gemini Developer API (model={effective_model})")
