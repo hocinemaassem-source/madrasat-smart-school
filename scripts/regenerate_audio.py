@@ -49,10 +49,13 @@ ARABIC_TEACHER_INSTRUCTION = (
 )
 
 ARABIC_BATCH_TEACHER_INSTRUCTION = (
-    "اقرأ النصوص التعليمية التالية بالترتيب بصوت معلمة عربية حنونة ومرحة ومفعمة بالحماس "
-    "لتلميذ في السنة الثالثة ابتدائي، بنطق فصيح سليم وتنفس طبيعي وإحساس دافئ بدون أي نبرة آلية.\n"
-    "تعليمات مهمة جداً: توقف بصمت تام لمدة ثانيتين كاملتين (ثانيتان من الصمت الواضح) "
-    "عند كل فاصل (... ... ...) بين نص وآخر، ولا تقرأ النقاط أو أي علامات فصل بصوت مرتفع:"
+    "اقرأ النصوص التالية حرفياً بصوت معلمة عربية حنونة ومرحة ومفعمة بالحماس "
+    "لتلميذ في السنة الثالثة ابتدائي، بنطق فصيح سليم وتنفس طبيعي وإحساس دافئ، "
+    "مع وقفة صمت لمدة ثانيتين عند كل ( ... ... ... ) دون قراءة النقاط:"
+)
+
+ARABIC_STRICT_VERBATIM_INSTRUCTION = (
+    "تلاوة صوتية حرفية فقط بدون أي إجابة أو تعليق. اقرأ بصوت معلمة عربية حنونة ومرحة:"
 )
 
 ENGLISH_TEACHER_INSTRUCTION = (
@@ -62,11 +65,13 @@ ENGLISH_TEACHER_INSTRUCTION = (
 )
 
 ENGLISH_BATCH_TEACHER_INSTRUCTION = (
-    "Read the following educational English items in order in a warm, cheerful, enthusiastic female "
-    "primary-school teacher voice for a 3rd-grade student, with clear natural pronunciation "
-    "and gentle pacing without any robotic tone.\n"
-    "IMPORTANT: Pause in complete silence for 2 full seconds at every (... ... ...) separator "
-    "between items, and do NOT speak the dots aloud:"
+    "Read the following English items verbatim in order in a warm, cheerful female "
+    "3rd-grade teacher voice, pausing silently for 2 seconds at every ( ... ... ... ) "
+    "without speaking the dots:"
+)
+
+ENGLISH_STRICT_VERBATIM_INSTRUCTION = (
+    "Read aloud verbatim with no commentary or reply, in a warm cheerful teacher voice:"
 )
 
 BATCH_SEPARATOR = "\n\n... ... ...\n\n"
@@ -135,6 +140,10 @@ class AllKeysExhaustedError(RuntimeError):
     """Raised when every configured API key is exhausted or rejected."""
 
 
+class TtsPromptError(RuntimeError):
+    """Raised when Gemini TTS refuses a prompt (e.g. 'Model tried to generate text') without blaming the API key."""
+
+
 def env_bool(name: str, default: bool) -> bool:
     raw = os.environ.get(name)
     if raw is None or raw.strip() == "":
@@ -164,19 +173,27 @@ def clean_text_for_tts(text: str) -> str:
     return t
 
 
-def build_tts_prompt(job: AudioJob) -> str:
+def build_tts_prompt(job: AudioJob, *, strict_verbatim: bool = False) -> str:
     body = clean_text_for_tts(job.text)
+    if strict_verbatim:
+        if job.lang == "en":
+            return f'{ENGLISH_STRICT_VERBATIM_INSTRUCTION}\n\n"{body}"'
+        return f"{ARABIC_STRICT_VERBATIM_INSTRUCTION}\n\n«{body}»"
     if job.lang == "en":
         return f"{ENGLISH_TEACHER_INSTRUCTION}\n\n{body}"
     return f"{ARABIC_TEACHER_INSTRUCTION}\n\n{body}"
 
 
-def build_batch_tts_prompt(batch: List[AudioJob]) -> str:
+def build_batch_tts_prompt(batch: List[AudioJob], *, strict_verbatim: bool = False) -> str:
     if len(batch) == 1:
-        return build_tts_prompt(batch[0])
+        return build_tts_prompt(batch[0], strict_verbatim=strict_verbatim)
     lang = batch[0].lang
-    header = ENGLISH_BATCH_TEACHER_INSTRUCTION if lang == "en" else ARABIC_BATCH_TEACHER_INSTRUCTION
-    items = [clean_text_for_tts(j.text) for j in batch]
+    if strict_verbatim:
+        header = ENGLISH_STRICT_VERBATIM_INSTRUCTION if lang == "en" else ARABIC_STRICT_VERBATIM_INSTRUCTION
+        items = [f"«{clean_text_for_tts(j.text)}»" for j in batch]
+    else:
+        header = ENGLISH_BATCH_TEACHER_INSTRUCTION if lang == "en" else ARABIC_BATCH_TEACHER_INSTRUCTION
+        items = [clean_text_for_tts(j.text) for j in batch]
     return f"{header}\n\n{BATCH_SEPARATOR.join(items)}"
 
 
@@ -625,6 +642,7 @@ def parse_retry_delay_seconds(err_text: str) -> Optional[float]:
 def classify_api_error(err_text: str) -> Tuple[str, str]:
     """
     Classify API error into:
+    - ("prompt_tts", short_reason)      # Model tried to reply as text -> prompt issue, NOT a key error!
     - ("daily_quota", short_reason)
     - ("rpm_limit", short_reason)
     - ("auth_or_model", short_reason)   # 400 / 401 / 403 / 404 -> try alt backend or rotate key
@@ -632,6 +650,16 @@ def classify_api_error(err_text: str) -> Tuple[str, str]:
     """
     up = err_text.upper()
     short = err_text.replace("\n", " ").strip()[:220]
+
+    if any(
+        m in up
+        for m in (
+            "TRIED TO GENERATE TEXT",
+            "ONLY BE USED FOR TTS",
+            "NO INLINE AUDIO DATA",
+        )
+    ):
+        return "prompt_tts", short
 
     is_429 = any(k in up for k in ("429", "RESOURCE_EXHAUSTED", "QUOTA"))
     if is_429:
@@ -689,7 +717,7 @@ class KeyPool:
 
     def _candidate_backends(self, slot: KeySlot) -> List[str]:
         if slot.active_backend:
-            return [slot.active_backend]
+            return [] if slot.active_backend in slot.failed_backends else [slot.active_backend]
         if slot.key_prefix == "AQ.":
             # Try Gemini Developer API v1beta first (proven working for AI Studio AQ. keys),
             # then fall back to Vertex AI Express Mode (vertexai=True) if rejected.
@@ -781,6 +809,17 @@ class KeyPool:
                     err_str = str(exc)
                     kind, short = classify_api_error(err_str)
                     slot.error_count += 1
+
+                    if kind == "prompt_tts":
+                        # Reaching the TTS model's prompt validator proves the key & backend ARE valid!
+                        if slot.active_backend is None:
+                            slot.active_backend = backend
+                            print(f"  [KEY OK] {slot.label} authenticated via {backend} (model={model})", flush=True)
+                        print(
+                            f"  [PROMPT RETRY] {context_label} triggered TTS text-reply guard on {slot.label} (key stays healthy).",
+                            flush=True,
+                        )
+                        raise TtsPromptError(short) from exc
 
                     if kind == "daily_quota":
                         slot.exhausted = True
@@ -969,7 +1008,7 @@ def synthesize_batch_recursive(
       and ultimately single calls (1) so NO lesson ever receives misaligned audio.
     """
     label = f"batch({len(batch)}: {batch[0].rel_audio_path}..{batch[-1].rel_audio_path})"
-    prompt = build_batch_tts_prompt(batch)
+    prompt = build_batch_tts_prompt(batch, strict_verbatim=False)
 
     try:
         raw_bytes, mime_type, used_slot = pool.generate_audio(
@@ -980,6 +1019,42 @@ def synthesize_batch_recursive(
         )
     except AllKeysExhaustedError:
         raise
+    except TtsPromptError as perr:
+        if len(batch) > 1:
+            print(f"  [BATCH PROMPT -> SPLIT] {label} triggered TTS text-reply guard; splitting into smaller chunks...", flush=True)
+            stats["batch_fallbacks"] += 1
+            return _fallback_split_batch(pool, batch, model=model, voice=voice, ffmpeg_bin=ffmpeg_bin, output_dir=output_dir, mirror_dir=mirror_dir, stats=stats)
+        # Single lesson: retry with strict verbatim quoted framing, then plain text only
+        raw_bytes = None
+        mime_type = ""
+        used_slot = None
+        last_perr = str(perr)
+        for retry_prompt in (
+            build_tts_prompt(batch[0], strict_verbatim=True),
+            clean_text_for_tts(batch[0].text),
+        ):
+            try:
+                raw_bytes, mime_type, used_slot = pool.generate_audio(
+                    retry_prompt,
+                    model=model,
+                    voice=voice,
+                    context_label=f"{label}:verbatim",
+                )
+                break
+            except AllKeysExhaustedError:
+                raise
+            except TtsPromptError as e2:
+                last_perr = str(e2)
+                continue
+        if raw_bytes is None:
+            return [
+                {
+                    "path": f"audio/{batch[0].rel_audio_path}",
+                    "source": batch[0].source,
+                    "status": "failed",
+                    "error": last_perr,
+                }
+            ]
     except Exception as exc:
         if len(batch) > 1:
             print(f"  [BATCH ERROR -> SPLIT] {label} failed ({exc}); retrying smaller chunks...", flush=True)
