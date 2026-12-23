@@ -3,13 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, Plus, Sparkles, Star, X } from 'lucide-react';
 import { ART_ASSETS } from '../data/gradesRegistry';
 import { voiceGuide } from '../services/voiceGuide';
+import AccessibilityQuickBar from '../components/accessibility/AccessibilityQuickBar';
 
 /**
  * Screen 1: Profile Selection (اختيار التلميذ)
- * - Large circular Pixar avatar cards (default: عبد الرحمان using avatar-boy.png)
- * - "+ إضافة تلميذ" card to create a new boy/girl student profile
- * - Warm Arabic voice greeting when tapping a profile
- * - Discreet corner lock icon for the Parent Portal
+ * - Default pre-seeded profiles: آدم and عبد الرحمان, plus "+ إضافة تلميذ"
+ * - Dark Mode + Blind / Low-Vision Mode quick toggles
+ * - Discreet corner lock button for PIN-protected Parent Space (فضاء الأولياء)
  */
 export default function ProfileSelectionScreen({
   profiles = [],
@@ -24,7 +24,7 @@ export default function ProfileSelectionScreen({
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      voiceGuide.speakText('مرحباً بكم في مدرسة عبد الرحمان! اختر صورتك لنبدأ المغامرة!', {
+      voiceGuide.speakText('مرحباً بكم في مدرسة الإخوة: آدم وعبد الرحمان! اختر صورتك لنبدأ المغامرة!', {
         lang: 'ar-SA',
       });
     }, 350);
@@ -46,7 +46,7 @@ export default function ProfileSelectionScreen({
     try {
       const created = await onCreateProfile({ name: newName.trim(), gender: newGender });
       voiceGuide.playSfx('success');
-      voiceGuide.speakText(`مرحباً بك يا ${created.name} في مدرسة عبد الرحمان!`, { lang: 'ar-SA' });
+      voiceGuide.speakText(`مرحباً بك يا ${created.name} في مدرسة الإخوة!`, { lang: 'ar-SA' });
       setNewName('');
       setShowAddModal(false);
     } finally {
@@ -55,34 +55,32 @@ export default function ProfileSelectionScreen({
   };
 
   return (
-    <div className="relative flex min-h-dvh flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-sky-400 via-sky-200 to-emerald-100 px-4 py-6">
+    <div className="relative flex min-h-dvh flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-blue-50 via-[#F8FAFC] to-emerald-50 px-4 py-5 dark:from-[#0F172A] dark:via-[#0F172A] dark:to-slate-900">
       {/* Soft Pixar background campus backdrop */}
       <img
         src={ART_ASSETS.gradesHubBg}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 blur-[2px]"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15 blur-[2px] dark:opacity-10"
       />
 
-      {/* Discreet corner Parent Portal lock button */}
-      <div className="relative z-20 flex w-full max-w-2xl items-center justify-between">
-        <div className="inline-flex items-center gap-2 rounded-full bg-white/85 px-4 py-2 text-xs font-extrabold text-teal-800 shadow-md backdrop-blur-sm">
-          <Sparkles className="h-4 w-4 text-amber-500" />
-          <span>تعمل 100% بدون إنترنت • بدون إعلانات</span>
-        </div>
+      {/* Top Bar: Accessibility Controls + Parent Space Button */}
+      <div className="relative z-20 flex w-full max-w-2xl flex-wrap items-center justify-between gap-2">
+        <AccessibilityQuickBar />
 
         <button
           type="button"
+          data-testid="open-parent-portal-btn"
           onClick={() => {
             voiceGuide.playSfx('tap');
             onOpenParentPortal();
           }}
-          aria-label="بوابة الولي"
-          title="بوابة الولي"
-          className="touch-target flex items-center gap-1.5 rounded-2xl bg-slate-800/80 px-3.5 py-2 text-xs font-bold text-white shadow-lg backdrop-blur-sm transition hover:bg-slate-900 active:scale-95"
+          aria-label="فضاء الأولياء"
+          title="فضاء الأولياء"
+          className="touch-target flex items-center gap-1.5 rounded-2xl bg-slate-900/90 px-3.5 py-2 text-xs font-black text-white shadow-lg backdrop-blur-sm transition hover:bg-slate-800 active:scale-95 dark:bg-blue-600"
         >
           <Lock className="h-4 w-4 text-amber-300" />
-          <span className="hidden sm:inline">بوابة الولي</span>
+          <span>فضاء الأولياء</span>
         </button>
       </div>
 
@@ -94,14 +92,14 @@ export default function ProfileSelectionScreen({
           animate={{ opacity: 1, y: 0 }}
           className="mb-4 flex flex-col items-center"
         >
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-amber-400 to-orange-500 px-5 py-1.5 text-sm font-black text-white shadow-lg ring-4 ring-white/80">
-            <span>🏫</span>
-            <span>المدرسة الرقمية التفاعلية</span>
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-amber-500 to-orange-500 px-5 py-1.5 text-xs font-black text-white shadow-lg ring-4 ring-white/80 dark:ring-slate-800 sm:text-sm">
+            <Sparkles className="h-4 w-4" />
+            <span>أوفلاين 100% • بدون إعلانات • السنة الثالثة ابتدائي 🇩🇿</span>
           </div>
-          <h1 className="font-display text-4xl font-black tracking-tight text-teal-950 drop-shadow-[0_3px_0_rgba(255,255,255,0.9)] sm:text-5xl">
-            مدرسة عبد الرحمان
+          <h1 className="font-display text-3xl font-black tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+            مدرسة الإخوة : آدم وعبد الرحمان
           </h1>
-          <p className="mt-2 text-base font-bold text-teal-900/90 sm:text-lg">
+          <p className="mt-2 text-base font-bold text-slate-600 dark:text-slate-300 sm:text-lg">
             من سيدرس معنا اليوم؟ اضغط على صورتك!
           </p>
         </motion.div>
@@ -113,12 +111,12 @@ export default function ProfileSelectionScreen({
             alt="المعلّم الافتراضي"
             className="h-24 w-24 animate-float-slow object-contain drop-shadow-xl sm:h-28 sm:w-28"
           />
-          <div className="rounded-3xl bg-white/95 px-5 py-3 text-right shadow-card ring-2 ring-amber-200">
-            <p className="text-sm font-extrabold text-teal-900 sm:text-base">
+          <div className="blind-card rounded-3xl bg-white/95 px-5 py-3 text-right shadow-card ring-2 ring-blue-200 dark:bg-slate-800 dark:ring-slate-700">
+            <p className="text-sm font-extrabold text-blue-800 dark:text-blue-300 sm:text-base">
               أهلاً بأبطال الجزائر! 🌟
             </p>
-            <p className="text-xs font-semibold text-slate-600 sm:text-sm">
-              أنا معلّمكم، وسأشرح لكم كل درس بالصوت خطوة بخطوة!
+            <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 sm:text-sm">
+              4 مراحل ممتعة في كل درس + 9 كتب PDF + بطاقة استحسان ذهبية!
             </p>
           </div>
         </div>

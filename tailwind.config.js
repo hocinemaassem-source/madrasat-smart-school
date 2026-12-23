@@ -1,18 +1,29 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Cairo', 'Readex Pro', 'system-ui', 'sans-serif'],
-        display: ['Readex Pro', 'Cairo', 'system-ui', 'sans-serif'],
+        sans: ['Cairo', 'Tajawal', 'Readex Pro', 'system-ui', 'sans-serif'],
+        display: ['Cairo', 'Readex Pro', 'Tajawal', 'system-ui', 'sans-serif'],
       },
       colors: {
+        academy: {
+          bg: '#F8FAFC',
+          surface: '#FFFFFF',
+          primary: '#2563EB',
+          gold: '#F59E0B',
+          success: '#10B981',
+          error: '#EF4444',
+          darkBg: '#0F172A',
+          darkSurface: '#1E293B',
+        },
         school: {
-          cream: '#FFF9F0',
+          cream: '#F8FAFC',
           gold: '#F59E0B',
           teal: '#0F766E',
-          sky: '#0284C7',
+          sky: '#2563EB',
           coral: '#EA580C',
           berry: '#7C3AED',
           mint: '#10B981',

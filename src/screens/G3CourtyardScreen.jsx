@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Brain } from 'lucide-react';
 import {
   ART_ASSETS,
   G3_BUILDING_LESSON_COUNTS,
@@ -39,19 +40,18 @@ function ProgressRing({ percent = 0, color = '#0F766E' }) {
 }
 
 /**
- * Screen 3: Grade 3 Courtyard (ساحة السنة الثالثة — 8 مباني للمواد)
- * Full-bleed interactive map using g3-courtyard-bg.jpg with 8 clickable building hotspots
- * (NO Civic Education), floating glossy Arabic badges + circular completion progress rings,
- * Top HUD bar, and interactive avatar walking around the central fountain!
+ * Screen 3: Grade 3 Courtyard (ساحة السنة الثالثة — 8 مباني للمواد + حقيبة المراجعة الذكية)
  */
 export default function G3CourtyardScreen({
   profile,
   progressList = [],
   unlockedRewardsCount = 0,
+  dueReviewCount = 0,
   muted = false,
   onToggleMute,
   onOpenBuilding,
   onOpenAlbum,
+  onOpenSmartReview,
   onBackToGradesHub,
 }) {
   const [walkPath, setWalkPath] = useState(null);
@@ -102,7 +102,7 @@ export default function G3CourtyardScreen({
   };
 
   return (
-    <div className="map-stage-wrapper">
+    <div className="map-stage-wrapper pb-16">
       <div className="map-stage-canvas">
         {/* Background Pixar Grade 3 Courtyard */}
         <img
@@ -130,7 +130,43 @@ export default function G3CourtyardScreen({
           floating
         />
 
-        {/* 8 Interactive Subject Building Hotspots (NO Civic Education) */}
+        {/* Floating "حقيبة المراجعة الذكية" Home Card */}
+        {onOpenSmartReview && (
+          <button
+            type="button"
+            data-testid="courtyard-smart-review-card"
+            onClick={() => {
+              voiceGuide.playSfx('tap');
+              onOpenSmartReview();
+            }}
+            className="glossy-sign absolute bottom-20 left-3 right-3 z-30 mx-auto flex max-w-xs items-center justify-between gap-2 rounded-2xl px-3.5 py-2 text-right transition hover:scale-[1.02] active:scale-95"
+          >
+            <div className="flex items-center gap-2">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-600 text-white shadow-sm">
+                <Brain className="h-5 w-5" />
+              </span>
+              <div>
+                <div className="text-xs font-black text-slate-900">حقيبة المراجعة الذكية 🎒</div>
+                <div className="text-[10px] font-bold text-slate-600">
+                  {dueReviewCount > 0
+                    ? `لديك ${dueReviewCount} سؤال جاهز للمراجعة (+1/+3 يوم)`
+                    : 'كل دروسك متقنة • اضغط لعرض الحقيبة'}
+                </div>
+              </div>
+            </div>
+            <span
+              className={`rounded-full px-2.5 py-1 text-[11px] font-black ${
+                dueReviewCount > 0
+                  ? 'bg-red-500 text-white'
+                  : 'bg-emerald-100 text-emerald-800'
+              }`}
+            >
+              {dueReviewCount > 0 ? `${dueReviewCount} 🔥` : 'ممتاز ✓'}
+            </span>
+          </button>
+        )}
+
+        {/* 8 Interactive Subject Building Hotspots */}
         {G3_SUBJECT_BUILDINGS.map((b) => {
           const pct = completionMap[b.id] || 0;
           const isTarget = targetBuilding?.id === b.id && isWalking;
@@ -180,7 +216,7 @@ export default function G3CourtyardScreen({
         {/* Animated Student Avatar Walking Around the Central Fountain */}
         <WalkingAvatar
           avatarSrc={profile?.avatar || ART_ASSETS.avatarBoy}
-          name={profile?.name || 'عبد الرحمان'}
+          name={profile?.name || 'آدم'}
           startPos={G3_COURTYARD_AVATAR_START}
           walkPath={walkPath}
           onWalkComplete={handleWalkComplete}

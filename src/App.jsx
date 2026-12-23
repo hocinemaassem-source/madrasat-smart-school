@@ -4,6 +4,7 @@ import { App as CapApp } from '@capacitor/app';
 import { AnimatePresence } from 'framer-motion';
 
 import { db } from './services/db';
+import { offlineStore } from './db/offlineStore';
 import { packManager } from './services/packManager';
 import { voiceGuide } from './services/voiceGuide';
 import { exitLock } from './services/exitLock';
@@ -13,29 +14,44 @@ import ProfileSelectionScreen from './screens/ProfileSelectionScreen';
 import GradesHubScreen from './screens/GradesHubScreen';
 import PackDownloadScreen from './screens/PackDownloadScreen';
 import G3CourtyardScreen from './screens/G3CourtyardScreen';
-import SubjectMapScreen from './screens/SubjectMapScreen';
-import LessonRoomScreen from './screens/LessonRoomScreen';
 import VoiceReadingCoachScreen from './screens/VoiceReadingCoachScreen';
 import ParentPortalScreen from './screens/ParentPortalScreen';
+
+import SubjectPathMap from './components/map/SubjectPathMap';
+import SmartReviewBagScreen from './components/map/SmartReviewBagScreen';
+import OfflinePdfLibraryScreen from './components/map/OfflinePdfLibraryScreen';
+import BottomNavBar from './components/map/BottomNavBar';
+import FourStageLessonEngine from './components/lesson/FourStageLessonEngine';
+
+import {
+  AccessibilityProvider,
+  useAccessibility,
+} from './components/accessibility/AccessibilityContext';
+import EyeRestModal from './components/accessibility/EyeRestModal';
+
 import StickerAlbumModal from './components/StickerAlbumModal';
 import PdfBookViewer from './components/PdfBookViewer';
 import ExitPinModal from './components/ExitPinModal';
 import ForceUpdateLockScreen from './components/ForceUpdateLockScreen';
 
 /**
- * مدرسة عبد الرحمان — Complete Offline-First 2.5D Interactive School World
+ * مدرسة الإخوة : آدم وعبد الرحمان — Offline-First Gamified 4-Stage School World
  * Navigation Stack & Android Hardware Back Button hierarchy:
- * Remote Force Update Lock (unbypassable) → Modal (ExitPin / PDF / Sticker Album) → Lesson → Subject Map / Voice Coach → G3 Courtyard → Grades Hub → Profile Select
- * On Profile Select (root): if Child Exit Lock is enabled, opens ExitPinModal instead of exiting.
+ * Remote Force Update Lock (unbypassable) → Modal (EyeRest / ExitPin / PDF / Sticker Album)
+ * → 4-Stage Lesson → Subject Path Map / Voice Coach / Smart Review / PDF Library
+ * → G3 Courtyard → Grades Hub → Profile Select
  */
-export default function App() {
+function SchoolAppShell() {
   const [ready, setReady] = useState(false);
   const [profiles, setProfiles] = useState([]);
   const [activeProfile, setActiveProfile] = useState(null);
   const [progressList, setProgressList] = useState([]);
   const [rewards, setRewards] = useState([]);
   const [mistakes, setMistakes] = useState([]);
+  const [dueReviewCount, setDueReviewCount] = useState(0);
   const [muted, setMuted] = useState(false);
+
+  const { showEyeRestModal, dismissEyeRest, blindMode, lastAnnouncement } = useAccessibility();
 
   // Remote App Control / Force Update Lock State (hydrates synchronously from localStorage)
   const [remoteLock, setRemoteLock] = useState(() => getPersistedLockState());
@@ -43,22 +59,22 @@ export default function App() {
   const [recheckNote, setRecheckNote] = useState('');
 
   // Screen Router State
-  // 'profiles' | 'grades_hub' | 'pack_download' | 'g3_courtyard' | 'subject_map' | 'lesson_room' | 'voice_coach' | 'parent_portal'
+  // 'profiles' | 'grades_hub' | 'pack_download' | 'g3_courtyard' | 'subject_map' | 'lesson_room' | 'voice_coach' | 'smart_review' | 'pdf_library' | 'parent_portal'
   const [screen, setScreen] = useState('profiles');
   const [previousScreenBeforeParent, setPreviousScreenBeforeParent] = useState('profiles');
   const [activeBuilding, setActiveBuilding] = useState(null);
-  const [activeLessonCtx, setActiveLessonCtx] = useState(null); // { building, book, unit, lesson, flatLessons }
+  const [activeLessonCtx, setActiveLessonCtx] = useState(null);
   const [showAlbum, setShowAlbum] = useState(false);
-  const [pdfModal, setPdfModal] = useState(null); // { book, page }
+  const [pdfModal, setPdfModal] = useState(null);
   const [showExitPinModal, setShowExitPinModal] = useState(false);
 
-  // Keep refs for Capacitor Android hardware back button listener
   const navRef = useRef({});
   navRef.current = {
     screen,
     showAlbum,
     pdfModal,
     showExitPinModal,
+    showEyeRestModal,
     previousScreenBeforeParent,
     remoteLocked: remoteLock.locked,
   };
@@ -86,11 +102,12 @@ export default function App() {
   }, []);
 
   const refreshProfileData = useCallback(async (profileId) => {
-    const [allProfiles, prog, rew, mist] = await Promise.all([
+    const [allProfiles, prog, rew, mist, reviewQueue] = await Promise.all([
       db.getProfiles(),
       profileId ? db.getProfileProgress(profileId) : Promise.resolve([]),
       profileId ? db.getProfileRewards(profileId) : Promise.resolve([]),
       profileId ? db.getMistakes(profileId) : Promise.resolve([]),
+      profileId ? offlineStore.getReviewQueue(profileId) : Promise.resolve([]),
     ]);
     setProfiles(allProfiles);
     if (profileId) {
@@ -99,13 +116,14 @@ export default function App() {
       setProgressList(prog);
       setRewards(rew);
       setMistakes(mist);
+      setDueReviewCount(reviewQueue.length);
     }
   }, []);
 
-  // Boot SQLite / IndexedDB + Legacy Migration + Saved Voice Profile + Exit Lock State + Remote Check
+  // Boot Core SQLite/IndexedDB + Extended Offline Store + Saved Voice Profile + Exit Lock + Remote Check
   useEffect(() => {
     let mounted = true;
-    db.init()
+    Promise.all([db.init(), offlineStore.init()])
       .then(() =>
         Promise.all([
           db.getProfiles(),
@@ -123,29 +141,23 @@ export default function App() {
         if (mounted) setReady(true);
       });
 
-    // Non-blocking startup remote control check (respects offline-first!)
     runRemoteControlCheck(false);
-
     return () => {
       mounted = false;
     };
   }, [runRemoteControlCheck]);
 
-  // Re-check remote control whenever app resumes (Capacitor appStateChange + Web visibilitychange)
+  // Re-check remote control whenever app resumes
   useEffect(() => {
     const onVisChange = () => {
-      if (document.visibilityState === 'visible') {
-        runRemoteControlCheck(false);
-      }
+      if (document.visibilityState === 'visible') runRemoteControlCheck(false);
     };
     document.addEventListener('visibilitychange', onVisChange);
 
     let appStateHandle = null;
     if (Capacitor.isNativePlatform()) {
       CapApp.addListener('appStateChange', ({ isActive }) => {
-        if (isActive) {
-          runRemoteControlCheck(false);
-        }
+        if (isActive) runRemoteControlCheck(false);
       }).then((listener) => {
         appStateHandle = listener;
       });
@@ -157,15 +169,16 @@ export default function App() {
     };
   }, [runRemoteControlCheck]);
 
-  // Android Hardware Back Button Handling (@capacitor/app) + Force Update Block + Child Exit Lock Guard
+  // Android Hardware Back Button Handling
   useEffect(() => {
     const handleHardwareBack = () => {
       const cur = navRef.current;
-      // Block hardware back-button bypass completely while Force Update Lock Screen is active
-      if (cur.remoteLocked) {
+      if (cur.remoteLocked) return;
+      voiceGuide.stop();
+      if (cur.showEyeRestModal) {
+        dismissEyeRest();
         return;
       }
-      voiceGuide.stop();
       if (cur.showExitPinModal) {
         setShowExitPinModal(false);
         return;
@@ -182,14 +195,18 @@ export default function App() {
         setScreen(cur.previousScreenBeforeParent || 'profiles');
       } else if (cur.screen === 'lesson_room') {
         setScreen('subject_map');
-      } else if (cur.screen === 'subject_map' || cur.screen === 'voice_coach') {
+      } else if (
+        cur.screen === 'subject_map' ||
+        cur.screen === 'voice_coach' ||
+        cur.screen === 'smart_review' ||
+        cur.screen === 'pdf_library'
+      ) {
         setScreen('g3_courtyard');
       } else if (cur.screen === 'g3_courtyard' || cur.screen === 'pack_download') {
         setScreen('grades_hub');
       } else if (cur.screen === 'grades_hub') {
         setScreen('profiles');
       } else {
-        // Attempting to exit from root screen: enforce Child Exit Lock if active
         if (exitLock.isEnabled()) {
           setShowExitPinModal(true);
         } else if (Capacitor.isNativePlatform()) {
@@ -199,7 +216,6 @@ export default function App() {
     };
 
     window.addEventListener('madrasat:hardware-back', handleHardwareBack);
-
     let handle = null;
     if (Capacitor.isNativePlatform()) {
       CapApp.addListener('backButton', handleHardwareBack).then((listener) => {
@@ -211,7 +227,7 @@ export default function App() {
       window.removeEventListener('madrasat:hardware-back', handleHardwareBack);
       if (handle) handle.remove();
     };
-  }, []);
+  }, [dismissEyeRest]);
 
   const unlockedStickerIds = useMemo(
     () => new Set(rewards.map((r) => r.sticker_id)),
@@ -273,28 +289,67 @@ export default function App() {
       lessonId,
       concept,
     });
-    const mist = await db.getMistakes(activeProfile.id);
+    const [mist, queue] = await Promise.all([
+      db.getMistakes(activeProfile.id),
+      offlineStore.getReviewQueue(activeProfile.id),
+    ]);
     setMistakes(mist);
+    setDueReviewCount(queue.length);
   };
+
+  const handleBottomNavSelect = (tabId) => {
+    voiceGuide.stop();
+    if (tabId === 'parent_portal') {
+      setPreviousScreenBeforeParent(screen);
+      setScreen('parent_portal');
+    } else {
+      setScreen(tabId);
+    }
+  };
+
+  const showBottomNav = [
+    'g3_courtyard',
+    'subject_map',
+    'smart_review',
+    'pdf_library',
+    'voice_coach',
+  ].includes(screen);
+
+  const activeBottomTab =
+    screen === 'subject_map' || screen === 'voice_coach' ? 'g3_courtyard' : screen;
 
   if (!ready) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center bg-[#FFF9F0] p-6 text-center">
+      <div className="flex min-h-dvh flex-col items-center justify-center bg-[#F8FAFC] p-6 text-center dark:bg-[#0F172A]">
         <img
           src="./assets/art/teacher-explaining.png"
-          alt="مدرسة عبد الرحمان"
+          alt="مدرسة الإخوة"
           className="h-32 w-32 animate-float-slow object-contain"
         />
-        <h1 className="mt-4 font-display text-2xl font-black text-teal-900">
-          مدرسة عبد الرحمان
+        <h1 className="mt-4 font-display text-2xl font-black text-blue-900 dark:text-white">
+          مدرسة الإخوة : آدم وعبد الرحمان
         </h1>
-        <p className="mt-1 text-sm font-bold text-slate-500">جاري تجهيز المدرسة...</p>
+        <p className="mt-1 text-sm font-bold text-slate-500 dark:text-slate-400">
+          جاري تجهيز المدرسة...
+        </p>
       </div>
     );
   }
 
   return (
-    <div dir="rtl" className="min-h-dvh">
+    <div dir="rtl" className="min-h-dvh bg-[#F8FAFC] dark:bg-[#0F172A]">
+      {/* Live Spoken Feedback Banner when Blind / Low-Vision Mode is Active */}
+      {blindMode && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="blind-mode-banner"
+          className="sticky top-0 z-[60] border-b-2 border-yellow-400 bg-black px-4 py-2 text-center text-sm font-black text-yellow-300"
+        >
+          🔊 وضع الكفيف مُفعّل {lastAnnouncement ? `• ${lastAnnouncement}` : '• اضغط على أي زر لسماع اسمه'}
+        </div>
+      )}
+
       {screen === 'profiles' && (
         <ProfileSelectionScreen
           profiles={profiles}
@@ -336,10 +391,12 @@ export default function App() {
           profile={activeProfile}
           progressList={progressList}
           unlockedRewardsCount={unlockedStickerIds.size}
+          dueReviewCount={dueReviewCount}
           muted={muted}
           onToggleMute={handleToggleMute}
           onOpenBuilding={handleOpenBuilding}
           onOpenAlbum={() => setShowAlbum(true)}
+          onOpenSmartReview={() => setScreen('smart_review')}
           onBackToGradesHub={() => {
             voiceGuide.stop();
             setScreen('grades_hub');
@@ -348,25 +405,21 @@ export default function App() {
       )}
 
       {screen === 'subject_map' && activeBuilding && (
-        <SubjectMapScreen
+        <SubjectPathMap
           building={activeBuilding}
           profile={activeProfile}
           progressList={progressList}
-          unlockedRewardsCount={unlockedStickerIds.size}
-          muted={muted}
-          onToggleMute={handleToggleMute}
           onStartLesson={(ctx) => {
             setActiveLessonCtx(ctx);
             setScreen('lesson_room');
           }}
           onOpenPdf={(book, page) => setPdfModal({ book, page })}
-          onOpenAlbum={() => setShowAlbum(true)}
           onBack={() => setScreen('g3_courtyard')}
         />
       )}
 
       {screen === 'lesson_room' && activeLessonCtx && (
-        <LessonRoomScreen
+        <FourStageLessonEngine
           building={activeLessonCtx.building}
           book={activeLessonCtx.book}
           lesson={activeLessonCtx.lesson}
@@ -379,6 +432,19 @@ export default function App() {
           }}
           onOpenPdf={(book, page) => setPdfModal({ book, page })}
           onBack={() => setScreen('subject_map')}
+        />
+      )}
+
+      {screen === 'smart_review' && (
+        <SmartReviewBagScreen
+          profile={activeProfile}
+          onReviewUpdated={(count) => setDueReviewCount(count)}
+        />
+      )}
+
+      {screen === 'pdf_library' && (
+        <OfflinePdfLibraryScreen
+          onOpenPdf={(book, page) => setPdfModal({ book, page })}
         />
       )}
 
@@ -412,6 +478,15 @@ export default function App() {
         />
       )}
 
+      {/* Persistent Mobile-First Bottom Nav Bar */}
+      {showBottomNav && (
+        <BottomNavBar
+          activeTab={activeBottomTab}
+          dueReviewCount={dueReviewCount}
+          onSelectTab={handleBottomNavSelect}
+        />
+      )}
+
       {/* Unlockable Sticker & Badge Album Modal */}
       <AnimatePresence>
         {showAlbum && (
@@ -432,6 +507,9 @@ export default function App() {
         />
       )}
 
+      {/* 20-Minute Gentle Eye-Rest Reminder Modal */}
+      {showEyeRestModal && <EyeRestModal onFinish={dismissEyeRest} />}
+
       {/* Child Exit Lock 4-Digit Parent PIN Modal */}
       <AnimatePresence>
         {showExitPinModal && !remoteLock.locked && (
@@ -449,11 +527,19 @@ export default function App() {
       {remoteLock.locked && (
         <ForceUpdateLockScreen
           config={remoteLock.config}
-          checking={recheckingRemote}
+          rechecking={recheckingRemote}
           recheckNote={recheckNote}
           onRecheck={() => runRemoteControlCheck(true)}
         />
       )}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AccessibilityProvider>
+      <SchoolAppShell />
+    </AccessibilityProvider>
   );
 }

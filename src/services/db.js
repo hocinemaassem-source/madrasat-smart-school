@@ -26,6 +26,17 @@ const TABLES = [
 
 const DEFAULT_PROFILES = [
   {
+    id: 'profile_adam',
+    name: 'آدم',
+    gender: 'boy',
+    avatar: './assets/art/avatar-boy.png',
+    grade_code: 'G3',
+    stars: 0,
+    xp: 0,
+    study_seconds: 0,
+    created_at: new Date().toISOString(),
+  },
+  {
     id: 'profile_abdelrahman',
     name: 'عبد الرحمان',
     gender: 'boy',
@@ -282,6 +293,17 @@ class SchoolDatabase {
       for (const p of DEFAULT_PROFILES) {
         await this.put('profiles', p);
       }
+      if (typeof window !== 'undefined') {
+        window.localStorage?.setItem('madrasat_seeded_brothers_v4', '1');
+      }
+    } else if (
+      typeof window !== 'undefined' &&
+      window.localStorage?.getItem('madrasat_seeded_brothers_v4') !== '1'
+    ) {
+      if (!existingProfiles.some((p) => p.id === 'profile_adam' || p.name === 'آدم')) {
+        await this.put('profiles', DEFAULT_PROFILES[0]);
+      }
+      window.localStorage?.setItem('madrasat_seeded_brothers_v4', '1');
     }
 
     const existingGrades = await this.getAll('grades');

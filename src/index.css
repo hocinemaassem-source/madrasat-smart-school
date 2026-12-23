@@ -12,12 +12,19 @@
 @layer base {
   html,
   body {
-    font-family: 'Cairo', 'Readex Pro', system-ui, sans-serif;
+    font-family: 'Cairo', 'Tajawal', 'Readex Pro', system-ui, sans-serif;
     direction: rtl;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
-    background-color: #fff9f0;
-    color: #1e293b;
+    background-color: #f8fafc;
+    color: #0f172a;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark,
+  html.dark body {
+    background-color: #0f172a;
+    color: #f8fafc;
   }
 
   button {
@@ -25,10 +32,39 @@
   }
 }
 
-/* Child-friendly minimum touch target & glossy tactile buttons */
+/* Child-friendly minimum touch target (48-56px) */
 .touch-target {
-  min-width: 56px;
-  min-height: 56px;
+  min-width: 52px;
+  min-height: 52px;
+}
+
+/* Blind / Low-Vision Mode (وضع الكفيف): high-contrast large tactile blocks & focus halos */
+html.blind-mode,
+html.blind-mode body {
+  background-color: #000000 !important;
+  color: #fffde7 !important;
+  font-size: 112%;
+}
+
+html.blind-mode button,
+html.blind-mode [role='button'],
+html.blind-mode input,
+html.blind-mode select {
+  min-height: 60px !important;
+  border-width: 3px !important;
+  border-color: #facc15 !important;
+}
+
+html.blind-mode button:focus-visible,
+html.blind-mode button:active {
+  outline: 4px solid #facc15 !important;
+  outline-offset: 2px;
+}
+
+html.blind-mode .blind-card {
+  background-color: #111827 !important;
+  color: #ffffff !important;
+  border: 3px solid #facc15 !important;
 }
 
 .glossy-sign {

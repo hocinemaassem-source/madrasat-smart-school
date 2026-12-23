@@ -11,4 +11,5 @@ android/.gradle/
 android/build/
 android/local.properties
 *.apk
+promo-video/out/
 .DS_Store

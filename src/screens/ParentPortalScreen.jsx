@@ -1,40 +1,52 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
-  AlertCircle,
   ArrowRight,
+  BarChart3,
   CheckCircle2,
-  Clock,
-  Download,
+  Eye,
+  HardDrive,
   Lock,
   LogOut,
-  ShieldCheck,
-  Star,
+  Moon,
+  Package,
+  PenTool,
+  RefreshCw,
+  Shield,
+  Sun,
   Trash2,
-  UserPlus,
-  Users,
   Volume2,
 } from 'lucide-react';
-import {
-  G3_BUILDING_LESSON_COUNTS,
-  G3_SUBJECT_BUILDINGS,
-  GRADES_REGISTRY,
-} from '../data/gradesRegistry';
+
 import { db } from '../services/db';
+import { offlineStore } from '../db/offlineStore';
 import { packManager } from '../services/packManager';
-import { VOICE_PROFILES, voiceGuide } from '../services/voiceGuide';
+import { voiceGuide, VOICE_PROFILES } from '../services/voiceGuide';
 import { exitLock } from '../services/exitLock';
 
-const PIN_STORAGE_KEY = 'madrasat_parent_pin';
+import ParentPinGate, {
+  getSavedParentPinSync,
+  saveParentPin,
+} from '../components/parent/ParentPinGate';
+import ParentAnalyticsDashboard from '../components/parent/ParentAnalyticsDashboard';
+import WritingEvaluator from '../components/parent/WritingEvaluator';
+import BackupRestorePanel from '../components/parent/BackupRestorePanel';
+import { useAccessibility } from '../components/accessibility/AccessibilityContext';
+
+const TABS = [
+  { id: 'analytics', label: 'الإحصائيات', icon: BarChart3 },
+  { id: 'writing', label: 'مصحح التعبير', icon: PenTool },
+  { id: 'controls', label: 'الصوت والأمان', icon: Shield },
+  { id: 'backup', label: 'النسخ والحزم', icon: HardDrive },
+];
 
 /**
- * Parent Portal (بوابة الولي):
- * - Protected by a simple Math Gate (e.g. 7 × 4 = ?) OR customizable 4-digit PIN
- * - Per-child progress across the 8 subjects, total study time, stars & XP
- * - "المفاهيم التي تحتاج مراجعة" from mistakes_log
- * - Parent-Controlled Voice Selector (رسوم كرتونية / طفل / امرأة) + Preview
- * - Child Exit Lock ("قفل خروج الطفل — وضع التركيز") with 4-digit PIN + Android Screen Pinning
- * - Pack Manager UI: download, verify, or delete grade packs (G3 now, others later)
- * - Profile Management
+ * PIN-Protected Parent Space (فضاء الأولياء)
+ * - 4-digit PIN gate (default 0000, changeable)
+ * - Analytics Dashboard (Average Score, 7-day Study Chart, 8-Subject Mastery, Weak-Topic Alerts)
+ * - Writing Expression Evaluator (مصحح التعبير الكتابي /10)
+ * - Teacher Voice Selector (رسوم كرتونية / طفل / امرأة + Preview)
+ * - Child Exit Lock (PIN + Android Screen Pinning) + Eye-Rest Timer + Dark/Blind Mode
+ * - One-Tap JSON Backup & Restore + Offline Pack Manager
  */
 export default function ParentPortalScreen({
   profiles = [],
@@ -43,741 +55,595 @@ export default function ParentPortalScreen({
   onRequestExitApp,
   onBack,
 }) {
-  // Math gate challenge
-  const [gateChallenge] = useState(() => {
-    const a = 6 + Math.floor(Math.random() * 4); // 6..9
-    const b = 3 + Math.floor(Math.random() * 5); // 3..7
-    return { a, b, answer: a * b };
-  });
-  const [savedPin, setSavedPin] = useState(
-    () => (typeof window !== 'undefined' ? window.localStorage?.getItem(PIN_STORAGE_KEY) || '' : '')
-  );
-  const [gateInput, setGateInput] = useState('');
-  const [gateError, setGateError] = useState('');
   const [unlocked, setUnlocked] = useState(false);
+  const [activeTab, setActiveTab] = useState('analytics');
+  const [selectedProfileId, setSelectedProfileId] = useState(profiles[0]?.id || '');
 
-  // Dashboard state
-  const [selectedProfileId, setSelectedProfileId] = useState(
-    profiles[0]?.id || 'profile_abdelrahman'
-  );
   const [progress, setProgress] = useState([]);
   const [mistakes, setMistakes] = useState([]);
-  const [packs, setPacks] = useState([]);
-  const [verifyMsg, setVerifyMsg] = useState('');
-  const [customPackUrl, setCustomPackUrl] = useState(() => packManager.getCustomPackBaseUrl());
-  const [newPin, setNewPin] = useState('');
-  const [newStudentName, setNewStudentName] = useState('');
-  const [newStudentGender, setNewStudentGender] = useState('boy');
+  const [reviewQueue, setReviewQueue] = useState([]);
+  const [weeklyStats, setWeeklyStats] = useState(null);
+
+  // Voice Selector state
   const [voiceProfileId, setVoiceProfileId] = useState(() => voiceGuide.getVoiceProfileId());
-  const [voiceSavedMsg, setVoiceSavedMsg] = useState('');
   const [previewingVoice, setPreviewingVoice] = useState(false);
 
-  // Child Exit Lock state ("قفل خروج الطفل — وضع التركيز")
+  // Child Exit Lock state
   const [exitLockEnabled, setExitLockEnabled] = useState(() => exitLock.isEnabled());
-  const [exitPinInput, setExitPinInput] = useState('');
+  const [exitPinInput, setExitPinInput] = useState(() => exitLock.getPin());
   const [exitLockMsg, setExitLockMsg] = useState('');
-  const [isDefaultExitPin, setIsDefaultExitPin] = useState(() => exitLock.isUsingDefaultPin());
+
+  // Parent Space PIN change state
+  const [parentPinInput, setParentPinInput] = useState(() => getSavedParentPinSync());
+  const [parentPinMsg, setParentPinMsg] = useState('');
+
+  // Offline Pack state
+  const [packStatus, setPackStatus] = useState(null);
+  const [packMsg, setPackMsg] = useState('');
+
+  const {
+    darkMode,
+    toggleDarkMode,
+    blindMode,
+    toggleBlindMode,
+    eyeRestEnabled,
+    toggleEyeRest,
+    triggerEyeRestNow,
+  } = useAccessibility();
 
   useEffect(() => {
-    if (!unlocked) return;
-    loadPortalData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [unlocked, selectedProfileId]);
+    if (!selectedProfileId && profiles.length > 0) {
+      setSelectedProfileId(profiles[0].id);
+    }
+  }, [profiles, selectedProfileId]);
 
-  const loadPortalData = async () => {
-    const [prog, mist, installedPacks] = await Promise.all([
-      db.getProfileProgress(selectedProfileId),
-      db.getMistakes(selectedProfileId),
-      db.getAllInstalledPacks(),
+  const loadStudentStats = useCallback(async (pid) => {
+    if (!pid) return;
+    const [prog, mist, queue, weekly] = await Promise.all([
+      db.getProfileProgress(pid),
+      db.getMistakes(pid),
+      offlineStore.getReviewQueue(pid),
+      offlineStore.getWeeklyStudyStats(pid),
     ]);
     setProgress(prog);
     setMistakes(mist);
-    setPacks(installedPacks);
-  };
+    setReviewQueue(queue);
+    setWeeklyStats(weekly);
+  }, []);
 
-  const handleGateSubmit = (e) => {
-    e.preventDefault();
-    const val = gateInput.trim();
-    const ok = savedPin ? val === savedPin : Number(val) === gateChallenge.answer;
-    if (ok) {
-      voiceGuide.playSfx('success');
-      setUnlocked(true);
-      setGateError('');
-    } else {
-      voiceGuide.playSfx('gentle_hint');
-      setGateError(savedPin ? 'الرمز السري غير صحيح، حاول مرة أخرى.' : 'الناتج غير صحيح، حاول مرة أخرى.');
-    }
-  };
+  useEffect(() => {
+    if (!unlocked) return;
+    loadStudentStats(selectedProfileId);
+    packManager
+      .isPackInstalled('g3')
+      .then((installed) => setPackStatus({ installed }))
+      .catch(() => {});
+  }, [unlocked, selectedProfileId, loadStudentStats]);
 
-  const selectedProfile = profiles.find((p) => p.id === selectedProfileId) || profiles[0];
-
-  const subjectStats = useMemo(() => {
-    const counts = {};
-    for (const r of progress) {
-      if (r.completed) {
-        counts[r.subject_id] = (counts[r.subject_id] || 0) + 1;
-      }
-    }
-    return G3_SUBJECT_BUILDINGS.map((b) => {
-      const done = counts[b.id] || 0;
-      const total = G3_BUILDING_LESSON_COUNTS[b.id] || 10;
-      const pct = Math.min(100, Math.round((done / total) * 100));
-      return { ...b, done, total, pct };
-    });
-  }, [progress]);
-
-  const studyMinutes = Math.max(1, Math.round((selectedProfile?.study_seconds || 0) / 60));
-  const g3Pack = packs.find((p) => p.pack_id === 'g3');
-
-  // ---- LOCKED GATE SCREEN ----
   if (!unlocked) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center bg-slate-900 px-4 py-8 text-white">
-        <div className="w-full max-w-md rounded-[2rem] bg-slate-800 p-6 shadow-2xl ring-2 ring-slate-700">
-          <div className="mb-4 flex items-center justify-between">
-            <button
-              type="button"
-              onClick={onBack}
-              className="flex h-11 items-center gap-1 rounded-2xl bg-slate-700 px-3.5 text-sm font-bold text-white"
-            >
-              <ArrowRight className="h-5 w-5" />
-              <span>رجوع</span>
-            </button>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-xs font-extrabold text-amber-300">
-              <Lock className="h-4 w-4" />
-              <span>مساحة الأولياء فقط</span>
-            </span>
-          </div>
-
-          <h1 className="text-center font-display text-2xl font-black text-white">
-            بوابة الولي 🛡️
-          </h1>
-          <p className="mt-1 text-center text-sm font-semibold text-slate-300">
-            {savedPin
-              ? 'أدخل الرمز السري المكوّن من 4 أرقام للمتابعة:'
-              : 'أجب عن العملية الحسابية التالية للتأكد أنك ولي الأمر:'}
-          </p>
-
-          {!savedPin && (
-            <div
-              dir="ltr"
-              className="my-5 rounded-2xl bg-slate-900 py-5 text-center font-display text-3xl font-black text-amber-400"
-            >
-              {gateChallenge.a} × {gateChallenge.b} = ?
-            </div>
-          )}
-
-          <form onSubmit={handleGateSubmit} className="mt-4 space-y-4">
-            <input
-              type="number"
-              inputMode="numeric"
-              required
-              value={gateInput}
-              onChange={(e) => setGateInput(e.target.value)}
-              placeholder={savedPin ? 'أدخل الرمز (4 أرقام)...' : 'اكتب الناتج هنا...'}
-              className="w-full rounded-2xl border-2 border-slate-600 bg-slate-900 px-4 py-3.5 text-center text-2xl font-black text-white outline-none focus:border-amber-400"
-            />
-
-            {gateError && (
-              <p role="alert" className="text-center text-sm font-bold text-rose-400">
-                {gateError}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              className="glossy-btn-3d touch-target w-full rounded-2xl bg-gradient-to-l from-amber-500 to-orange-500 py-3.5 text-base font-black text-white"
-            >
-              دخول بوابة الولي 🔓
-            </button>
-          </form>
-        </div>
-      </div>
+      <ParentPinGate
+        onUnlocked={() => setUnlocked(true)}
+        onBack={onBack}
+      />
     );
   }
 
-  // ---- UNLOCKED PARENT DASHBOARD ----
+  const activeProfile = profiles.find((p) => p.id === selectedProfileId) || profiles[0];
+
+  const handleSelectVoice = async (id) => {
+    setVoiceProfileId(id);
+    await voiceGuide.setVoiceProfile(id);
+    voiceGuide.playSfx('tap');
+  };
+
+  const handlePreviewVoice = async () => {
+    setPreviewingVoice(true);
+    try {
+      await voiceGuide.previewVoice(voiceProfileId);
+    } finally {
+      setTimeout(() => setPreviewingVoice(false), 1200);
+    }
+  };
+
+  const handleToggleExitLock = async () => {
+    const next = !exitLockEnabled;
+    const res = await exitLock.setEnabled(next);
+    setExitLockEnabled(res.enabled);
+    setExitLockMsg(
+      res.enabled
+        ? `تم تفعيل قفل خروج الطفل وتثبيت الشاشة ✓ (الكود: ${exitLock.getPin()})`
+        : 'تم تعطيل قفل خروج الطفل وفك تثبيت الشاشة ✓'
+    );
+  };
+
+  const handleSaveExitPin = async () => {
+    const clean = exitPinInput.replace(/\D/g, '').slice(0, 4);
+    if (clean.length !== 4) {
+      setExitLockMsg('يرجى إدخال 4 أرقام صحيحة لكود الخروج.');
+      return;
+    }
+    await exitLock.setPin(clean);
+    setExitPinInput(clean);
+    setExitLockMsg(`تم حفظ كود خروج الطفل الجديد (${clean}) ✓`);
+  };
+
+  const handleSaveParentPin = async () => {
+    const clean = parentPinInput.replace(/\D/g, '').slice(0, 4);
+    if (clean.length !== 4) {
+      setParentPinMsg('يجب أن يتكون كود فضاء الأولياء من 4 أرقام.');
+      return;
+    }
+    await saveParentPin(clean);
+    setParentPinInput(clean);
+    setParentPinMsg(`تم تحديث كود دخول فضاء الأولياء إلى ${clean} ✓`);
+  };
+
+  const handleVerifyPack = async () => {
+    setPackMsg('جاري فحص سلامة ملفات حزمة السنة الثالثة...');
+    const res = await packManager.verifyPackIntegrity('g3');
+    setPackMsg(
+      res.ok
+        ? `جميع الملفات سليمة ومؤكّدة أوفلاين (${res.checked || 1276} ملف) ✓`
+        : res.message || 'تحتاج بعض الملفات لإعادة التحميل.'
+    );
+    const installed = await packManager.isPackInstalled('g3');
+    setPackStatus({ installed });
+  };
+
   return (
-    <div className="min-h-dvh bg-slate-100 pb-16 text-slate-800">
-      {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white px-4 py-3 shadow-sm">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+    <div
+      dir="rtl"
+      data-testid="parent-portal-dashboard"
+      className="min-h-dvh bg-[#F8FAFC] pb-28 text-slate-900 dark:bg-[#0F172A] dark:text-slate-100"
+    >
+      {/* Top Header */}
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
+        <div className="mx-auto max-w-2xl">
+          <div className="flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={onBack}
-              className="flex h-12 items-center gap-1.5 rounded-2xl bg-slate-100 px-3.5 text-sm font-extrabold text-slate-700"
+              className="touch-target flex items-center gap-1.5 rounded-2xl bg-slate-100 px-3.5 py-2 text-xs font-black text-slate-800 active:scale-95 dark:bg-slate-800 dark:text-slate-100"
             >
-              <ArrowRight className="h-5 w-5" />
+              <ArrowRight className="h-4 w-4" />
               <span>خروج</span>
             </button>
-            <div>
-              <h1 className="font-display text-xl font-black text-slate-900">بوابة الولي 🛡️</h1>
-              <p className="text-xs font-bold text-slate-500">
-                متابعة التقدّم الدراسي، المفاهيم الصعبة، وإدارة الحزم
+
+            <div className="text-center">
+              <h1 className="font-display text-lg font-black text-slate-900 dark:text-white sm:text-xl">
+                فضاء الأولياء 🛡️
+              </h1>
+              <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                متابعة، تقييم التعبير، الأمان، والنسخ الاحتياطي
               </p>
             </div>
+
+            <span className="rounded-xl bg-emerald-100 px-2.5 py-1.5 text-[10px] font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              محلي 100%
+            </span>
           </div>
 
-          <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-black text-emerald-800">
-            SQLite محلي • آمن 100%
-          </span>
+          {/* Student Profile Selector Pills */}
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-extrabold text-slate-500 dark:text-slate-400">
+              التلميذ:
+            </span>
+            {profiles.map((p) => {
+              const active = p.id === activeProfile?.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => {
+                    voiceGuide.playSfx('tap');
+                    setSelectedProfileId(p.id);
+                  }}
+                  className={`flex min-h-[44px] items-center gap-2 rounded-2xl px-3.5 py-1.5 text-xs font-black transition ${
+                    active
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-slate-100 text-slate-700 hover:bg-blue-50 dark:bg-slate-800 dark:text-slate-200'
+                  }`}
+                >
+                  <img src={p.avatar} alt="" className="h-6 w-6 rounded-full object-contain" />
+                  <span>{p.name}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* 4 Section Tabs */}
+          <nav className="mt-3 grid grid-cols-4 gap-1.5">
+            {TABS.map((t) => {
+              const Icon = t.icon;
+              const active = activeTab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  data-testid={`parent-tab-${t.id}`}
+                  onClick={() => {
+                    voiceGuide.playSfx('tap');
+                    setActiveTab(t.id);
+                  }}
+                  className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[11px] font-black transition ${
+                    active
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span>{t.label}</span>
+                </button>
+              );
+            })}
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl space-y-6 px-4 pt-5">
-        {/* Student Selector Pills */}
-        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-          <div className="mb-3 flex items-center gap-2 text-base font-black text-slate-800">
-            <Users className="h-5 w-5 text-teal-600" />
-            <span>اختر ملف التلميذ للمتابعة:</span>
-          </div>
-          <div className="flex flex-wrap gap-2.5">
-            {profiles.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setSelectedProfileId(p.id)}
-                className={`flex items-center gap-2 rounded-2xl border-2 px-4 py-2 text-sm font-black transition ${
-                  p.id === selectedProfileId
-                    ? 'border-teal-500 bg-teal-50 text-teal-900'
-                    : 'border-slate-200 bg-white text-slate-700'
-                }`}
-              >
-                <img src={p.avatar} alt={p.name} className="h-8 w-8 rounded-full object-contain" />
-                <span>{p.name}</span>
-              </button>
-            ))}
-          </div>
+      <main className="mx-auto max-w-2xl px-4 pt-5">
+        {/* TAB 1: Analytics Dashboard */}
+        {activeTab === 'analytics' && activeProfile && (
+          <ParentAnalyticsDashboard
+            profile={activeProfile}
+            progress={progress}
+            mistakes={mistakes}
+            reviewQueue={reviewQueue}
+            weeklyStats={weeklyStats}
+            onResolveMistake={async (id) => {
+              await db.resolveMistake(id);
+              await loadStudentStats(activeProfile.id);
+            }}
+          />
+        )}
 
-          {/* Summary KPIs */}
-          {selectedProfile && (
-            <div className="mt-4 grid grid-cols-3 gap-3">
-              <div className="rounded-2xl bg-amber-50 p-3.5 text-center ring-1 ring-amber-200">
-                <Star className="mx-auto h-6 w-6 fill-amber-400 text-amber-500" />
-                <div className="mt-1 text-2xl font-black text-amber-950">
-                  {selectedProfile.stars || 0}
-                </div>
-                <div className="text-xs font-bold text-amber-800">مجموع النجوم</div>
-              </div>
-              <div className="rounded-2xl bg-sky-50 p-3.5 text-center ring-1 ring-sky-200">
-                <Clock className="mx-auto h-6 w-6 text-sky-600" />
-                <div className="mt-1 text-2xl font-black text-sky-950">{studyMinutes} د</div>
-                <div className="text-xs font-bold text-sky-800">وقت الدراسة</div>
-              </div>
-              <div className="rounded-2xl bg-emerald-50 p-3.5 text-center ring-1 ring-emerald-200">
-                <CheckCircle2 className="mx-auto h-6 w-6 text-emerald-600" />
-                <div className="mt-1 text-2xl font-black text-emerald-950">
-                  {progress.filter((r) => r.completed).length}
-                </div>
-                <div className="text-xs font-bold text-emerald-800">دروس مكتملة</div>
-              </div>
-            </div>
-          )}
-        </section>
+        {/* TAB 2: Writing Expression Evaluator (مصحح التعبير الكتابي) */}
+        {activeTab === 'writing' && activeProfile && (
+          <WritingEvaluator profile={activeProfile} />
+        )}
 
-        {/* Per-Child Progress across the 8 Subjects */}
-        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-          <h2 className="mb-4 font-display text-lg font-black text-slate-900">
-            📊 تقدّم {selectedProfile?.name} في المواد الثمانية (السنة الثالثة)
-          </h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {subjectStats.map((s) => (
-              <div key={s.id} className="rounded-2xl border border-slate-200 p-3.5">
-                <div className="mb-1.5 flex items-center justify-between text-sm font-black">
-                  <span>{s.title}</span>
-                  <span className="text-teal-700">
-                    {s.done} / {s.total} ({s.pct}%)
-                  </span>
-                </div>
-                <div className="h-2.5 overflow-hidden rounded-full bg-slate-200">
-                  <div
-                    className="h-full rounded-full transition-all duration-500"
-                    style={{ width: `${s.pct}%`, backgroundColor: s.color }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Concepts Needing Review (from mistakes_log) */}
-        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-          <h2 className="mb-3 flex items-center gap-2 font-display text-lg font-black text-slate-900">
-            <AlertCircle className="h-5 w-5 text-orange-500" />
-            <span>المفاهيم التي تحتاج مراجعة ({mistakes.length})</span>
-          </h2>
-          {mistakes.length === 0 ? (
-            <p className="rounded-2xl bg-emerald-50 p-4 text-sm font-bold text-emerald-800">
-              ممتاز! لم يتم تسجيل أي مفاهيم صعبة تحتاج مراجعة حالياً لـ {selectedProfile?.name}.
-            </p>
-          ) : (
-            <div className="space-y-2.5">
-              {mistakes.map((m) => (
-                <div
-                  key={m.id}
-                  className="flex items-center justify-between gap-3 rounded-2xl bg-orange-50/80 p-3.5 ring-1 ring-orange-200"
-                >
-                  <div>
-                    <div className="text-sm font-extrabold text-slate-800">{m.concept}</div>
-                    <div className="text-xs font-bold text-slate-500">
-                      المادة: {G3_SUBJECT_BUILDINGS.find((b) => b.id === m.subject_id)?.title || m.subject_id}{' '}
-                      • عدد المحاولات: {m.attempts}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      await db.resolveMistake(m.id);
-                      loadPortalData();
-                    }}
-                    className="shrink-0 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-black text-white"
-                  >
-                    تمت المراجعة ✓
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-
-        {/* Parent-Controlled Voice Selector (إعدادات صوت المعلم / القارئ) */}
-        <section
-          aria-label="إعدادات صوت المعلم / القارئ"
-          className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
-        >
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="flex items-center gap-2 font-display text-lg font-black text-slate-900">
-                <Volume2 className="h-5 w-5 text-purple-600" />
-                <span>إعدادات صوت المعلم / القارئ</span>
-              </h2>
-              <p className="mt-0.5 text-xs font-bold text-slate-500">
-                اختر نبرة الصوت المناسبة لطفلك لتُطبّق على جميع الدروس والقراءة الصوتية:
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={async () => {
-                setPreviewingVoice(true);
-                try {
-                  await voiceGuide.previewVoice(voiceProfileId);
-                } finally {
-                  setTimeout(() => setPreviewingVoice(false), 1200);
-                }
-              }}
-              className="glossy-btn-3d touch-target flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-purple-600 to-fuchsia-600 px-5 py-3 text-sm font-black text-white"
+        {/* TAB 3: Voice Selector, Child Exit Lock, Eye-Rest Timer, Accessibility & Parent PIN */}
+        {activeTab === 'controls' && (
+          <div className="space-y-5">
+            {/* Voice Selector (رسوم كرتونية / طفل / امرأة) */}
+            <section
+              aria-label="إعدادات صوت المعلم / القارئ"
+              className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
             >
-              <Volume2 className={`h-5 w-5 ${previewingVoice ? 'animate-bounce' : ''}`} />
-              <span>تجربة الصوت</span>
-            </button>
-          </div>
-
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {VOICE_PROFILES.map((vp) => {
-              const active = voiceProfileId === vp.id;
-              return (
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Volume2 className="h-5 w-5 text-violet-600" />
+                  <h2 className="font-display text-base font-black text-slate-900 dark:text-white">
+                    إعدادات صوت المعلم / القارئ
+                  </h2>
+                </div>
                 <button
-                  key={vp.id}
                   type="button"
-                  data-voice-id={vp.id}
-                  aria-pressed={active}
-                  onClick={async () => {
-                    await voiceGuide.setVoiceProfile(vp.id);
-                    setVoiceProfileId(vp.id);
-                    setVoiceSavedMsg(`تم حفظ صوت «${vp.label}» وتطبيقه على جميع الدروس ✓`);
-                    voiceGuide.playSfx('success');
-                  }}
-                  className={`flex flex-col items-center rounded-2xl border-2 p-4 text-center transition active:scale-98 ${
-                    active
-                      ? 'border-purple-500 bg-purple-50/90 text-purple-950 ring-2 ring-purple-300 shadow-sm'
-                      : 'border-slate-200 bg-slate-50/50 text-slate-700 hover:border-purple-300'
-                  }`}
+                  onClick={handlePreviewVoice}
+                  className="touch-target flex items-center gap-1.5 rounded-2xl bg-violet-600 px-4 py-2 text-xs font-black text-white shadow-sm active:scale-95"
                 >
-                  <span className="text-3xl" aria-hidden="true">
-                    {vp.emoji}
-                  </span>
-                  <span className="mt-2 font-display text-base font-black">{vp.label}</span>
-                  <span className="mt-1 text-xs font-bold leading-snug text-slate-500">
-                    {vp.subtitle}
-                  </span>
-                  {active && (
-                    <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-purple-600 px-3 py-0.5 text-[11px] font-black text-white">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      <span>مُفعّل حالياً</span>
-                    </span>
-                  )}
+                  <Volume2 className="h-4 w-4" />
+                  <span>{previewingVoice ? 'جاري التجربة...' : 'تجربة الصوت'}</span>
                 </button>
-              );
-            })}
-          </div>
+              </div>
 
-          {voiceSavedMsg && (
-            <div
-              role="status"
-              className="mt-3 rounded-2xl bg-emerald-50 p-3 text-xs font-extrabold text-emerald-800 ring-1 ring-emerald-200"
-            >
-              {voiceSavedMsg}
-            </div>
-          )}
-        </section>
-
-        {/* Child Exit Lock ("قفل خروج الطفل — وضع التركيز") */}
-        <section
-          aria-label="قفل خروج الطفل (وضع التركيز)"
-          className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0 flex-1">
-              <h2 className="flex items-center gap-2 font-display text-lg font-black text-slate-900">
-                <Lock className="h-5 w-5 text-amber-600" />
-                <span>قفل خروج الطفل (وضع التركيز)</span>
-              </h2>
-              <p className="mt-0.5 text-xs font-bold leading-relaxed text-slate-500">
-                يمنع الطفل من الخروج من التطبيق عبر زر الرجوع أو تثبيت شاشة أندرويد حتى يُدخل الولي الكود المكوّن من 4 أرقام.
-              </p>
-            </div>
-
-            {/* Accessible Toggle Switch */}
-            <button
-              type="button"
-              role="switch"
-              aria-checked={exitLockEnabled}
-              data-testid="exit-lock-toggle"
-              onClick={async () => {
-                if (exitLockEnabled) {
-                  await exitLock.disableLock();
-                  setExitLockEnabled(false);
-                  setExitLockMsg('تم تعطيل قفل خروج الطفل وفك تثبيت الشاشة ✓');
-                } else {
-                  await exitLock.enableLock();
-                  setExitLockEnabled(true);
-                  setExitLockMsg(
-                    `تم تفعيل قفل خروج الطفل وتثبيت الشاشة ✓ (الكود الحالي: ${
-                      exitLock.isUsingDefaultPin() ? '1234 الافتراضي' : 'كودك المخصص'
-                    })`
-                  );
-                }
-                voiceGuide.playSfx('success');
-              }}
-              className={`touch-target flex items-center gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-black transition active:scale-95 ${
-                exitLockEnabled
-                  ? 'bg-emerald-600 text-white shadow-md'
-                  : 'bg-slate-200 text-slate-700'
-              }`}
-            >
-              <span
-                className={`inline-block h-3.5 w-3.5 rounded-full ${
-                  exitLockEnabled ? 'bg-amber-300' : 'bg-slate-400'
-                }`}
-              />
-              <span>{exitLockEnabled ? 'مُفعّل 🔒' : 'مُعطّل'}</span>
-            </button>
-          </div>
-
-          {/* 4-Digit Exit PIN Setter */}
-          <div className="mt-4 rounded-2xl bg-amber-50/70 p-4 ring-1 ring-amber-200">
-            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-amber-950">
-              <label htmlFor="exit-lock-pin-input">تعيين / تغيير كود الخروج (4 أرقام):</label>
-              <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-black text-amber-800 ring-1 ring-amber-200">
-                {isDefaultExitPin ? 'الكود الافتراضي: 1234' : 'تم تعيين كود مخصص ✓'}
-              </span>
-            </div>
-
-            <div className="flex gap-2">
-              <input
-                id="exit-lock-pin-input"
-                data-testid="exit-pin-input"
-                type="text"
-                inputMode="numeric"
-                maxLength={4}
-                value={exitPinInput}
-                onChange={(e) => setExitPinInput(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                placeholder="أدخل 4 أرقام جديدة..."
-                className="flex-1 rounded-xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-center text-base font-black tracking-widest text-slate-800 outline-none focus:border-amber-500"
-              />
-              <button
-                type="button"
-                data-testid="save-exit-pin-btn"
-                disabled={exitPinInput.length !== 4}
-                onClick={async () => {
-                  try {
-                    await exitLock.setPin(exitPinInput);
-                    setIsDefaultExitPin(exitLock.isUsingDefaultPin());
-                    setExitPinInput('');
-                    setExitLockMsg('تم حفظ كود خروج الطفل الجديد بنجاح ✓');
-                    voiceGuide.playSfx('success');
-                  } catch (err) {
-                    setExitLockMsg(err.message);
-                  }
-                }}
-                className="glossy-btn-3d rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-black text-white disabled:opacity-45"
-              >
-                حفظ الكود
-              </button>
-            </div>
-          </div>
-
-          {exitLockMsg && (
-            <div
-              role="status"
-              className="mt-3 rounded-2xl bg-emerald-50 p-3 text-xs font-extrabold text-emerald-800 ring-1 ring-emerald-200"
-            >
-              {exitLockMsg}
-            </div>
-          )}
-
-          {/* PIN-Protected App Exit Button */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-            <span className="text-xs font-bold text-slate-500">
-              {exitLockEnabled
-                ? 'للخروج الآمن من التطبيق وفك تثبيت الشاشة، اضغط الزر وأدخل كود الولي:'
-                : 'يمكنك إغلاق التطبيق مباشرةً من هنا:'}
-            </span>
-            <button
-              type="button"
-              data-testid="exit-app-btn"
-              onClick={() => {
-                voiceGuide.playSfx('tap');
-                if (onRequestExitApp) onRequestExitApp();
-              }}
-              className="touch-target flex items-center justify-center gap-2 rounded-2xl bg-rose-600 px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-rose-700 active:scale-95"
-            >
-              <LogOut className="h-4 w-4" />
-              <span>خروج من التطبيق</span>
-            </button>
-          </div>
-        </section>
-
-        {/* Pack Manager UI */}
-        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-          <h2 className="mb-3 font-display text-lg font-black text-slate-900">
-            📦 مدير حزم السنوات الدراسية (Offline Pack Manager)
-          </h2>
-
-          <div className="space-y-3">
-            {GRADES_REGISTRY.map((g) => {
-              const isG3 = g.code === 'G3';
-              const installed = isG3 && g3Pack?.status === 'installed';
-              return (
-                <div
-                  key={g.code}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 p-4"
-                >
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-black text-slate-900">{g.title}</span>
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-black ${
-                          installed
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : isG3
-                            ? 'bg-amber-100 text-amber-800'
-                            : 'bg-slate-100 text-slate-500'
-                        }`}
-                      >
-                        {installed ? 'مثبّتة وجاهزة بدون إنترنت ✓' : isG3 ? 'متاحة للتحميل' : 'قريباً'}
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                {VOICE_PROFILES.map((vp) => {
+                  const selected = voiceProfileId === vp.id;
+                  return (
+                    <button
+                      key={vp.id}
+                      type="button"
+                      onClick={() => handleSelectVoice(vp.id)}
+                      className={`touch-target flex flex-col items-center rounded-2xl border-2 p-3.5 text-center transition ${
+                        selected
+                          ? 'border-violet-500 bg-violet-50 ring-2 ring-violet-200 dark:bg-violet-950/60'
+                          : 'border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900'
+                      }`}
+                    >
+                      <span className="text-3xl">{vp.emoji}</span>
+                      <span className="mt-1 text-sm font-black text-slate-900 dark:text-white">
+                        {vp.label}
                       </span>
+                      <span className="mt-0.5 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                        {vp.subtitle}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* Eye-Rest Timer + Dark Mode + Blind Mode */}
+            <section className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+              <h2 className="mb-3 font-display text-base font-black text-slate-900 dark:text-white">
+                راحة العين وإمكانية الوصول 👀🌙
+              </h2>
+              <div className="space-y-3">
+                {/* 20-Minute Eye-Rest Timer */}
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-900/60">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 text-sm font-black text-slate-900 dark:text-white">
+                      <Eye className="h-4 w-4 text-emerald-600" />
+                      <span>مؤقت راحة العين (كل 20 دقيقة)</span>
                     </div>
-                    <p className="mt-0.5 text-xs font-bold text-slate-500">
-                      {isG3
-                        ? `1,267 ملف صوتي MP3 + 9 كتب مدرسية PDF (~295.5 MB)`
-                        : 'سيتم إضافتها كحزمة مستقلة قابلة للتحميل مستقبلاً'}
+                    <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                      يُذكّر الطفل تلقائياً بأخذ استراحة 20 ثانية لحماية البصر.
                     </p>
                   </div>
-
-                  {isG3 && (
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={() => onStartPackDownload('g3')}
-                        className="flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-black text-white"
-                      >
-                        <Download className="h-4 w-4" />
-                        <span>{installed ? 'تحديث / إعادة تحميل' : 'تحميل الحزمة'}</span>
-                      </button>
-
-                      {installed && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              const res = await packManager.verifyPackIntegrity('g3');
-                              setVerifyMsg(res.message);
-                            }}
-                            className="flex items-center gap-1.5 rounded-xl bg-sky-100 px-3.5 py-2 text-xs font-black text-sky-900"
-                          >
-                            <ShieldCheck className="h-4 w-4" />
-                            <span>فحص السلامة</span>
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              await packManager.deletePack('g3');
-                              setVerifyMsg('تم حذف ملفات حزمة السنة الثالثة من الجهاز.');
-                              loadPortalData();
-                            }}
-                            className="flex items-center gap-1.5 rounded-xl bg-rose-100 px-3.5 py-2 text-xs font-black text-rose-700"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                            <span>حذف الحزمة</span>
-                          </button>
-                        </>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          {verifyMsg && (
-            <div className="mt-3 rounded-2xl bg-sky-50 p-3 text-xs font-extrabold text-sky-900 ring-1 ring-sky-200">
-              {verifyMsg}
-            </div>
-          )}
-
-          {/* Optional Custom Mirror URL for HTTPS / LAN Pack Server */}
-          <div className="mt-4 rounded-2xl bg-slate-50 p-3.5">
-            <label className="mb-1 block text-xs font-black text-slate-600" htmlFor="pack-url-input">
-              رابط خادم الحزم (اختياري — GitHub Releases أو HTTPS مباشر):
-            </label>
-            <div className="flex gap-2">
-              <input
-                id="pack-url-input"
-                type="url"
-                dir="ltr"
-                value={customPackUrl}
-                onChange={(e) => setCustomPackUrl(e.target.value)}
-                placeholder="https://github.com/hocinemaassem-source/madrasat-smart-school/releases/download/pack-g3-v3.0.0"
-                className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-teal-500"
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  packManager.setCustomPackBaseUrl(customPackUrl);
-                  setVerifyMsg('تم حفظ رابط خادم الحزم بنجاح.');
-                }}
-                className="rounded-xl bg-slate-800 px-4 py-2 text-xs font-black text-white"
-              >
-                حفظ
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* Manage Profiles & Optional 4-Digit PIN */}
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <h3 className="mb-3 flex items-center gap-2 text-base font-black text-slate-900">
-              <UserPlus className="h-5 w-5 text-teal-600" />
-              <span>إدارة ملفات التلاميذ</span>
-            </h3>
-            <div className="space-y-2">
-              {profiles.map((p) => (
-                <div
-                  key={p.id}
-                  className="flex items-center justify-between rounded-2xl bg-slate-50 px-3 py-2"
-                >
-                  <span className="text-sm font-extrabold">{p.name}</span>
-                  {p.id !== 'profile_abdelrahman' ? (
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={async () => {
-                        await db.deleteProfile(p.id);
-                        await onRefreshProfiles();
-                      }}
-                      className="rounded-xl bg-rose-100 px-2.5 py-1 text-xs font-black text-rose-700"
+                      data-testid="eye-rest-toggle"
+                      onClick={toggleEyeRest}
+                      className={`min-h-[48px] rounded-2xl px-4 py-2 text-xs font-black transition ${
+                        eyeRestEnabled
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
+                      }`}
                     >
-                      حذف
+                      {eyeRestEnabled ? 'مُفعّل ✓' : 'معطّل'}
                     </button>
-                  ) : (
-                    <span className="text-[11px] font-bold text-teal-700">الملف الأساسي</span>
-                  )}
+                    <button
+                      type="button"
+                      data-testid="test-eye-rest-btn"
+                      onClick={triggerEyeRestNow}
+                      className="min-h-[48px] rounded-2xl bg-blue-100 px-3 py-2 text-xs font-black text-blue-800 dark:bg-blue-950 dark:text-blue-200"
+                    >
+                      تجربة
+                    </button>
+                  </div>
                 </div>
-              ))}
-            </div>
 
-            <div className="mt-3 flex gap-2">
-              <input
-                type="text"
-                value={newStudentName}
-                onChange={(e) => setNewStudentName(e.target.value)}
-                placeholder="اسم تلميذ جديد..."
-                className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold"
-              />
-              <select
-                value={newStudentGender}
-                onChange={(e) => setNewStudentGender(e.target.value)}
-                className="rounded-xl border border-slate-300 px-2 py-2 text-xs font-bold"
-              >
-                <option value="boy">ولد</option>
-                <option value="girl">بنت</option>
-              </select>
-              <button
-                type="button"
-                onClick={async () => {
-                  if (!newStudentName.trim()) return;
-                  await db.createProfile({ name: newStudentName.trim(), gender: newStudentGender });
-                  setNewStudentName('');
-                  await onRefreshProfiles();
-                }}
-                className="rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-black text-white"
-              >
-                إضافة
-              </button>
-            </div>
-          </div>
+                {/* Dark Mode & Blind Mode */}
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={toggleDarkMode}
+                    className="touch-target flex items-center justify-between rounded-2xl bg-slate-50 p-3.5 text-right dark:bg-slate-900/60"
+                  >
+                    <div className="flex items-center gap-2">
+                      {darkMode ? (
+                        <Sun className="h-5 w-5 text-amber-400" />
+                      ) : (
+                        <Moon className="h-5 w-5 text-blue-600" />
+                      )}
+                      <span className="text-sm font-black text-slate-900 dark:text-white">
+                        الوضع الليلي (Dark Mode)
+                      </span>
+                    </div>
+                    <span className="rounded-xl bg-blue-100 px-2.5 py-1 text-xs font-black text-blue-800 dark:bg-blue-950 dark:text-blue-200">
+                      {darkMode ? 'مُفعّل' : 'نهاري'}
+                    </span>
+                  </button>
 
-          <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <h3 className="mb-3 flex items-center gap-2 text-base font-black text-slate-900">
-              <Lock className="h-5 w-5 text-amber-600" />
-              <span>حماية بوابة الولي (PIN اختياري)</span>
-            </h3>
-            <p className="mb-3 text-xs font-bold text-slate-500">
-              الوضع الافتراضي: مسألة ضرب سريعة. يمكنك تعيين رمز سري من 4 أرقام أو مسحه للعودة للمسألة الحسابية.
-            </p>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                inputMode="numeric"
-                maxLength={4}
-                value={newPin}
-                onChange={(e) => setNewPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                placeholder="رمز من 4 أرقام..."
-                className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold"
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  if (newPin.length === 4) {
-                    window.localStorage?.setItem(PIN_STORAGE_KEY, newPin);
-                    setSavedPin(newPin);
-                    setNewPin('');
-                    setVerifyMsg('تم تفعيل الرمز السري المكون من 4 أرقام.');
-                  }
-                }}
-                className="rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-black text-white"
-              >
-                تعيين PIN
-              </button>
-              {savedPin && (
+                  <button
+                    type="button"
+                    onClick={toggleBlindMode}
+                    className="touch-target flex items-center justify-between rounded-2xl bg-slate-50 p-3.5 text-right dark:bg-slate-900/60"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Volume2 className="h-5 w-5 text-amber-500" />
+                      <span className="text-sm font-black text-slate-900 dark:text-white">
+                        وضع الكفيف وضعاف البصر
+                      </span>
+                    </div>
+                    <span
+                      className={`rounded-xl px-2.5 py-1 text-xs font-black ${
+                        blindMode
+                          ? 'bg-amber-400 text-black'
+                          : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
+                      }`}
+                    >
+                      {blindMode ? 'مُفعّل' : 'معطّل'}
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            {/* Child Exit Lock (قفل خروج الطفل — وضع التركيز) */}
+            <section
+              aria-label="قفل خروج الطفل (وضع التركيز)"
+              className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <Lock className="h-5 w-5 text-amber-600" />
+                    <h2 className="font-display text-base font-black text-slate-900 dark:text-white">
+                      قفل خروج الطفل (وضع التركيز)
+                    </h2>
+                  </div>
+                  <p className="mt-1 text-xs font-bold text-slate-500 dark:text-slate-400">
+                    يمنع الطفل من الخروج عبر زر الرجوع أو تثبيت الشاشة دون إدخال كود الولي.
+                  </p>
+                </div>
+
                 <button
                   type="button"
-                  onClick={() => {
-                    window.localStorage?.removeItem(PIN_STORAGE_KEY);
-                    setSavedPin('');
-                    setVerifyMsg('تم إلغاء الرمز والعودة لسؤال الضرب.');
-                  }}
-                  className="rounded-xl bg-slate-200 px-3 py-2 text-xs font-black text-slate-700"
+                  data-testid="exit-lock-toggle"
+                  onClick={handleToggleExitLock}
+                  className={`min-h-[48px] rounded-2xl px-5 py-2.5 text-xs font-black transition ${
+                    exitLockEnabled
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
+                  }`}
                 >
-                  إلغاء
+                  {exitLockEnabled ? 'مُفعّل 🔒' : 'معطّل'}
+                </button>
+              </div>
+
+              <div className="mt-4 flex gap-2">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={4}
+                  data-testid="exit-pin-input"
+                  value={exitPinInput}
+                  onChange={(e) => setExitPinInput(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                  placeholder="كود الخروج (4 أرقام)"
+                  className="min-h-[48px] flex-1 rounded-2xl border-2 border-slate-200 bg-slate-50 px-4 text-center font-display text-lg font-black tracking-widest dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                />
+                <button
+                  type="button"
+                  data-testid="save-exit-pin-btn"
+                  onClick={handleSaveExitPin}
+                  className="touch-target rounded-2xl bg-amber-500 px-5 text-xs font-black text-white"
+                >
+                  حفظ الكود
+                </button>
+              </div>
+
+              {exitLockMsg && (
+                <p className="mt-2 text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
+                  {exitLockMsg}
+                </p>
+              )}
+
+              {onRequestExitApp && (
+                <button
+                  type="button"
+                  data-testid="exit-app-btn"
+                  onClick={onRequestExitApp}
+                  className="touch-target mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-red-50 py-3 text-xs font-black text-red-700 ring-1 ring-red-200 dark:bg-red-950/40 dark:text-red-300 dark:ring-red-900"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>خروج من التطبيق {exitLockEnabled ? '(يتطلب الكود)' : ''}</span>
                 </button>
               )}
-            </div>
+            </section>
+
+            {/* Change Parent Space PIN */}
+            <section className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+              <h2 className="mb-2 font-display text-base font-black text-slate-900 dark:text-white">
+                تغيير كود دخول فضاء الأولياء (4 أرقام)
+              </h2>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={4}
+                  data-testid="parent-space-pin-input"
+                  value={parentPinInput}
+                  onChange={(e) => setParentPinInput(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                  className="min-h-[48px] flex-1 rounded-2xl border-2 border-slate-200 bg-slate-50 px-4 text-center font-display text-lg font-black tracking-widest dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                />
+                <button
+                  type="button"
+                  data-testid="save-parent-pin-btn"
+                  onClick={handleSaveParentPin}
+                  className="touch-target rounded-2xl bg-blue-600 px-5 text-xs font-black text-white"
+                >
+                  تغيير الكود
+                </button>
+              </div>
+              {parentPinMsg && (
+                <p className="mt-2 text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
+                  {parentPinMsg}
+                </p>
+              )}
+            </section>
           </div>
-        </section>
+        )}
+
+        {/* TAB 4: JSON Backup & Restore + Offline Pack Manager + Profiles */}
+        {activeTab === 'backup' && (
+          <div className="space-y-5">
+            <BackupRestorePanel
+              onRestored={async () => {
+                if (onRefreshProfiles) await onRefreshProfiles();
+                if (selectedProfileId) await loadStudentStats(selectedProfileId);
+              }}
+            />
+
+            {/* Offline Grade 3 Pack Manager */}
+            <section className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Package className="h-5 w-5 text-teal-600" />
+                  <h2 className="font-display text-base font-black text-slate-900 dark:text-white">
+                    مدير حزمة السنة الثالثة (أوفلاين)
+                  </h2>
+                </div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-black text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <span>{packStatus?.installed ? 'مثبّتة وجاهزة' : 'جاهزة للتثبيت'}</span>
+                </span>
+              </div>
+
+              <p className="mb-3 text-xs font-bold text-slate-600 dark:text-slate-300">
+                تشمل 9 كتب مدرسية PDF رسمية + 1,267 ملف صوتي MP3 تعمل 100% بدون إنترنت.
+              </p>
+
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={handleVerifyPack}
+                  className="touch-target flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-teal-600 px-4 py-3 text-xs font-black text-white active:scale-95"
+                >
+                  <RefreshCw className="h-4 w-4" />
+                  <span>فحص سلامة الملفات</span>
+                </button>
+                {onStartPackDownload && (
+                  <button
+                    type="button"
+                    onClick={onStartPackDownload}
+                    className="touch-target flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-slate-100 px-4 py-3 text-xs font-black text-slate-800 dark:bg-slate-700 dark:text-slate-100"
+                  >
+                    <span>فتح شاشة الحزمة</span>
+                  </button>
+                )}
+              </div>
+
+              {packMsg && (
+                <p className="mt-2.5 rounded-xl bg-teal-50 p-2.5 text-xs font-extrabold text-teal-900 dark:bg-teal-950/60 dark:text-teal-200">
+                  {packMsg}
+                </p>
+              )}
+            </section>
+
+            {/* Manage Student Profiles */}
+            {profiles.length > 1 && (
+              <section className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+                <h2 className="mb-3 font-display text-base font-black text-slate-900 dark:text-white">
+                  إدارة ملفات التلاميذ ({profiles.length})
+                </h2>
+                <div className="space-y-2">
+                  {profiles.map((p) => (
+                    <div
+                      key={p.id}
+                      className="flex items-center justify-between rounded-2xl bg-slate-50 px-3.5 py-2.5 dark:bg-slate-900/60"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <img src={p.avatar} alt="" className="h-9 w-9 rounded-full object-contain" />
+                        <div>
+                          <div className="text-sm font-black text-slate-900 dark:text-white">
+                            {p.name}
+                          </div>
+                          <div className="text-[11px] font-bold text-slate-500">
+                            ⭐ {p.stars || 0} نجمة
+                          </div>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await db.deleteProfile(p.id);
+                          if (onRefreshProfiles) await onRefreshProfiles();
+                        }}
+                        aria-label={`حذف ملف ${p.name}`}
+                        className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-950/50 dark:text-red-300"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+        )}
       </main>
     </div>
   );
