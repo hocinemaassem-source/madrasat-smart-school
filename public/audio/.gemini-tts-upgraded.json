@@ -1,0 +1,26 @@
+{
+  "audio/arabic/u1-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 346028,
+    "updated_at": "2026-12-23T04:13:35Z"
+  },
+  "audio/arabic/u1-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 356012,
+    "updated_at": "2026-12-23T04:13:54Z"
+  },
+  "audio/arabic/u1-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 260204,
+    "updated_at": "2026-12-23T04:14:06Z"
+  },
+  "audio/arabic/u1-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 249644,
+    "updated_at": "2026-12-23T04:14:19Z"
+  }
+}
