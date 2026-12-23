@@ -1069,14 +1069,24 @@ def synthesize_batch_recursive(
             }
         ]
 
-    # Single-file direct export
+    # Single-file atomic export with minimum duration/size sanity guard
     if len(batch) == 1:
         job = batch[0]
         dst_path = output_dir / job.rel_audio_path
+        min_bytes = 1500 if job.is_short_word else max(12000, min(60000, len(clean_text_for_tts(job.text)) * 150))
         try:
             with tempfile.TemporaryDirectory() as tmpdir:
-                in_path = write_input_audio(raw_bytes, mime_type, Path(tmpdir))
-                transcode_to_64k_mono_mp3(ffmpeg_bin, in_path, dst_path, trim_edges=False)
+                tdp = Path(tmpdir)
+                in_path = write_input_audio(raw_bytes, mime_type, tdp)
+                tmp_mp3 = tdp / "single.mp3"
+                transcode_to_64k_mono_mp3(ffmpeg_bin, in_path, tmp_mp3, trim_edges=False)
+                out_size = tmp_mp3.stat().st_size
+                if out_size < min_bytes:
+                    raise RuntimeError(
+                        f"Generated clip too short/truncated ({out_size} bytes < min {min_bytes} bytes)"
+                    )
+                dst_path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(tmp_mp3, dst_path)
             if mirror_dir is not None:
                 mirror_dst = mirror_dir / job.rel_audio_path
                 mirror_dst.parent.mkdir(parents=True, exist_ok=True)

@@ -203,12 +203,6 @@
     "bytes": 240428,
     "updated_at": "2026-12-23T11:25:14Z"
   },
-  "audio/arabic/u4-l5.mp3": {
-    "model": "gemini-2.5-flash-preview-tts",
-    "voice": "Aoede",
-    "bytes": 2156,
-    "updated_at": "2026-12-23T11:25:14Z"
-  },
   "audio/arabic/u4-l6.mp3": {
     "model": "gemini-2.5-flash-preview-tts",
     "voice": "Aoede",

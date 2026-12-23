@@ -34,10 +34,10 @@ on:
         required: false
         default: "gemini-2.5-flash-preview-tts"
       batch_size:
-        description: "Number of lessons batched per Gemini TTS request (6-8 recommended; 1 disables batching)"
+        description: "Number of lessons batched per Gemini TTS request (3-4 optimal for lessons; 1 disables)"
         type: string
         required: false
-        default: "6"
+        default: "4"
       word_batch_size:
         description: "Number of short vocabulary words batched per Gemini TTS request"
         type: string
@@ -96,7 +96,7 @@ jobs:
             echo "test_limit=5" >> "$GITHUB_OUTPUT"
             echo "voice=Aoede" >> "$GITHUB_OUTPUT"
             echo "model=gemini-2.5-flash-preview-tts" >> "$GITHUB_OUTPUT"
-            echo "batch_size=6" >> "$GITHUB_OUTPUT"
+            echo "batch_size=4" >> "$GITHUB_OUTPUT"
             echo "word_batch_size=8" >> "$GITHUB_OUTPUT"
             echo "min_delay_sec=6.5" >> "$GITHUB_OUTPUT"
             echo "subject_filter=" >> "$GITHUB_OUTPUT"
