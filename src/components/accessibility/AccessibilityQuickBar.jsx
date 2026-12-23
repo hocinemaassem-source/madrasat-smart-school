@@ -1,18 +1,17 @@
 import React from 'react';
-import { Eye, Moon, Sun, Volume2 } from 'lucide-react';
+import { Eye, Moon, Sliders, Sun } from 'lucide-react';
 import { useAccessibility } from './AccessibilityContext';
 
 /**
- * Compact mobile-first accessibility controls (Dark Mode + Blind Mode + Eye-Rest indicator).
+ * Compact mobile-first quick bar: Dark Mode + Voice Changer & Pitch Control + Eye-Rest status.
  */
 export default function AccessibilityQuickBar({ compact = false }) {
   const {
     darkMode,
     toggleDarkMode,
-    blindMode,
-    toggleBlindMode,
     eyeRestEnabled,
     eyeRestSecondsLeft,
+    openVoiceChanger,
   } = useAccessibility();
 
   const minsLeft = Math.ceil(eyeRestSecondsLeft / 60);
@@ -33,18 +32,14 @@ export default function AccessibilityQuickBar({ compact = false }) {
 
       <button
         type="button"
-        data-testid="toggle-blind-mode-btn"
-        onClick={toggleBlindMode}
-        aria-label={blindMode ? 'إيقاف وضع الكفيف وضعاف البصر' : 'تفعيل وضع الكفيف وضعاف البصر'}
-        title="وضع الكفيف (قراءة صوتية وتباين عالٍ)"
-        className={`flex h-12 min-w-[48px] items-center justify-center gap-1.5 rounded-2xl px-3 text-xs font-black shadow-sm transition active:scale-95 ${
-          blindMode
-            ? 'bg-amber-400 text-black ring-2 ring-yellow-200'
-            : 'bg-white/90 text-slate-800 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-700'
-        }`}
+        data-testid="open-voice-changer-btn"
+        onClick={openVoiceChanger}
+        aria-label="مغيّر الأصوات والتحكم في النبرة"
+        title="مغيّر الأصوات والتحكم في النبرة"
+        className="flex h-12 min-w-[48px] items-center justify-center gap-1.5 rounded-2xl bg-violet-100 px-3 text-xs font-black text-violet-900 shadow-sm ring-1 ring-violet-200 transition hover:bg-violet-200 active:scale-95 dark:bg-violet-950/70 dark:text-violet-200 dark:ring-violet-800"
       >
-        <Volume2 className="h-4 w-4" />
-        {!compact && <span>وضع الكفيف</span>}
+        <Sliders className="h-4 w-4" />
+        {!compact && <span>مغيّر الصوت</span>}
       </button>
 
       {eyeRestEnabled && (

@@ -1,8 +1,7 @@
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { voiceGuide } from '../../services/voiceGuide';
 
 const DARK_KEY = 'madrasat_dark_mode';
-const BLIND_KEY = 'madrasat_blind_mode';
 const EYE_REST_KEY = 'madrasat_eye_rest_enabled';
 const EYE_REST_INTERVAL_SEC = 20 * 60; // 20 minutes
 
@@ -14,11 +13,6 @@ export function AccessibilityProvider({ children }) {
     return window.localStorage?.getItem(DARK_KEY) === '1';
   });
 
-  const [blindMode, setBlindMode] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return window.localStorage?.getItem(BLIND_KEY) === '1';
-  });
-
   const [eyeRestEnabled, setEyeRestEnabled] = useState(() => {
     if (typeof window === 'undefined') return false;
     return window.localStorage?.getItem(EYE_REST_KEY) === '1';
@@ -26,67 +20,26 @@ export function AccessibilityProvider({ children }) {
 
   const [eyeRestSecondsLeft, setEyeRestSecondsLeft] = useState(EYE_REST_INTERVAL_SEC);
   const [showEyeRestModal, setShowEyeRestModal] = useState(false);
-  const [lastAnnouncement, setLastAnnouncement] = useState('');
+  const [showVoiceChangerModal, setShowVoiceChangerModal] = useState(false);
 
-  // Sync HTML classes & localStorage for Dark Mode
+  // Clean up any legacy blind-mode class/storage permanently
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.remove('blind-mode');
+    }
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage?.removeItem('madrasat_blind_mode');
+      } catch (_) {}
+    }
+  }, []);
+
+  // Sync HTML class & localStorage for Dark Mode
   useEffect(() => {
     if (typeof document === 'undefined') return;
     document.documentElement.classList.toggle('dark', darkMode);
     window.localStorage?.setItem(DARK_KEY, darkMode ? '1' : '0');
   }, [darkMode]);
-
-  // Sync HTML classes & localStorage for Blind / Low-Vision Mode (وضع الكفيف)
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    document.documentElement.classList.toggle('blind-mode', blindMode);
-    window.localStorage?.setItem(BLIND_KEY, blindMode ? '1' : '0');
-  }, [blindMode]);
-
-  // Global tap / focus narrator when Blind Mode is active
-  const blindRef = useRef(blindMode);
-  blindRef.current = blindMode;
-
-  const speakLabel = useCallback((text, force = false) => {
-    const clean = String(text || '').replace(/\s+/g, ' ').trim();
-    if (!clean) return;
-    if (force || blindRef.current) {
-      setLastAnnouncement(clean);
-      voiceGuide.unlockAudio();
-      voiceGuide.speakText(clean, { lang: 'ar-SA' });
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!blindMode || typeof document === 'undefined') return;
-
-    const extractLabel = (el) => {
-      if (!el) return '';
-      const target = el.closest('button, [role="button"], a, input, select, [data-speak]');
-      if (!target) return '';
-      return (
-        target.getAttribute('data-speak') ||
-        target.getAttribute('aria-label') ||
-        target.getAttribute('title') ||
-        target.innerText ||
-        ''
-      )
-        .replace(/\s+/g, ' ')
-        .trim()
-        .slice(0, 140);
-    };
-
-    const handleClickCapture = (ev) => {
-      const label = extractLabel(ev.target);
-      if (label) {
-        setLastAnnouncement(label);
-        voiceGuide.unlockAudio();
-        voiceGuide.speakText(label, { lang: 'ar-SA' });
-      }
-    };
-
-    document.addEventListener('click', handleClickCapture, true);
-    return () => document.removeEventListener('click', handleClickCapture, true);
-  }, [blindMode]);
 
   // Sync Eye-Rest Timer preference & countdown
   useEffect(() => {
@@ -122,19 +75,6 @@ export function AccessibilityProvider({ children }) {
     setDarkMode((d) => !d);
   }, []);
 
-  const toggleBlindMode = useCallback(() => {
-    voiceGuide.playSfx('tap');
-    setBlindMode((prev) => {
-      const next = !prev;
-      const msg = next
-        ? 'تم تفعيل وضع الكفيف وضعاف البصر. سيتم قراءة كل زر تضغط عليه بصوت واضح.'
-        : 'تم إيقاف وضع الكفيف.';
-      setLastAnnouncement(msg);
-      voiceGuide.speakText(msg, { lang: 'ar-SA' });
-      return next;
-    });
-  }, []);
-
   const toggleEyeRest = useCallback(() => {
     voiceGuide.playSfx('tap');
     setEyeRestEnabled((prev) => !prev);
@@ -144,7 +84,7 @@ export function AccessibilityProvider({ children }) {
     setShowEyeRestModal(true);
     voiceGuide.speakText(
       'حان وقت راحة العين! انظر إلى شيء بعيد لمدة عشرين ثانية لترتاح عيناك!',
-      { lang: 'ar-SA' }
+      { lang: 'ar-SA', userInitiated: true }
     );
   }, []);
 
@@ -154,15 +94,22 @@ export function AccessibilityProvider({ children }) {
     setEyeRestSecondsLeft(EYE_REST_INTERVAL_SEC);
   }, []);
 
+  const openVoiceChanger = useCallback(() => {
+    voiceGuide.playSfx('tap');
+    setShowVoiceChangerModal(true);
+  }, []);
+
+  const closeVoiceChanger = useCallback(() => {
+    voiceGuide.playSfx('tap');
+    setShowVoiceChangerModal(false);
+  }, []);
+
   return (
     <AccessibilityContext.Provider
       value={{
         darkMode,
         setDarkMode,
         toggleDarkMode,
-        blindMode,
-        setBlindMode,
-        toggleBlindMode,
         eyeRestEnabled,
         setEyeRestEnabled,
         toggleEyeRest,
@@ -170,8 +117,9 @@ export function AccessibilityProvider({ children }) {
         showEyeRestModal,
         triggerEyeRestNow,
         dismissEyeRest,
-        lastAnnouncement,
-        speakLabel,
+        showVoiceChangerModal,
+        openVoiceChanger,
+        closeVoiceChanger,
       }}
     >
       {children}
@@ -184,17 +132,16 @@ export function useAccessibility() {
   if (!ctx) {
     return {
       darkMode: false,
-      blindMode: false,
       eyeRestEnabled: false,
       eyeRestSecondsLeft: EYE_REST_INTERVAL_SEC,
       showEyeRestModal: false,
-      lastAnnouncement: '',
+      showVoiceChangerModal: false,
       toggleDarkMode: () => {},
-      toggleBlindMode: () => {},
       toggleEyeRest: () => {},
       triggerEyeRestNow: () => {},
       dismissEyeRest: () => {},
-      speakLabel: () => {},
+      openVoiceChanger: () => {},
+      closeVoiceChanger: () => {},
     };
   }
   return ctx;

@@ -218,7 +218,7 @@ export default function SubjectPathMap({
               return (
                 <section
                   key={unit.id}
-                  className={`blind-card rounded-[2rem] bg-white p-5 shadow-card ring-2 dark:bg-slate-800 ${
+                  className={`rounded-[2rem] bg-white p-5 shadow-card ring-2 dark:bg-slate-800 ${
                     isThisMonth
                       ? 'ring-amber-400 shadow-[0_0_24px_rgba(245,158,11,0.22)]'
                       : 'ring-slate-200/80 dark:ring-slate-700'

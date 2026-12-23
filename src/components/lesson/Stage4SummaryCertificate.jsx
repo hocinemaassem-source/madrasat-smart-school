@@ -216,7 +216,7 @@ export default function Stage4SummaryCertificate({
       <motion.div
         initial={{ scale: 0.94, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="blind-card rounded-3xl bg-gradient-to-b from-amber-50 to-white p-6 text-center shadow-card ring-2 ring-amber-300 dark:from-slate-800 dark:to-slate-800 dark:ring-amber-500/60"
+        className="rounded-3xl bg-gradient-to-b from-amber-50 to-white p-6 text-center shadow-card ring-2 ring-amber-300 dark:from-slate-800 dark:to-slate-800 dark:ring-amber-500/60"
       >
         <img
           src={ART_ASSETS.teacherCheering}
@@ -252,7 +252,7 @@ export default function Stage4SummaryCertificate({
       </motion.div>
 
       {/* Concise Memorization Summary Card (خلاصة الدرس للحفظ) */}
-      <div className="blind-card rounded-3xl bg-white p-5 shadow-card ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+      <div className="rounded-3xl bg-white p-5 shadow-card ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
         <h3 className="mb-3 flex items-center gap-2 font-display text-base font-black text-blue-800 dark:text-blue-300">
           <span>📝</span>
           <span>خلاصة الدرس للحفظ السريع</span>
@@ -276,7 +276,7 @@ export default function Stage4SummaryCertificate({
       {earnedCertificate ? (
         <div
           data-testid="certificate-card"
-          className="blind-card rounded-3xl bg-white p-5 shadow-card ring-2 ring-amber-400 dark:bg-slate-800"
+          className="rounded-3xl bg-white p-5 shadow-card ring-2 ring-amber-400 dark:bg-slate-800"
         >
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">

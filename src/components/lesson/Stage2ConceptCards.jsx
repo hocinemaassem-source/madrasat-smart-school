@@ -145,7 +145,7 @@ export default function Stage2ConceptCards({ lesson, building, onCompleteStage }
               if (info.offset.x > 65) handleNextCard();
               else if (info.offset.x < -65) handlePrevCard();
             }}
-            className="blind-card overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
+            className="overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
           >
             {/* Card Accent Header */}
             <div className={`bg-gradient-to-l ${currentCard.accent} p-5 text-white`}>
@@ -249,7 +249,7 @@ export default function Stage2ConceptCards({ lesson, building, onCompleteStage }
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           data-testid="stage2-quick-check"
-          className="blind-card rounded-3xl bg-white p-5 shadow-card ring-2 ring-amber-300 dark:bg-slate-800 dark:ring-amber-500/70"
+          className="rounded-3xl bg-white p-5 shadow-card ring-2 ring-amber-300 dark:bg-slate-800 dark:ring-amber-500/70"
         >
           <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3.5 py-1 text-xs font-black text-amber-900 dark:bg-amber-900/50 dark:text-amber-200">
             <Sparkles className="h-4 w-4" />

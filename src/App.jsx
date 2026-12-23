@@ -28,6 +28,7 @@ import {
   useAccessibility,
 } from './components/accessibility/AccessibilityContext';
 import EyeRestModal from './components/accessibility/EyeRestModal';
+import VoiceChangerModal from './components/accessibility/VoiceChangerModal';
 
 import StickerAlbumModal from './components/StickerAlbumModal';
 import PdfBookViewer from './components/PdfBookViewer';
@@ -37,7 +38,7 @@ import ForceUpdateLockScreen from './components/ForceUpdateLockScreen';
 /**
  * مدرسة الإخوة : آدم وعبد الرحمان — Offline-First Gamified 4-Stage School World
  * Navigation Stack & Android Hardware Back Button hierarchy:
- * Remote Force Update Lock (unbypassable) → Modal (EyeRest / ExitPin / PDF / Sticker Album)
+ * Remote Force Update Lock (unbypassable) → Modal (VoiceChanger / EyeRest / ExitPin / PDF / Sticker Album)
  * → 4-Stage Lesson → Subject Path Map / Voice Coach / Smart Review / PDF Library
  * → G3 Courtyard → Grades Hub → Profile Select
  */
@@ -51,7 +52,12 @@ function SchoolAppShell() {
   const [dueReviewCount, setDueReviewCount] = useState(0);
   const [muted, setMuted] = useState(false);
 
-  const { showEyeRestModal, dismissEyeRest, blindMode, lastAnnouncement } = useAccessibility();
+  const {
+    showEyeRestModal,
+    dismissEyeRest,
+    showVoiceChangerModal,
+    closeVoiceChanger,
+  } = useAccessibility();
 
   // Remote App Control / Force Update Lock State (hydrates synchronously from localStorage)
   const [remoteLock, setRemoteLock] = useState(() => getPersistedLockState());
@@ -75,6 +81,7 @@ function SchoolAppShell() {
     pdfModal,
     showExitPinModal,
     showEyeRestModal,
+    showVoiceChangerModal,
     previousScreenBeforeParent,
     remoteLocked: remoteLock.locked,
   };
@@ -175,6 +182,10 @@ function SchoolAppShell() {
       const cur = navRef.current;
       if (cur.remoteLocked) return;
       voiceGuide.stop();
+      if (cur.showVoiceChangerModal) {
+        closeVoiceChanger();
+        return;
+      }
       if (cur.showEyeRestModal) {
         dismissEyeRest();
         return;
@@ -338,18 +349,6 @@ function SchoolAppShell() {
 
   return (
     <div dir="rtl" className="min-h-dvh bg-[#F8FAFC] dark:bg-[#0F172A]">
-      {/* Live Spoken Feedback Banner when Blind / Low-Vision Mode is Active */}
-      {blindMode && (
-        <div
-          role="status"
-          aria-live="polite"
-          data-testid="blind-mode-banner"
-          className="sticky top-0 z-[60] border-b-2 border-yellow-400 bg-black px-4 py-2 text-center text-sm font-black text-yellow-300"
-        >
-          🔊 وضع الكفيف مُفعّل {lastAnnouncement ? `• ${lastAnnouncement}` : '• اضغط على أي زر لسماع اسمه'}
-        </div>
-      )}
-
       {screen === 'profiles' && (
         <ProfileSelectionScreen
           profiles={profiles}
@@ -506,6 +505,13 @@ function SchoolAppShell() {
           onClose={() => setPdfModal(null)}
         />
       )}
+
+      {/* Quick-Access Voice Changer & Pitch Control Modal */}
+      <AnimatePresence>
+        {showVoiceChangerModal && (
+          <VoiceChangerModal onClose={closeVoiceChanger} />
+        )}
+      </AnimatePresence>
 
       {/* 20-Minute Gentle Eye-Rest Reminder Modal */}
       {showEyeRestModal && <EyeRestModal onFinish={dismissEyeRest} />}

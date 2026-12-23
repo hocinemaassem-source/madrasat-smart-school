@@ -51,7 +51,7 @@ export default function ParentAnalyticsDashboard({
     <div className="space-y-5">
       {/* Top 4 KPI Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="blind-card rounded-3xl bg-white p-4 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+        <div className="rounded-3xl bg-white p-4 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
           <Award className="mx-auto h-6 w-6 text-blue-600 dark:text-blue-400" />
           <div className="mt-1.5 font-display text-2xl font-black text-slate-900 dark:text-white">
             {overallAverage}%
@@ -61,7 +61,7 @@ export default function ParentAnalyticsDashboard({
           </div>
         </div>
 
-        <div className="blind-card rounded-3xl bg-white p-4 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+        <div className="rounded-3xl bg-white p-4 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
           <Clock className="mx-auto h-6 w-6 text-teal-600 dark:text-teal-400" />
           <div className="mt-1.5 font-display text-2xl font-black text-slate-900 dark:text-white">
             {totalMinutes} د
@@ -71,7 +71,7 @@ export default function ParentAnalyticsDashboard({
           </div>
         </div>
 
-        <div className="blind-card rounded-3xl bg-white p-4 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+        <div className="rounded-3xl bg-white p-4 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
           <Star className="mx-auto h-6 w-6 fill-amber-400 text-amber-500" />
           <div className="mt-1.5 font-display text-2xl font-black text-slate-900 dark:text-white">
             {profile?.stars || 0}
@@ -81,7 +81,7 @@ export default function ParentAnalyticsDashboard({
           </div>
         </div>
 
-        <div className="blind-card rounded-3xl bg-white p-4 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+        <div className="rounded-3xl bg-white p-4 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
           <CheckCircle2 className="mx-auto h-6 w-6 text-emerald-600 dark:text-emerald-400" />
           <div className="mt-1.5 font-display text-2xl font-black text-slate-900 dark:text-white">
             {completedCount}
@@ -95,7 +95,7 @@ export default function ParentAnalyticsDashboard({
       {/* Pure CSS / SVG Lightweight Weekly Study Time Bar Chart */}
       <section
         data-testid="weekly-study-chart"
-        className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
+        className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
       >
         <div className="mb-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -145,7 +145,7 @@ export default function ParentAnalyticsDashboard({
       </section>
 
       {/* Per-Subject Mastery Bars (All 8 Subjects) */}
-      <section className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+      <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
         <h2 className="mb-4 font-display text-base font-black text-slate-900 dark:text-white">
           📊 إتقان المواد الثمانية — {profile?.name}
         </h2>
@@ -173,7 +173,7 @@ export default function ParentAnalyticsDashboard({
       </section>
 
       {/* Weak-Topic Alerts (mistakes_log + Smart Review Queue) */}
-      <section className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-amber-200 dark:bg-slate-800 dark:ring-amber-900/70">
+      <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-amber-200 dark:bg-slate-800 dark:ring-amber-900/70">
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-amber-500" />

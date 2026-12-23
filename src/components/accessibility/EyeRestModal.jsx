@@ -25,7 +25,7 @@ export default function EyeRestModal({ onFinish }) {
       <motion.div
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="blind-card w-full max-w-md rounded-[2rem] bg-white p-6 text-center shadow-2xl ring-4 ring-emerald-300 dark:bg-slate-800 dark:text-slate-100"
+        className="w-full max-w-md rounded-[2rem] bg-white p-6 text-center shadow-2xl ring-4 ring-emerald-300 dark:bg-slate-800 dark:text-slate-100"
       >
         <div className="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">
           <Eye className="h-10 w-10" />

@@ -318,7 +318,7 @@ export default function Stage3TieredQuiz({
           key={`${activeTier}-${currentQ.id}`}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="blind-card rounded-3xl bg-white p-5 shadow-card ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
+          className="rounded-3xl bg-white p-5 shadow-card ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
         >
           <div className="mb-3 flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-3 py-1 text-xs font-black text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">

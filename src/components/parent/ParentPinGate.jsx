@@ -86,7 +86,7 @@ export default function ParentPinGate({ onUnlocked, onBack }) {
       data-testid="parent-pin-gate"
       className="flex min-h-dvh items-center justify-center bg-[#F8FAFC] p-4 dark:bg-[#0F172A]"
     >
-      <div className="blind-card w-full max-w-sm rounded-[2rem] bg-white p-6 text-center shadow-2xl ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+      <div className="w-full max-w-sm rounded-[2rem] bg-white p-6 text-center shadow-2xl ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
         <div className="mb-3 flex items-center justify-between">
           <button
             type="button"

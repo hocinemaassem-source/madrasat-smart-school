@@ -74,20 +74,16 @@ export default function Stage1AudioSync({ lesson, building, onCompleteStage }) {
     };
   }, [lesson?.id, lesson?.audioFile]);
 
-  // Apply chosen speed + Parent Portal voice profile to HTMLAudioElement
+  // Apply chosen speed + live Voice Changer pitch & speed to HTMLAudioElement
   useEffect(() => {
-    const audioEl = audioRef.current;
-    if (!audioEl) return;
-    const prof = voiceGuide.getVoiceProfile();
-    const preserve = Boolean(prof.preservesPitch);
-    try {
-      audioEl.preservesPitch = preserve;
-      audioEl.mozPreservesPitch = preserve;
-      audioEl.webkitPreservesPitch = preserve;
-    } catch (_) {}
-    audioEl.playbackRate = Number(
-      Math.min(1.5, Math.max(0.7, speed * (prof.mp3PitchRate || 1.0))).toFixed(3)
-    );
+    const apply = () => {
+      const audioEl = audioRef.current;
+      if (!audioEl) return;
+      voiceGuide._applyVoiceProfileToAudioElement(audioEl, speed);
+    };
+    apply();
+    const unsub = voiceGuide.subscribe(() => apply());
+    return unsub;
   }, [speed, isPlaying]);
 
   // Synchronize highlighted segment from currentTime & duration
@@ -241,7 +237,7 @@ export default function Stage1AudioSync({ lesson, building, onCompleteStage }) {
       />
 
       {/* Teacher Audio Player Header Card */}
-      <div className="blind-card rounded-3xl bg-white p-5 shadow-card ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+      <div className="rounded-3xl bg-white p-5 shadow-card ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
         <div className="flex items-center gap-3">
           <img
             src={ART_ASSETS.teacherExplaining}
@@ -349,7 +345,7 @@ export default function Stage1AudioSync({ lesson, building, onCompleteStage }) {
       </div>
 
       {/* Synchronized Highlighted Lesson Script */}
-      <div className="blind-card rounded-3xl bg-white p-5 shadow-card ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+      <div className="rounded-3xl bg-white p-5 shadow-card ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
         <div className="mb-3 flex items-center justify-between">
           <h3 className="text-sm font-black text-slate-800 dark:text-slate-100">
             📖 النص المتزامن مع الصوت (اضغط على أي جملة للاستماع لها):

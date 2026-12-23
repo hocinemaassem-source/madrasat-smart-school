@@ -103,7 +103,7 @@ export default function SmartReviewBagScreen({ profile, onReviewUpdated }) {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="blind-card rounded-3xl bg-white p-5 shadow-card ring-2 ring-violet-400 dark:bg-slate-800"
+            className="rounded-3xl bg-white p-5 shadow-card ring-2 ring-violet-400 dark:bg-slate-800"
           >
             <div className="mb-2 flex items-center justify-between gap-2">
               <span className="rounded-full bg-violet-100 px-3 py-1 text-xs font-black text-violet-800 dark:bg-violet-900/60 dark:text-violet-200">
@@ -251,7 +251,7 @@ export default function SmartReviewBagScreen({ profile, onReviewUpdated }) {
             جاري تحميل حقيبة المراجعة...
           </div>
         ) : items.length === 0 ? (
-          <div className="blind-card rounded-3xl bg-white p-8 text-center shadow-card ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+          <div className="rounded-3xl bg-white p-8 text-center shadow-card ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
             <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">
               <Sparkles className="h-8 w-8" />
             </div>
@@ -267,7 +267,7 @@ export default function SmartReviewBagScreen({ profile, onReviewUpdated }) {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="blind-card flex items-center justify-between gap-3 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
+                className="flex items-center justify-between gap-3 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">

@@ -113,7 +113,7 @@ export default function WritingEvaluator({ profile }) {
 
   return (
     <div data-testid="writing-evaluator" className="space-y-5">
-      <section className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+      <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
         <div className="mb-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <PenTool className="h-5 w-5 text-blue-600 dark:text-blue-400" />
@@ -223,7 +223,7 @@ export default function WritingEvaluator({ profile }) {
 
       {/* Previous Evaluations History */}
       {savedHistory.length > 0 && (
-        <section className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
           <h3 className="mb-3 font-display text-sm font-black text-slate-900 dark:text-white">
             سجل تقييمات التعبير السابقة ({savedHistory.length})
           </h3>

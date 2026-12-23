@@ -111,7 +111,7 @@ export default function ProfileSelectionScreen({
             alt="المعلّم الافتراضي"
             className="h-24 w-24 animate-float-slow object-contain drop-shadow-xl sm:h-28 sm:w-28"
           />
-          <div className="blind-card rounded-3xl bg-white/95 px-5 py-3 text-right shadow-card ring-2 ring-blue-200 dark:bg-slate-800 dark:ring-slate-700">
+          <div className="rounded-3xl bg-white/95 px-5 py-3 text-right shadow-card ring-2 ring-blue-200 dark:bg-slate-800 dark:ring-slate-700">
             <p className="text-sm font-extrabold text-blue-800 dark:text-blue-300 sm:text-base">
               أهلاً بأبطال الجزائر! 🌟
             </p>

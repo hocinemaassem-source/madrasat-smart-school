@@ -38,35 +38,6 @@
   min-height: 52px;
 }
 
-/* Blind / Low-Vision Mode (وضع الكفيف): high-contrast large tactile blocks & focus halos */
-html.blind-mode,
-html.blind-mode body {
-  background-color: #000000 !important;
-  color: #fffde7 !important;
-  font-size: 112%;
-}
-
-html.blind-mode button,
-html.blind-mode [role='button'],
-html.blind-mode input,
-html.blind-mode select {
-  min-height: 60px !important;
-  border-width: 3px !important;
-  border-color: #facc15 !important;
-}
-
-html.blind-mode button:focus-visible,
-html.blind-mode button:active {
-  outline: 4px solid #facc15 !important;
-  outline-offset: 2px;
-}
-
-html.blind-mode .blind-card {
-  background-color: #111827 !important;
-  color: #ffffff !important;
-  border: 3px solid #facc15 !important;
-}
-
 .glossy-sign {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.92) 100%);
   box-shadow:

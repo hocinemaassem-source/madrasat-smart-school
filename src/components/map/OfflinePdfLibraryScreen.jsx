@@ -158,7 +158,7 @@ export default function OfflinePdfLibraryScreen({ onOpenPdf }) {
                 voiceGuide.playSfx('tap');
                 onOpenPdf(book, 1);
               }}
-              className="blind-card group flex items-center gap-3.5 rounded-3xl bg-white p-4 text-right shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:ring-blue-400 active:scale-98 dark:bg-slate-800 dark:ring-slate-700"
+              className="group flex items-center gap-3.5 rounded-3xl bg-white p-4 text-right shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:ring-blue-400 active:scale-98 dark:bg-slate-800 dark:ring-slate-700"
             >
               <div
                 className={`flex h-16 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b ${book.color} text-3xl text-white shadow-md`}

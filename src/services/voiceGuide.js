@@ -14,23 +14,25 @@ import { db } from './db';
 const NativeTts = registerPlugin('NativeTts');
 
 export const VOICE_STORAGE_KEY = 'madrasat_voice_profile';
+export const VOICE_PITCH_STORAGE_KEY = 'madrasat_voice_pitch';
+export const VOICE_SPEED_STORAGE_KEY = 'madrasat_voice_speed';
 
 export const VOICE_PROFILES = [
   {
-    id: 'cartoon',
-    label: 'رسوم كرتونية',
-    subtitle: 'صوت مرح وحيوي يحبه الأطفال',
-    emoji: '🎬',
-    ttsPitch: 1.72,
-    ttsRateMult: 1.12,
-    mp3PitchRate: 1.26,
-    preservesPitch: false,
+    id: 'woman',
+    label: 'معلمة دافئة',
+    subtitle: 'صوت معلمة واضح وهادئ للشرح',
+    emoji: '👩‍🏫',
+    ttsPitch: 1.05,
+    ttsRateMult: 0.98,
+    mp3PitchRate: 1.0,
+    preservesPitch: true,
     preferFemale: true,
-    previewText: 'مرحباً يا بطل! أنا صوت الرسوم الكرتونية المرح، هيا نتعلّم ونلعب معاً!',
+    previewText: 'السلام عليكم يا بطل! أنا معلّمتك، سأشرح لك الدرس بصوت واضح وهادئ.',
   },
   {
     id: 'child',
-    label: 'طفل',
+    label: 'صوت طفل',
     subtitle: 'صوت طفل ودود وقريب من التلميذ',
     emoji: '🧒',
     ttsPitch: 1.42,
@@ -38,24 +40,60 @@ export const VOICE_PROFILES = [
     mp3PitchRate: 1.14,
     preservesPitch: false,
     preferFemale: true,
-    previewText: 'أهلاً يا صديقي! أنا صديقك في مدرسة عبد الرحمان، هيا نقرأ درس اليوم معاً!',
+    previewText: 'أهلاً يا صديقي! أنا صديقك في مدرسة الإخوة، هيا نقرأ درس اليوم معاً!',
   },
   {
-    id: 'woman',
-    label: 'امرأة',
-    subtitle: 'صوت معلمة دافئ وواضح للشرح',
-    emoji: '👩‍🏫',
-    ttsPitch: 1.08,
-    ttsRateMult: 0.96,
-    mp3PitchRate: 1.0,
-    preservesPitch: true,
+    id: 'cartoon',
+    label: 'رسوم كرتونية',
+    subtitle: 'صوت مرح وحيوي يحبه الأطفال',
+    emoji: '🎬',
+    ttsPitch: 1.75,
+    ttsRateMult: 1.12,
+    mp3PitchRate: 1.28,
+    preservesPitch: false,
     preferFemale: true,
-    previewText: 'السلام عليكم يا بطل! أنا معلّمتك، سأشرح لك الدرس بصوت واضح وهادئ.',
+    previewText: 'مرحباً يا بطل! أنا صوت الرسوم الكرتونية المرح، هيا نتعلّم ونلعب معاً!',
+  },
+  {
+    id: 'deep',
+    label: 'أستاذ (صوت عميق)',
+    subtitle: 'نبرة عميقة وواضحة ومطمئنة',
+    emoji: '👨‍🏫',
+    ttsPitch: 0.74,
+    ttsRateMult: 0.94,
+    mp3PitchRate: 0.86,
+    preservesPitch: false,
+    preferFemale: false,
+    previewText: 'مرحباً أيها التلميذ النجيب! استمع جيداً لشرح اليوم وستتفوّق بإذن الله!',
+  },
+  {
+    id: 'robot',
+    label: 'روبوت ذكي',
+    subtitle: 'صوت آلي ممتع للتشويق واللعب',
+    emoji: '🤖',
+    ttsPitch: 1.2,
+    ttsRateMult: 1.08,
+    mp3PitchRate: 1.1,
+    preservesPitch: false,
+    preferFemale: false,
+    previewText: 'أهلاً بك يا بطل! أنا الروبوت الذكي في مدرسة الإخوة، جاهز للمغامرة!',
   },
 ];
 
 export function getVoiceProfileById(id) {
-  return VOICE_PROFILES.find((v) => v.id === id) || VOICE_PROFILES[2]; // default 'woman'
+  return VOICE_PROFILES.find((v) => v.id === id) || VOICE_PROFILES[0]; // default 'woman'
+}
+
+function clampPitch(val) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return 1.05;
+  return Number(Math.min(1.9, Math.max(0.6, n)).toFixed(2));
+}
+
+function clampSpeed(val) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return 1.0;
+  return Number(Math.min(1.35, Math.max(0.75, n)).toFixed(2));
 }
 
 class VoiceGuideEngine {
@@ -68,6 +106,9 @@ class VoiceGuideEngine {
     this.audioCtx = null;
     this.listeners = new Set();
     this.voiceProfileId = this._readSyncVoiceProfile();
+    const initialProf = getVoiceProfileById(this.voiceProfileId);
+    this.voicePitch = this._readSyncNumber(VOICE_PITCH_STORAGE_KEY, initialProf.ttsPitch, clampPitch);
+    this.voiceSpeed = this._readSyncNumber(VOICE_SPEED_STORAGE_KEY, initialProf.ttsRateMult, clampSpeed);
   }
 
   _readSyncVoiceProfile() {
@@ -77,17 +118,40 @@ class VoiceGuideEngine {
     return 'woman';
   }
 
+  _readSyncNumber(key, fallback, clampFn) {
+    if (typeof window === 'undefined') return clampFn(fallback);
+    const raw = window.localStorage?.getItem(key);
+    if (raw === null || raw === '') return clampFn(fallback);
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) ? clampFn(parsed) : clampFn(fallback);
+  }
+
   async loadSavedVoiceProfile() {
     try {
-      const fromDb = await db.getSetting('voice_profile', null);
+      const [fromDb, dbPitch, dbSpeed] = await Promise.all([
+        db.getSetting('voice_profile', null),
+        db.getSetting('voice_pitch', null),
+        db.getSetting('voice_speed', null),
+      ]);
       if (fromDb && VOICE_PROFILES.some((v) => v.id === fromDb)) {
         this.voiceProfileId = fromDb;
         if (typeof window !== 'undefined') {
           window.localStorage?.setItem(VOICE_STORAGE_KEY, fromDb);
         }
-        this.emit();
-        return fromDb;
       }
+      if (dbPitch !== null && dbPitch !== '') {
+        this.voicePitch = clampPitch(dbPitch);
+        if (typeof window !== 'undefined') {
+          window.localStorage?.setItem(VOICE_PITCH_STORAGE_KEY, String(this.voicePitch));
+        }
+      }
+      if (dbSpeed !== null && dbSpeed !== '') {
+        this.voiceSpeed = clampSpeed(dbSpeed);
+        if (typeof window !== 'undefined') {
+          window.localStorage?.setItem(VOICE_SPEED_STORAGE_KEY, String(this.voiceSpeed));
+        }
+      }
+      this.emit();
     } catch (_) {}
     return this.voiceProfileId;
   }
@@ -100,20 +164,71 @@ class VoiceGuideEngine {
     return getVoiceProfileById(this.voiceProfileId);
   }
 
+  getVoicePitch() {
+    return this.voicePitch;
+  }
+
+  getVoiceSpeed() {
+    return this.voiceSpeed;
+  }
+
   async setVoiceProfile(profileId) {
-    const valid = getVoiceProfileById(profileId).id;
-    this.voiceProfileId = valid;
+    const prof = getVoiceProfileById(profileId);
+    this.voiceProfileId = prof.id;
+    this.voicePitch = clampPitch(prof.ttsPitch);
+    this.voiceSpeed = clampSpeed(prof.ttsRateMult);
+
     if (typeof window !== 'undefined') {
-      window.localStorage?.setItem(VOICE_STORAGE_KEY, valid);
+      window.localStorage?.setItem(VOICE_STORAGE_KEY, prof.id);
+      window.localStorage?.setItem(VOICE_PITCH_STORAGE_KEY, String(this.voicePitch));
+      window.localStorage?.setItem(VOICE_SPEED_STORAGE_KEY, String(this.voiceSpeed));
     }
     if (this.audio) {
       this._applyVoiceProfileToAudioElement(this.audio, this.rate);
     }
     this.emit();
     try {
-      await db.setSetting('voice_profile', valid);
+      await Promise.all([
+        db.setSetting('voice_profile', prof.id),
+        db.setSetting('voice_pitch', String(this.voicePitch)),
+        db.setSetting('voice_speed', String(this.voiceSpeed)),
+      ]);
     } catch (_) {}
-    return valid;
+    return prof.id;
+  }
+
+  async setVoicePitch(pitch) {
+    this.voicePitch = clampPitch(pitch);
+    if (typeof window !== 'undefined') {
+      window.localStorage?.setItem(VOICE_PITCH_STORAGE_KEY, String(this.voicePitch));
+    }
+    if (this.audio) {
+      this._applyVoiceProfileToAudioElement(this.audio, this.rate);
+    }
+    this.emit();
+    try {
+      await db.setSetting('voice_pitch', String(this.voicePitch));
+    } catch (_) {}
+    return this.voicePitch;
+  }
+
+  async setVoiceSpeed(speed) {
+    this.voiceSpeed = clampSpeed(speed);
+    if (typeof window !== 'undefined') {
+      window.localStorage?.setItem(VOICE_SPEED_STORAGE_KEY, String(this.voiceSpeed));
+    }
+    if (this.audio) {
+      this._applyVoiceProfileToAudioElement(this.audio, this.rate);
+    }
+    this.emit();
+    try {
+      await db.setSetting('voice_speed', String(this.voiceSpeed));
+    } catch (_) {}
+    return this.voiceSpeed;
+  }
+
+  async resetVoiceDefaults() {
+    return this.setVoiceProfile('woman');
   }
 
   subscribe(fn) {
@@ -127,6 +242,8 @@ class VoiceGuideEngine {
       rate: this.rate,
       muted: this.muted,
       voiceProfileId: this.voiceProfileId,
+      voicePitch: this.voicePitch,
+      voiceSpeed: this.voiceSpeed,
       lastError: this.lastError,
     };
     this.listeners.forEach((fn) => fn(state));
@@ -199,28 +316,36 @@ class VoiceGuideEngine {
   }
 
   /**
-   * Apply selected voice profile pitch & speed to HTML5 Audio element for pre-recorded MP3s.
-   * When preservesPitch is false ('child' or 'cartoon'), playbackRate smoothly shifts
-   * pitch upward with zero external libraries across Chrome and Android WebView.
+   * Apply active voice changer preset + custom pitch & speed sliders to HTML5 Audio element for MP3s.
+   * Shifting pitch away from 1.0 disables preservesPitch so the MP3 tone genuinely becomes deeper or higher!
    */
   _applyVoiceProfileToAudioElement(audio, baseRate, overrideProfileId = null) {
     const prof = overrideProfileId ? getVoiceProfileById(overrideProfileId) : this.getVoiceProfile();
-    const preserve = Boolean(prof.preservesPitch);
+    const activePitch = overrideProfileId ? prof.ttsPitch : this.voicePitch;
+    const activeSpeed = overrideProfileId ? prof.ttsRateMult : this.voiceSpeed;
+
+    // Map pitch slider (0.60..1.90) cleanly onto audible MP3 pitch/rate ratio (0.78..1.38)
+    const pitchDeviation = activePitch - 1.05;
+    const pitchRatio = 1.0 + pitchDeviation * 0.36;
+    const preserve = Math.abs(pitchDeviation) < 0.04 && Boolean(prof.preservesPitch);
+
     try {
       audio.preservesPitch = preserve;
       audio.mozPreservesPitch = preserve;
       audio.webkitPreservesPitch = preserve;
     } catch (_) {}
 
-    const combinedRate = Number(Math.min(1.45, Math.max(0.68, baseRate * prof.mp3PitchRate)).toFixed(3));
+    const combinedRate = Number(
+      Math.min(1.5, Math.max(0.68, baseRate * (preserve ? activeSpeed : pitchRatio * (0.5 + 0.5 * activeSpeed)))).toFixed(3)
+    );
     audio.playbackRate = combinedRate;
     return combinedRate;
   }
 
   /**
-   * Preview a voice profile immediately inside بوابة الولي ("تجربة الصوت").
-   * On Capacitor Android WebView (where speechSynthesis is often silent), plays the bundled
-   * local Arabic MP3 with the chosen voice pitch/speed transformation first!
+   * Preview the current voice preset + exact custom pitch & speed immediately ("تجربة الصوت").
+   * Uses Native Android TTS on Android (so the custom pitch & speed sliders are heard crystal-clear)
+   * with automatic local MP3 fallback if TTS voices are absent.
    */
   async previewVoice(profileId = null) {
     this.unlockAudio();
@@ -231,50 +356,20 @@ class VoiceGuideEngine {
     this.stop();
     this.playSfx('tap');
 
-    // On native Android WebView OR whenever bundled MP3 is available, prefer audible local MP3
+    const spoke = await this.speakText(prof.previewText, {
+      lang: 'ar-SA',
+      rate: 1.0,
+      userInitiated: true,
+      fallbackAudioFile: './audio/arabic/u1-l1.mp3',
+      onEnd: () => {
+        this.muted = wasMuted;
+      },
+    });
+    if (spoke) {
+      return { ok: true, mode: Capacitor.isNativePlatform() ? 'native_tts' : 'web', profileId: targetId };
+    }
+
     const url = await resolvePackAssetUrl('./audio/arabic/u1-l1.mp3', 'g3');
-    if (Capacitor.isNativePlatform() && url) {
-      const res = await this._playHtmlAudio(
-        url,
-        1.0,
-        () => {
-          this.muted = wasMuted;
-        },
-        targetId,
-        './audio/arabic/u1-l1.mp3'
-      );
-      if (res.ok) {
-        const currentAudio = this.audio;
-        setTimeout(() => {
-          if (this.audio === currentAudio) this.stop();
-          this.muted = wasMuted;
-        }, 4500);
-        return { ok: true, mode: 'mp3', profileId: targetId };
-      }
-    }
-
-    // On desktop/web with Arabic TTS voices, speak the custom Arabic preview sentence
-    const hasArabicTts =
-      !Capacitor.isNativePlatform() &&
-      typeof window !== 'undefined' &&
-      'speechSynthesis' in window &&
-      (window.speechSynthesis.getVoices() || []).some((v) =>
-        v.lang?.toLowerCase().startsWith('ar')
-      );
-
-    if (hasArabicTts) {
-      this.speakText(prof.previewText, {
-        lang: 'ar-SA',
-        rate: 1.0,
-        overrideProfileId: targetId,
-        onEnd: () => {
-          this.muted = wasMuted;
-        },
-      });
-      return { ok: true, mode: 'tts', profileId: targetId };
-    }
-
-    // Fallback to bundled Arabic MP3 with pitch transform on Web without Arabic TTS voices
     if (url) {
       const res = await this._playHtmlAudio(
         url,
@@ -282,7 +377,7 @@ class VoiceGuideEngine {
         () => {
           this.muted = wasMuted;
         },
-        targetId,
+        null,
         './audio/arabic/u1-l1.mp3'
       );
       if (res.ok) {
@@ -519,7 +614,9 @@ class VoiceGuideEngine {
 
     const prof = overrideProfileId ? getVoiceProfileById(overrideProfileId) : this.getVoiceProfile();
     const baseRate = rate ?? this.rate;
-    const effectiveRate = Math.min(1.5, Math.max(0.65, baseRate * prof.ttsRateMult));
+    const activePitch = overrideProfileId ? prof.ttsPitch : this.voicePitch;
+    const activeSpeed = overrideProfileId ? prof.ttsRateMult : this.voiceSpeed;
+    const effectiveRate = Math.min(1.5, Math.max(0.65, baseRate * activeSpeed));
 
     // 1. Native Android Path (Capacitor NativeTtsPlugin -> Android TextToSpeech)
     if (Capacitor.isNativePlatform()) {
@@ -553,7 +650,7 @@ class VoiceGuideEngine {
         const res = await NativeTts.speak({
           text,
           lang,
-          pitch: prof.ttsPitch,
+          pitch: activePitch,
           rate: effectiveRate,
         });
 
@@ -629,7 +726,7 @@ class VoiceGuideEngine {
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = lang;
       utter.rate = effectiveRate;
-      utter.pitch = prof.ttsPitch;
+      utter.pitch = activePitch;
 
       const femaleMatch = langVoices.find((v) =>
         /female|woman|salma|zariyah|amina|hoda|laila|sara|zeina|google/i.test(v.name || '')

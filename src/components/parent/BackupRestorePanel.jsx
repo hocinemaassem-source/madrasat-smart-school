@@ -73,7 +73,7 @@ export default function BackupRestorePanel({ onRestored }) {
   return (
     <section
       data-testid="backup-restore-panel"
-      className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
+      className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
     >
       <div className="mb-2 flex items-center gap-2">
         <HardDrive className="h-5 w-5 text-blue-600 dark:text-blue-400" />

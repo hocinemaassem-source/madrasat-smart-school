@@ -18,10 +18,11 @@ const THREE_DAYS_MS = 3 * ONE_DAY_MS;
 
 const PREF_KEYS = [
   'madrasat_dark_mode',
-  'madrasat_blind_mode',
   'madrasat_eye_rest_enabled',
   'madrasat_parent_pin_v4',
   'madrasat_voice_profile',
+  'madrasat_voice_pitch',
+  'madrasat_voice_speed',
   'madrasat_exit_lock_enabled',
   'madrasat_exit_lock_pin',
 ];

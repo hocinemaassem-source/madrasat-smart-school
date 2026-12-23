@@ -14,13 +14,12 @@ import {
   Shield,
   Sun,
   Trash2,
-  Volume2,
 } from 'lucide-react';
 
 import { db } from '../services/db';
 import { offlineStore } from '../db/offlineStore';
 import { packManager } from '../services/packManager';
-import { voiceGuide, VOICE_PROFILES } from '../services/voiceGuide';
+import { voiceGuide } from '../services/voiceGuide';
 import { exitLock } from '../services/exitLock';
 
 import ParentPinGate, {
@@ -30,6 +29,7 @@ import ParentPinGate, {
 import ParentAnalyticsDashboard from '../components/parent/ParentAnalyticsDashboard';
 import WritingEvaluator from '../components/parent/WritingEvaluator';
 import BackupRestorePanel from '../components/parent/BackupRestorePanel';
+import VoiceChangerPanel from '../components/accessibility/VoiceChangerPanel';
 import { useAccessibility } from '../components/accessibility/AccessibilityContext';
 
 const TABS = [
@@ -44,8 +44,8 @@ const TABS = [
  * - 4-digit PIN gate (default 0000, changeable)
  * - Analytics Dashboard (Average Score, 7-day Study Chart, 8-Subject Mastery, Weak-Topic Alerts)
  * - Writing Expression Evaluator (مصحح التعبير الكتابي /10)
- * - Teacher Voice Selector (رسوم كرتونية / طفل / امرأة + Preview)
- * - Child Exit Lock (PIN + Android Screen Pinning) + Eye-Rest Timer + Dark/Blind Mode
+ * - Voice Changer & Pitch/Speed Controller (5 voices + live Pitch/Speed sliders + Preview)
+ * - Child Exit Lock (PIN + Android Screen Pinning) + Eye-Rest Timer + Dark Mode
  * - One-Tap JSON Backup & Restore + Offline Pack Manager
  */
 export default function ParentPortalScreen({
@@ -64,10 +64,6 @@ export default function ParentPortalScreen({
   const [reviewQueue, setReviewQueue] = useState([]);
   const [weeklyStats, setWeeklyStats] = useState(null);
 
-  // Voice Selector state
-  const [voiceProfileId, setVoiceProfileId] = useState(() => voiceGuide.getVoiceProfileId());
-  const [previewingVoice, setPreviewingVoice] = useState(false);
-
   // Child Exit Lock state
   const [exitLockEnabled, setExitLockEnabled] = useState(() => exitLock.isEnabled());
   const [exitPinInput, setExitPinInput] = useState(() => exitLock.getPin());
@@ -84,8 +80,6 @@ export default function ParentPortalScreen({
   const {
     darkMode,
     toggleDarkMode,
-    blindMode,
-    toggleBlindMode,
     eyeRestEnabled,
     toggleEyeRest,
     triggerEyeRestNow,
@@ -130,21 +124,6 @@ export default function ParentPortalScreen({
   }
 
   const activeProfile = profiles.find((p) => p.id === selectedProfileId) || profiles[0];
-
-  const handleSelectVoice = async (id) => {
-    setVoiceProfileId(id);
-    await voiceGuide.setVoiceProfile(id);
-    voiceGuide.playSfx('tap');
-  };
-
-  const handlePreviewVoice = async () => {
-    setPreviewingVoice(true);
-    try {
-      await voiceGuide.previewVoice(voiceProfileId);
-    } finally {
-      setTimeout(() => setPreviewingVoice(false), 1200);
-    }
-  };
 
   const handleToggleExitLock = async () => {
     const next = !exitLockEnabled;
@@ -302,62 +281,21 @@ export default function ParentPortalScreen({
           <WritingEvaluator profile={activeProfile} />
         )}
 
-        {/* TAB 3: Voice Selector, Child Exit Lock, Eye-Rest Timer, Accessibility & Parent PIN */}
+        {/* TAB 3: Voice Changer & Pitch Control, Eye-Rest Timer, Dark Mode, Child Exit Lock & Parent PIN */}
         {activeTab === 'controls' && (
           <div className="space-y-5">
-            {/* Voice Selector (رسوم كرتونية / طفل / امرأة) */}
+            {/* Full Voice Changer & Pitch/Speed Controller */}
             <section
-              aria-label="إعدادات صوت المعلم / القارئ"
-              className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
+              aria-label="مغيّر الأصوات والتحكم في النبرة"
+              className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
             >
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <Volume2 className="h-5 w-5 text-violet-600" />
-                  <h2 className="font-display text-base font-black text-slate-900 dark:text-white">
-                    إعدادات صوت المعلم / القارئ
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={handlePreviewVoice}
-                  className="touch-target flex items-center gap-1.5 rounded-2xl bg-violet-600 px-4 py-2 text-xs font-black text-white shadow-sm active:scale-95"
-                >
-                  <Volume2 className="h-4 w-4" />
-                  <span>{previewingVoice ? 'جاري التجربة...' : 'تجربة الصوت'}</span>
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                {VOICE_PROFILES.map((vp) => {
-                  const selected = voiceProfileId === vp.id;
-                  return (
-                    <button
-                      key={vp.id}
-                      type="button"
-                      onClick={() => handleSelectVoice(vp.id)}
-                      className={`touch-target flex flex-col items-center rounded-2xl border-2 p-3.5 text-center transition ${
-                        selected
-                          ? 'border-violet-500 bg-violet-50 ring-2 ring-violet-200 dark:bg-violet-950/60'
-                          : 'border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900'
-                      }`}
-                    >
-                      <span className="text-3xl">{vp.emoji}</span>
-                      <span className="mt-1 text-sm font-black text-slate-900 dark:text-white">
-                        {vp.label}
-                      </span>
-                      <span className="mt-0.5 text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                        {vp.subtitle}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              <VoiceChangerPanel />
             </section>
 
-            {/* Eye-Rest Timer + Dark Mode + Blind Mode */}
-            <section className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+            {/* Eye-Rest Timer + Dark Mode */}
+            <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
               <h2 className="mb-3 font-display text-base font-black text-slate-900 dark:text-white">
-                راحة العين وإمكانية الوصول 👀🌙
+                راحة العين والمظهر 👀🌙
               </h2>
               <div className="space-y-3">
                 {/* 20-Minute Eye-Rest Timer */}
@@ -395,57 +333,33 @@ export default function ParentPortalScreen({
                   </div>
                 </div>
 
-                {/* Dark Mode & Blind Mode */}
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  <button
-                    type="button"
-                    onClick={toggleDarkMode}
-                    className="touch-target flex items-center justify-between rounded-2xl bg-slate-50 p-3.5 text-right dark:bg-slate-900/60"
-                  >
-                    <div className="flex items-center gap-2">
-                      {darkMode ? (
-                        <Sun className="h-5 w-5 text-amber-400" />
-                      ) : (
-                        <Moon className="h-5 w-5 text-blue-600" />
-                      )}
-                      <span className="text-sm font-black text-slate-900 dark:text-white">
-                        الوضع الليلي (Dark Mode)
-                      </span>
-                    </div>
-                    <span className="rounded-xl bg-blue-100 px-2.5 py-1 text-xs font-black text-blue-800 dark:bg-blue-950 dark:text-blue-200">
-                      {darkMode ? 'مُفعّل' : 'نهاري'}
+                {/* Dark Mode Toggle */}
+                <button
+                  type="button"
+                  onClick={toggleDarkMode}
+                  className="touch-target flex w-full items-center justify-between rounded-2xl bg-slate-50 p-3.5 text-right dark:bg-slate-900/60"
+                >
+                  <div className="flex items-center gap-2">
+                    {darkMode ? (
+                      <Sun className="h-5 w-5 text-amber-400" />
+                    ) : (
+                      <Moon className="h-5 w-5 text-blue-600" />
+                    )}
+                    <span className="text-sm font-black text-slate-900 dark:text-white">
+                      الوضع الليلي (Dark Mode)
                     </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={toggleBlindMode}
-                    className="touch-target flex items-center justify-between rounded-2xl bg-slate-50 p-3.5 text-right dark:bg-slate-900/60"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Volume2 className="h-5 w-5 text-amber-500" />
-                      <span className="text-sm font-black text-slate-900 dark:text-white">
-                        وضع الكفيف وضعاف البصر
-                      </span>
-                    </div>
-                    <span
-                      className={`rounded-xl px-2.5 py-1 text-xs font-black ${
-                        blindMode
-                          ? 'bg-amber-400 text-black'
-                          : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
-                      }`}
-                    >
-                      {blindMode ? 'مُفعّل' : 'معطّل'}
-                    </span>
-                  </button>
-                </div>
+                  </div>
+                  <span className="rounded-xl bg-blue-100 px-2.5 py-1 text-xs font-black text-blue-800 dark:bg-blue-950 dark:text-blue-200">
+                    {darkMode ? 'مُفعّل' : 'نهاري'}
+                  </span>
+                </button>
               </div>
             </section>
 
             {/* Child Exit Lock (قفل خروج الطفل — وضع التركيز) */}
             <section
               aria-label="قفل خروج الطفل (وضع التركيز)"
-              className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
+              className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -515,7 +429,7 @@ export default function ParentPortalScreen({
             </section>
 
             {/* Change Parent Space PIN */}
-            <section className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+            <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
               <h2 className="mb-2 font-display text-base font-black text-slate-900 dark:text-white">
                 تغيير كود دخول فضاء الأولياء (4 أرقام)
               </h2>
@@ -558,7 +472,7 @@ export default function ParentPortalScreen({
             />
 
             {/* Offline Grade 3 Pack Manager */}
-            <section className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+            <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Package className="h-5 w-5 text-teal-600" />
@@ -605,7 +519,7 @@ export default function ParentPortalScreen({
 
             {/* Manage Student Profiles */}
             {profiles.length > 1 && (
-              <section className="blind-card rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+              <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
                 <h2 className="mb-3 font-display text-base font-black text-slate-900 dark:text-white">
                   إدارة ملفات التلاميذ ({profiles.length})
                 </h2>
