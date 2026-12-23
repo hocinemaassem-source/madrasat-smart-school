@@ -384,6 +384,111 @@ def call_gemini_tts_api(client, job: AudioJob, *, model: str, voice: str) -> Tup
     return extract_audio_from_response(response)
 
 
+class QuotaExhaustedError(RuntimeError):
+    """Raised when Gemini API daily quota or sustained 429 rate-limit is reached."""
+
+
+def is_daily_quota_error(err_text: str) -> bool:
+    up = err_text.upper()
+    if not any(k in up for k in ("429", "RESOURCE_EXHAUSTED", "QUOTA")):
+        return False
+    return any(
+        marker in up
+        for marker in (
+            "PERDAY",
+            "PER_DAY",
+            "REQUESTSPERDAY",
+            "REQUESTS_PER_DAY",
+            "RPD",
+            "DAILY",
+            "LIMIT: 0",
+            "LIMIT=0",
+            "BILLING",
+        )
+    )
+
+
+def git_checkpoint_commit_push(
+    output_dir: Path,
+    *,
+    voice: str,
+    batch_new: int,
+    total_upgraded: int,
+    total_found: int,
+    reason: str = "checkpoint",
+) -> bool:
+    """Force-stage upgraded MP3s + resume tracker and commit/push safely to origin."""
+    try:
+        rel_out = str(output_dir.resolve().relative_to(REPO_ROOT.resolve()))
+    except ValueError:
+        rel_out = str(output_dir)
+
+    print(
+        f"\n[CHECKPOINT] Saving progress ({reason}): +{batch_new} new MP3s "
+        f"({total_upgraded}/{total_found} total upgraded)...",
+        flush=True,
+    )
+
+    add_res = subprocess.run(
+        ["git", "add", "-f", rel_out],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+    )
+    if add_res.returncode != 0:
+        print(f"[CHECKPOINT WARN] git add failed: {add_res.stderr.strip()}", file=sys.stderr, flush=True)
+        return False
+
+    diff_res = subprocess.run(
+        ["git", "diff", "--cached", "--quiet"],
+        cwd=str(REPO_ROOT),
+    )
+    if diff_res.returncode == 0:
+        print("[CHECKPOINT] No new file changes to commit.", flush=True)
+        return True
+
+    msg = (
+        f"chore(audio): Gemini TTS ({voice}) {reason} +{batch_new} MP3s "
+        f"[{total_upgraded}/{total_found}] [skip ci]"
+    )
+    commit_res = subprocess.run(
+        ["git", "commit", "-m", msg],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+    )
+    if commit_res.returncode != 0:
+        print(f"[CHECKPOINT WARN] git commit failed: {commit_res.stderr.strip()}", file=sys.stderr, flush=True)
+        return False
+
+    for push_try in range(1, 4):
+        push_res = subprocess.run(
+            ["git", "push"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+        )
+        if push_res.returncode == 0:
+            print(f"[CHECKPOINT OK] Pushed commit: {msg}", flush=True)
+            return True
+        print(
+            f"[CHECKPOINT WARN] git push attempt {push_try} failed ({push_res.stderr.strip()}); "
+            f"trying git pull --rebase...",
+            file=sys.stderr,
+            flush=True,
+        )
+        subprocess.run(
+            ["git", "pull", "--rebase", "--autostash"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+        )
+        time.sleep(2 * push_try)
+
+    print("[CHECKPOINT ERROR] Failed to push checkpoint after 3 attempts.", file=sys.stderr, flush=True)
+    return False
+
+
 def synthesize_with_gemini(
     client,
     job: AudioJob,
@@ -398,6 +503,7 @@ def synthesize_with_gemini(
     dst_path = output_dir / job.rel_audio_path
     last_err = None
     active_model = model
+    hit_rate_limit = False
 
     for attempt in range(1, max_retries + 1):
         try:
@@ -427,31 +533,45 @@ def synthesize_with_gemini(
         except Exception as exc:
             last_err = str(exc)
             err_up = last_err.upper()
+
+            # Immediately detect daily quota exhaustion so we save progress cleanly instead of wasting retries
+            if is_daily_quota_error(last_err):
+                raise QuotaExhaustedError(last_err) from exc
+
             # If legacy 2.5 preview TTS model was retired (404 NOT_FOUND), seamlessly fall back to gemini-3.8-flash-tts
             if "NOT_FOUND" in err_up and active_model != "gemini-3.8-flash-tts":
                 print(
                     f"  [FALLBACK] Model '{active_model}' returned NOT_FOUND; "
-                    f"switching to 'gemini-3.8-flash-tts' for audio/{job.rel_audio_path}..."
+                    f"switching to 'gemini-3.8-flash-tts' for audio/{job.rel_audio_path}...",
+                    flush=True,
                 )
                 active_model = "gemini-3.8-flash-tts"
                 continue
+
             is_permanent = any(
                 k in err_up
                 for k in ("INVALID_ARGUMENT", "PERMISSION_DENIED", "UNAUTHENTICATED", "NOT_FOUND", "API_KEY_INVALID")
             ) and "429" not in err_up and "RESOURCE_EXHAUSTED" not in err_up
             if is_permanent:
-                print(f"  [ERROR] Permanent API error on audio/{job.rel_audio_path}: {last_err}", file=sys.stderr)
+                print(f"  [ERROR] Permanent API error on audio/{job.rel_audio_path}: {last_err}", file=sys.stderr, flush=True)
                 break
+
             is_rate_limit = any(k in err_up for k in ("429", "RESOURCE_EXHAUSTED", "RATE", "QUOTA", "503", "UNAVAILABLE"))
+            if is_rate_limit and any(k in err_up for k in ("429", "RESOURCE_EXHAUSTED", "QUOTA")):
+                hit_rate_limit = True
+
             if attempt < max_retries:
                 suggested = parse_retry_delay_seconds(last_err)
-                backoff = suggested if suggested else min(90.0, (12.0 if is_rate_limit else 4.0) * (2 ** (attempt - 1)))
+                backoff = suggested if suggested else min(90.0, (15.0 if is_rate_limit else 4.0) * (2 ** (attempt - 1)))
                 print(
                     f"  [RETRY {attempt}/{max_retries - 1}] audio/{job.rel_audio_path} "
-                    f"({('rate-limit' if is_rate_limit else 'transient')}): sleeping {backoff:.1f}s..."
+                    f"({('rate-limit' if is_rate_limit else 'transient')}): sleeping {backoff:.1f}s...",
+                    flush=True,
                 )
                 time.sleep(backoff)
             else:
+                if hit_rate_limit:
+                    raise QuotaExhaustedError(last_err) from exc
                 break
 
     return {
@@ -463,20 +583,31 @@ def synthesize_with_gemini(
 
 
 def run_batch(args: argparse.Namespace) -> int:
-    all_jobs = collect_audio_jobs(SUBJECTS_DIR, args.subject_filter)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(line_buffering=True)
+
+    normalized_filter = (args.subject_filter or "").strip().lower()
+    if not normalized_filter:
+        normalized_filter = "all"
+
+    all_jobs = collect_audio_jobs(SUBJECTS_DIR, normalized_filter)
     total_found = len(all_jobs)
 
     if args.test_mode:
         jobs = all_jobs[: args.test_limit]
         print(
             f"[TEST_MODE=true] Generating first {len(jobs)} of {total_found} mapped MP3s "
-            f"(model={args.model}, voice={args.voice})"
+            f"(model={args.model}, voice={args.voice})",
+            flush=True,
         )
     else:
         jobs = all_jobs
         print(
             f"[TEST_MODE=false] Processing ALL {len(jobs)} mapped MP3s "
-            f"(model={args.model}, voice={args.voice}, delay={args.min_delay}s, skip_existing={args.skip_existing})"
+            f"(filter={normalized_filter}, model={args.model}, voice={args.voice}, "
+            f"delay={args.min_delay}s, skip_existing={args.skip_existing}, "
+            f"checkpoint_every={args.checkpoint_every}, auto_commit={args.auto_commit})",
+            flush=True,
         )
 
     if args.dry_run:
@@ -499,7 +630,7 @@ def run_batch(args: argparse.Namespace) -> int:
     if not ffmpeg_bin:
         print("[ERROR] `ffmpeg` is required to convert Gemini TTS audio to 64kbps mono MP3.", file=sys.stderr)
         return 1
-    print(f"[INFO] Using ffmpeg: {ffmpeg_bin}")
+    print(f"[INFO] Using ffmpeg: {ffmpeg_bin}", flush=True)
 
     output_dir = Path(args.output_dir)
     if not output_dir.is_absolute():
@@ -510,10 +641,11 @@ def run_batch(args: argparse.Namespace) -> int:
     pack_audio = REPO_ROOT / "packs-data" / "g3" / "audio"
     if args.mirror_pack and pack_audio.exists() and pack_audio.resolve() != output_dir.resolve():
         mirror_dir = pack_audio
-        print(f"[INFO] Mirroring generated MP3s to local pack dir: {mirror_dir}")
+        print(f"[INFO] Mirroring generated MP3s to local pack dir: {mirror_dir}", flush=True)
 
     tracker_path = output_dir / ".gemini-tts-upgraded.json"
     tracker = load_upgrade_tracker(tracker_path)
+    print(f"[INFO] Loaded resume tracker: {len(tracker)}/{total_found} files already Gemini-upgraded.", flush=True)
 
     use_vertex_express = env_bool("USE_VERTEXAI", False)
     effective_model = args.model
@@ -522,29 +654,40 @@ def run_batch(args: argparse.Namespace) -> int:
             effective_model = "gemini-2.5-flash-tts"
         elif effective_model == "gemini-2.5-pro-preview-tts":
             effective_model = "gemini-2.5-pro-tts"
-        print(f"[INFO] Using Vertex AI Express Mode (model={effective_model})")
+        print(f"[INFO] Using Vertex AI Express Mode (model={effective_model})", flush=True)
         client = genai.Client(vertexai=True, api_key=api_key)
     else:
         # google-genai >= 3.0.0 defaults to v1; Gemini TTS models & speech_config require v1beta
-        print(f"[INFO] Using Gemini Developer API v1beta (model={effective_model})")
+        print(f"[INFO] Using Gemini Developer API v1beta (model={effective_model})", flush=True)
         client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
 
     started = time.time()
+    max_runtime_sec = max(0.0, args.max_runtime_minutes * 60.0)
     results = []
     last_call_ts = 0.0
+    unsaved_generated = 0
+    stopped_reason = "completed"
+    stop_detail = ""
 
     for idx, job in enumerate(jobs, start=1):
         rel_key = f"audio/{job.rel_audio_path}"
         dst_path = output_dir / job.rel_audio_path
 
-        # Resume support: skip files already upgraded with Gemini TTS (or existing when requested)
+        # Resume support: skip files already upgraded with Gemini TTS
         if args.skip_existing and dst_path.exists() and dst_path.stat().st_size > 1024:
             if rel_key in tracker:
                 res = {"path": rel_key, "status": "skipped", "bytes": dst_path.stat().st_size}
                 results.append(res)
-                if args.test_mode or idx % 25 == 0 or idx == len(jobs):
-                    print(f"[{idx}/{len(jobs)}] SKIPPED   {rel_key} (already Gemini-upgraded)")
+                if args.test_mode or idx % 50 == 0 or idx == len(jobs):
+                    print(f"[{idx}/{len(jobs)}] SKIPPED   {rel_key} (already Gemini-upgraded)", flush=True)
                 continue
+
+        # Stop cleanly before GitHub Actions hard job timeout so all work is committed
+        if not args.test_mode and max_runtime_sec > 0 and (time.time() - started) >= max_runtime_sec:
+            stopped_reason = "max_runtime_reached"
+            stop_detail = f"Reached safe runtime ceiling ({args.max_runtime_minutes:.0f} min)."
+            print(f"\n[TIME STOP] {stop_detail} Saving progress cleanly...", flush=True)
+            break
 
         # Respect free-tier RPM rate limit between consecutive API calls
         if last_call_ts > 0 and args.min_delay > 0:
@@ -553,16 +696,28 @@ def run_batch(args: argparse.Namespace) -> int:
                 time.sleep(args.min_delay - elapsed_since)
 
         last_call_ts = time.time()
-        res = synthesize_with_gemini(
-            client,
-            job,
-            model=effective_model,
-            voice=args.voice,
-            ffmpeg_bin=ffmpeg_bin,
-            output_dir=output_dir,
-            mirror_dir=mirror_dir,
-            max_retries=args.max_retries,
-        )
+        try:
+            res = synthesize_with_gemini(
+                client,
+                job,
+                model=effective_model,
+                voice=args.voice,
+                ffmpeg_bin=ffmpeg_bin,
+                output_dir=output_dir,
+                mirror_dir=mirror_dir,
+                max_retries=args.max_retries,
+            )
+        except QuotaExhaustedError as qerr:
+            stopped_reason = "daily_quota_reached"
+            stop_detail = str(qerr)
+            print(
+                f"\n[QUOTA STOP] Gemini API quota/rate limit reached at [{idx}/{len(jobs)}] ({rel_key}):\n"
+                f"  {stop_detail}\n"
+                f"  Saving all generated files so nothing is lost. Re-run the workflow later to resume automatically!",
+                flush=True,
+            )
+            break
+
         results.append(res)
 
         if res["status"] == "generated":
@@ -575,15 +730,53 @@ def run_batch(args: argparse.Namespace) -> int:
             }
             # Persist tracker incrementally so interrupted runs can resume immediately
             save_upgrade_tracker(tracker_path, tracker)
+            unsaved_generated += 1
 
         size_kb = round(res.get("bytes", 0) / 1024, 1)
-        print(f"[{idx}/{len(jobs)}] {res['status'].upper():9s} {rel_key} ({size_kb} KB)")
+        print(f"[{idx}/{len(jobs)}] {res['status'].upper():9s} {rel_key} ({size_kb} KB)", flush=True)
+
+        # Auto git commit & push checkpoint every N newly generated files
+        if (
+            args.auto_commit
+            and not args.test_mode
+            and args.checkpoint_every > 0
+            and unsaved_generated >= args.checkpoint_every
+        ):
+            pushed = git_checkpoint_commit_push(
+                output_dir,
+                voice=args.voice,
+                batch_new=unsaved_generated,
+                total_upgraded=len(tracker),
+                total_found=total_found,
+                reason="checkpoint",
+            )
+            if pushed:
+                unsaved_generated = 0
+
+    # Final checkpoint push for any remaining newly generated files (including quota/time stops)
+    if args.auto_commit and not args.test_mode and unsaved_generated > 0:
+        reason_label = (
+            "quota-stop"
+            if stopped_reason == "daily_quota_reached"
+            else ("time-stop" if stopped_reason == "max_runtime_reached" else "final")
+        )
+        pushed = git_checkpoint_commit_push(
+            output_dir,
+            voice=args.voice,
+            batch_new=unsaved_generated,
+            total_upgraded=len(tracker),
+            total_found=total_found,
+            reason=reason_label,
+        )
+        if pushed:
+            unsaved_generated = 0
 
     elapsed = round(time.time() - started, 1)
     generated = [r for r in results if r["status"] == "generated"]
     skipped = [r for r in results if r["status"] == "skipped"]
     failed = [r for r in results if r["status"] == "failed"]
     total_mb = round(sum(r.get("bytes", 0) for r in generated) / (1024 * 1024), 2)
+    remaining = max(0, total_found - len(tracker))
 
     report = {
         "engine": "google-genai-gemini-tts",
@@ -591,23 +784,41 @@ def run_batch(args: argparse.Namespace) -> int:
         "model": effective_model,
         "voice": args.voice,
         "test_mode": args.test_mode,
+        "subject_filter": normalized_filter,
+        "stopped_reason": stopped_reason,
+        "stop_detail": stop_detail,
         "total_mapped": total_found,
         "selected": len(jobs),
-        "generated": len(generated),
-        "skipped": len(skipped),
-        "failed": len(failed),
+        "generated_this_run": len(generated),
+        "skipped_this_run": len(skipped),
+        "failed_this_run": len(failed),
+        "total_upgraded_overall": len(tracker),
+        "remaining_overall": remaining,
         "generated_mb": total_mb,
         "elapsed_seconds": elapsed,
         "files": results,
     }
-    report_path = output_dir / "generation-report.json"
+
+    if args.report_path:
+        report_path = Path(args.report_path)
+        if not report_path.is_absolute():
+            report_path = REPO_ROOT / report_path
+    else:
+        report_path = (output_dir / "generation-report.json") if args.test_mode else (REPO_ROOT / "audio-generation-report.json")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(
-        f"\n[SUMMARY] Generated={len(generated)} ({total_mb} MB) | "
-        f"Skipped={len(skipped)} | Failed={len(failed)} | Time={elapsed}s"
+        f"\n[SUMMARY] Status={stopped_reason} | Generated={len(generated)} ({total_mb} MB) | "
+        f"Skipped={len(skipped)} | Failed={len(failed)} | "
+        f"Overall={len(tracker)}/{total_found} (Remaining={remaining}) | Time={elapsed}s",
+        flush=True,
     )
-    print(f"[REPORT] Saved -> {report_path}")
+    print(f"[REPORT] Saved -> {report_path}", flush=True)
+
+    # Graceful exit (0) on daily quota / max runtime stop once progress is saved
+    if stopped_reason in ("daily_quota_reached", "max_runtime_reached"):
+        return 0
 
     if failed:
         print("[FAILED FILES]:", file=sys.stderr)
@@ -657,8 +868,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--subject-filter",
-        default=os.environ.get("SUBJECT_FILTER", "all"),
-        help="Filter by audio subfolder (all, arabic, islamic, math, science, civic, history_geo, english, activity, math_activity, words).",
+        default=os.environ.get("SUBJECT_FILTER", ""),
+        help="Filter by audio subfolder (empty or 'all' for all 1,267 files; or arabic, islamic, math, science, civic, history_geo, english, activity, math_activity, words).",
     )
     parser.add_argument(
         "--output-dir",
@@ -670,6 +881,29 @@ def parse_args() -> argparse.Namespace:
         type=lambda s: str(s).lower() in ("1", "true", "yes", "on"),
         default=env_bool("SKIP_EXISTING", True),
         help="Skip files already recorded in .gemini-tts-upgraded.json (default: true).",
+    )
+    parser.add_argument(
+        "--checkpoint-every",
+        type=int,
+        default=int(os.environ.get("CHECKPOINT_EVERY", "50")),
+        help="Auto-commit & push every N newly generated files when --auto-commit is active (default: 50).",
+    )
+    parser.add_argument(
+        "--auto-commit",
+        type=lambda s: str(s).lower() in ("1", "true", "yes", "on"),
+        default=env_bool("AUTO_COMMIT", False),
+        help="Automatically git add/commit/push checkpoints during full batch runs (default: false).",
+    )
+    parser.add_argument(
+        "--max-runtime-minutes",
+        type=float,
+        default=float(os.environ.get("MAX_RUNTIME_MINUTES", "320")),
+        help="Gracefully stop and commit progress after N minutes (default: 320, safely under GH 360m limit).",
+    )
+    parser.add_argument(
+        "--report-path",
+        default=os.environ.get("REPORT_PATH", ""),
+        help="Optional explicit path for generation-report.json.",
     )
     parser.add_argument(
         "--no-mirror-pack",

@@ -36,22 +36,15 @@ on:
         required: false
         default: "6.5"
       subject_filter:
-        description: "Filter by subject folder (or 'all' for all 1,267 files)"
-        type: choice
-        required: true
-        default: "all"
-        options:
-          - "all"
-          - "arabic"
-          - "islamic"
-          - "math"
-          - "science"
-          - "civic"
-          - "history_geo"
-          - "english"
-          - "activity"
-          - "math_activity"
-          - "words"
+        description: "Filter by subject folder (leave empty or 'all' for all 1,267 files)"
+        type: string
+        required: false
+        default: ""
+      checkpoint_every:
+        description: "Auto git commit & push every N newly generated MP3 files"
+        type: string
+        required: false
+        default: "50"
       skip_existing:
         description: "Resume mode: skip files already upgraded by Gemini TTS"
         type: boolean
@@ -66,14 +59,25 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: generate-audio-batch
+  cancel-in-progress: false
+
 jobs:
   generate-audio:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 345
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git identity for checkpoints
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -96,10 +100,42 @@ jobs:
           VOICE: ${{ inputs.voice }}
           MIN_DELAY_SEC: ${{ inputs.min_delay_sec }}
           SUBJECT_FILTER: ${{ inputs.subject_filter }}
+          CHECKPOINT_EVERY: ${{ inputs.checkpoint_every }}
           SKIP_EXISTING: ${{ inputs.skip_existing }}
+          AUTO_COMMIT: ${{ !inputs.test_mode && inputs.commit_to_repo }}
+          MAX_RUNTIME_MINUTES: "320"
           OUTPUT_DIR: ${{ inputs.test_mode && 'audio-test-output' || 'public/audio' }}
+          REPORT_PATH: ${{ inputs.test_mode && 'audio-test-output/generation-report.json' || 'audio-generation-report.json' }}
         run: |
           python3 scripts/regenerate_audio.py --no-mirror-pack
+
+      - name: Safety-net commit & push any remaining MP3 progress (Full Mode)
+        if: ${{ always() && !inputs.test_mode && inputs.commit_to_repo }}
+        run: |
+          git add -f public/audio
+          if git diff --cached --quiet; then
+            echo "All generated audio files are already committed."
+          else
+            COUNT=$(git diff --cached --name-only | grep -c '\.mp3$' || true)
+            git commit -m "chore(audio): Gemini TTS (${{ inputs.voice }}) safety-net checkpoint +${COUNT} MP3s [skip ci]"
+            git push || (git pull --rebase --autostash && git push)
+          fi
+
+      - name: Write progress summary
+        if: ${{ always() && !inputs.test_mode }}
+        run: |
+          if [ -f audio-generation-report.json ]; then
+            python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open("audio-generation-report.json", encoding="utf-8"))
+          print("## Gemini TTS Batch Audio Summary")
+          print(f"- **Voice:** `{r.get('voice')}` | **Model:** `{r.get('model')}`")
+          print(f"- **Status:** `{r.get('stopped_reason')}`")
+          print(f"- **Generated this run:** `{r.get('generated_this_run')}` ({r.get('generated_mb')} MB)")
+          print(f"- **Skipped (already upgraded):** `{r.get('skipped_this_run')}`")
+          print(f"- **Overall Progress:** `{r.get('total_upgraded_overall')} / {r.get('total_mapped')}` (Remaining: `{r.get('remaining_overall')}`)")
+          PY
+          fi
 
       - name: Upload TEST_MODE preview MP3s as downloadable artifact
         if: ${{ inputs.test_mode }}
@@ -110,24 +146,10 @@ jobs:
           retention-days: 14
 
       - name: Upload generation report artifact (Full Mode)
-        if: ${{ !inputs.test_mode }}
+        if: ${{ always() && !inputs.test_mode }}
         uses: actions/upload-artifact@v4
         with:
           name: gemini-tts-full-report
-          path: public/audio/generation-report.json
+          path: audio-generation-report.json
           retention-days: 14
-
-      - name: Commit and push upgraded MP3 files (Full Mode)
-        if: ${{ !inputs.test_mode && inputs.commit_to_repo }}
-        run: |
-          rm -f public/audio/generation-report.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f public/audio
-          if git diff --cached --quiet; then
-            echo "No audio changes to commit."
-          else
-            COUNT=$(git diff --cached --name-only | grep -c '\.mp3$' || true)
-            git commit -m "chore(audio): upgrade ${COUNT} MP3s with Gemini TTS (${{ inputs.voice }}) [skip ci]"
-            git push
-          fi
+          if-no-files-found: ignore
