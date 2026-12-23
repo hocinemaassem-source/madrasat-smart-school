@@ -33,8 +33,18 @@ on:
         type: string
         required: false
         default: "gemini-2.5-flash-preview-tts"
+      batch_size:
+        description: "Number of lessons batched per Gemini TTS request (6-8 recommended; 1 disables batching)"
+        type: string
+        required: false
+        default: "6"
+      word_batch_size:
+        description: "Number of short vocabulary words batched per Gemini TTS request"
+        type: string
+        required: false
+        default: "8"
       min_delay_sec:
-        description: "Seconds between requests (safe pacing for free-tier RPM)"
+        description: "Seconds between requests per individual API key"
         type: string
         required: false
         default: "6.5"
@@ -44,10 +54,10 @@ on:
         required: false
         default: ""
       checkpoint_every:
-        description: "Auto git commit & push every N newly generated MP3 files"
+        description: "Auto git commit & push every N newly generated MP3 files (40-50 recommended)"
         type: string
         required: false
-        default: "50"
+        default: "45"
       skip_existing:
         description: "Resume mode: skip files already upgraded by Gemini TTS"
         type: boolean
@@ -86,9 +96,11 @@ jobs:
             echo "test_limit=5" >> "$GITHUB_OUTPUT"
             echo "voice=Aoede" >> "$GITHUB_OUTPUT"
             echo "model=gemini-2.5-flash-preview-tts" >> "$GITHUB_OUTPUT"
+            echo "batch_size=6" >> "$GITHUB_OUTPUT"
+            echo "word_batch_size=8" >> "$GITHUB_OUTPUT"
             echo "min_delay_sec=6.5" >> "$GITHUB_OUTPUT"
             echo "subject_filter=" >> "$GITHUB_OUTPUT"
-            echo "checkpoint_every=50" >> "$GITHUB_OUTPUT"
+            echo "checkpoint_every=45" >> "$GITHUB_OUTPUT"
             echo "skip_existing=true" >> "$GITHUB_OUTPUT"
             echo "commit_to_repo=true" >> "$GITHUB_OUTPUT"
             echo "output_dir=public/audio" >> "$GITHUB_OUTPUT"
@@ -100,6 +112,8 @@ jobs:
             echo "test_limit=${{ inputs.test_limit }}" >> "$GITHUB_OUTPUT"
             echo "voice=${{ inputs.voice }}" >> "$GITHUB_OUTPUT"
             echo "model=${{ inputs.model }}" >> "$GITHUB_OUTPUT"
+            echo "batch_size=${{ inputs.batch_size }}" >> "$GITHUB_OUTPUT"
+            echo "word_batch_size=${{ inputs.word_batch_size }}" >> "$GITHUB_OUTPUT"
             echo "min_delay_sec=${{ inputs.min_delay_sec }}" >> "$GITHUB_OUTPUT"
             echo "subject_filter=${{ inputs.subject_filter }}" >> "$GITHUB_OUTPUT"
             echo "checkpoint_every=${{ inputs.checkpoint_every }}" >> "$GITHUB_OUTPUT"
@@ -175,14 +189,17 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
           ffmpeg -version | head -n 1
 
-      - name: Generate expressive MP3 audio via Gemini TTS
+      - name: Generate expressive MP3 audio via Gemini TTS (Multi-Key + Batching)
         if: ${{ steps.check.outputs.pending != '0' }}
         env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TEST_MODE: ${{ steps.params.outputs.test_mode }}
           TEST_LIMIT: ${{ steps.params.outputs.test_limit }}
           MODEL: ${{ steps.params.outputs.model }}
           VOICE: ${{ steps.params.outputs.voice }}
+          BATCH_SIZE: ${{ steps.params.outputs.batch_size }}
+          WORD_BATCH_SIZE: ${{ steps.params.outputs.word_batch_size }}
           MIN_DELAY_SEC: ${{ steps.params.outputs.min_delay_sec }}
           SUBJECT_FILTER: ${{ steps.params.outputs.subject_filter }}
           CHECKPOINT_EVERY: ${{ steps.params.outputs.checkpoint_every }}
@@ -213,13 +230,23 @@ jobs:
             python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
           r = json.load(open("audio-generation-report.json", encoding="utf-8"))
-          print("## Gemini TTS Batch Audio Summary")
+          bs = r.get("batch_stats") or {}
+          print("## Gemini TTS Multi-Key Batch Summary")
           print(f"- **Trigger:** `${{ github.event_name }}`")
           print(f"- **Voice:** `{r.get('voice')}` | **Model:** `{r.get('model')}`")
           print(f"- **Status:** `{r.get('stopped_reason')}`")
           print(f"- **Generated this run:** `{r.get('generated_this_run')}` ({r.get('generated_mb')} MB)")
           print(f"- **Skipped (already upgraded):** `{r.get('skipped_this_run')}`")
           print(f"- **Overall Progress:** `{r.get('total_upgraded_overall')} / {r.get('total_mapped')}` (Remaining: `{r.get('remaining_overall')}`)")
+          print(f"- **Batching:** `{bs.get('batch_success', 0)}` clean multi-item splits (`{bs.get('batch_files_saved', 0)}` files), `{bs.get('batch_fallbacks', 0)}` safe fallbacks, `{bs.get('single_success', 0)}` singles")
+          kd = r.get("key_diagnostics") or []
+          if kd:
+              print("\n### Key Pool Diagnostics")
+              print("| Key | Backend | OK | Err | Exhausted | Note |")
+              print("|---|---|---:|---:|---|---|")
+              for row in kd:
+                  note = (row.get("reason") or "").replace("|", "/")[:90]
+                  print(f"| `{row['key']}` | `{row.get('active_backend') or 'NONE'}` | {row.get('success_calls', 0)} | {row.get('error_calls', 0)} | {row.get('exhausted')} | {note} |")
           PY
           fi
 
