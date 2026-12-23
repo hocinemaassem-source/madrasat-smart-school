@@ -1,0 +1,133 @@
+name: Generate Human-Like Arabic Audio (Edge TTS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_mode:
+        description: "TEST_MODE: Only generate first 5 MP3 samples for quality check"
+        type: boolean
+        required: true
+        default: true
+      test_limit:
+        description: "Number of MP3 samples to generate in TEST_MODE"
+        type: string
+        required: false
+        default: "5"
+      voice:
+        description: "Arabic Neural Voice (edge-tts)"
+        type: choice
+        required: true
+        default: "ar-SA-ZariyahNeural"
+        options:
+          - "ar-SA-ZariyahNeural"
+          - "ar-DZ-AminaNeural"
+          - "ar-EG-SalmaNeural"
+          - "ar-MA-MounaNeural"
+          - "ar-TN-ReemNeural"
+          - "ar-SA-HamedNeural"
+      pitch:
+        description: "Voice pitch shift (e.g. +10Hz for warm child-friendly tone)"
+        type: string
+        required: true
+        default: "+10Hz"
+      rate:
+        description: "Speaking rate (e.g. -3% for clear 3rd-grade reading)"
+        type: string
+        required: true
+        default: "-3%"
+      subject_filter:
+        description: "Filter by subject folder (or 'all' for all 1,267 files)"
+        type: choice
+        required: true
+        default: "all"
+        options:
+          - "all"
+          - "arabic"
+          - "islamic"
+          - "math"
+          - "science"
+          - "civic"
+          - "history_geo"
+          - "english"
+          - "activity"
+          - "math_activity"
+          - "words"
+      skip_existing:
+        description: "Skip already existing MP3 files (useful for resuming)"
+        type: boolean
+        required: false
+        default: false
+      commit_to_repo:
+        description: "Commit generated MP3s back to repo (ignored when TEST_MODE=true)"
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  generate-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install edge-tts and ffmpeg
+        run: |
+          python3 -m pip install --upgrade pip edge-tts
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -n 1
+
+      - name: Generate MP3 audio files
+        env:
+          TEST_MODE: ${{ inputs.test_mode }}
+          TEST_LIMIT: ${{ inputs.test_limit }}
+          VOICE: ${{ inputs.voice }}
+          PITCH: ${{ inputs.pitch }}
+          RATE: ${{ inputs.rate }}
+          SUBJECT_FILTER: ${{ inputs.subject_filter }}
+          SKIP_EXISTING: ${{ inputs.skip_existing }}
+          CONCURRENCY: "4"
+          OUTPUT_DIR: ${{ inputs.test_mode && 'audio-test-output' || 'public/audio' }}
+        run: |
+          python3 scripts/regenerate_audio.py --no-mirror-pack
+
+      - name: Upload TEST_MODE preview MP3s as downloadable artifact
+        if: ${{ inputs.test_mode }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-audio-samples-${{ inputs.voice }}
+          path: audio-test-output/
+          retention-days: 14
+
+      - name: Upload generation report artifact (Full Mode)
+        if: ${{ !inputs.test_mode }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-audio-generation-report
+          path: public/audio/generation-report.json
+          retention-days: 14
+
+      - name: Commit and push generated MP3 files (Full Mode)
+        if: ${{ !inputs.test_mode && inputs.commit_to_repo }}
+        run: |
+          rm -f public/audio/generation-report.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f public/audio
+          if git diff --cached --quiet; then
+            echo "No audio changes to commit."
+          else
+            COUNT=$(git diff --cached --name-only | grep -c '\.mp3$' || true)
+            git commit -m "chore(audio): regenerate ${COUNT} neural Arabic MP3s (${{ inputs.voice }}, ${{ inputs.pitch }}, ${{ inputs.rate }}) [skip ci]"
+            git push
+          fi
