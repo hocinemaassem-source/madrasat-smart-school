@@ -330,6 +330,60 @@ def save_upgrade_tracker(tracker_path: Path, tracker: Dict[str, dict]) -> None:
     tracker_path.write_text(json.dumps(tracker, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def call_gemini_tts_api(client, job: AudioJob, *, model: str, voice: str) -> Tuple[bytes, str]:
+    """Invoke Gemini TTS via Interactions API (3.8 models) or generate_content (2.5 models)."""
+    if model.startswith("gemini-3.8"):
+        body = clean_text_for_tts(job.text)
+        style_text = ENGLISH_TEACHER_INSTRUCTION if job.lang == "en" else ARABIC_TEACHER_INSTRUCTION
+        interaction = client.interactions.create(
+            model=model,
+            input=[
+                {
+                    "type": "user_input",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": body,
+                            "annotations": [
+                                {
+                                    "type": "speech_metadata",
+                                    "style": style_text,
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ],
+            response_format={"type": "audio"},
+            generation_config={"speech_config": [{"voice": voice}]},
+        )
+        out_audio = getattr(interaction, "output_audio", None)
+        if not out_audio or not getattr(out_audio, "data", None):
+            raise RuntimeError("Gemini 3.8 TTS interaction returned no output_audio data.")
+        raw = out_audio.data
+        if isinstance(raw, str):
+            raw = base64.b64decode(raw)
+        mime = getattr(out_audio, "mime_type", None) or "audio/wav"
+        return bytes(raw), mime
+
+    prompt = build_tts_prompt(job)
+    response = client.models.generate_content(
+        model=model,
+        contents=prompt,
+        config=types.GenerateContentConfig(
+            response_modalities=["AUDIO"],
+            speech_config=types.SpeechConfig(
+                voice_config=types.VoiceConfig(
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(
+                        voice_name=voice,
+                    )
+                )
+            ),
+        ),
+    )
+    return extract_audio_from_response(response)
+
+
 def synthesize_with_gemini(
     client,
     job: AudioJob,
@@ -341,27 +395,13 @@ def synthesize_with_gemini(
     mirror_dir: Optional[Path],
     max_retries: int,
 ) -> dict:
-    prompt = build_tts_prompt(job)
     dst_path = output_dir / job.rel_audio_path
     last_err = None
+    active_model = model
 
     for attempt in range(1, max_retries + 1):
         try:
-            response = client.models.generate_content(
-                model=model,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_modalities=["AUDIO"],
-                    speech_config=types.SpeechConfig(
-                        voice_config=types.VoiceConfig(
-                            prebuilt_voice_config=types.PrebuiltVoiceConfig(
-                                voice_name=voice,
-                            )
-                        )
-                    ),
-                ),
-            )
-            raw_bytes, mime_type = extract_audio_from_response(response)
+            raw_bytes, mime_type = call_gemini_tts_api(client, job, model=active_model, voice=voice)
             if len(raw_bytes) < 200:
                 raise RuntimeError(f"Audio payload unexpectedly small ({len(raw_bytes)} bytes)")
 
@@ -378,7 +418,7 @@ def synthesize_with_gemini(
                 "path": f"audio/{job.rel_audio_path}",
                 "source": job.source,
                 "lang": job.lang,
-                "model": model,
+                "model": active_model,
                 "voice": voice,
                 "mime_in": mime_type,
                 "status": "generated",
@@ -387,6 +427,14 @@ def synthesize_with_gemini(
         except Exception as exc:
             last_err = str(exc)
             err_up = last_err.upper()
+            # If legacy 2.5 preview TTS model was retired (404 NOT_FOUND), seamlessly fall back to gemini-3.8-flash-tts
+            if "NOT_FOUND" in err_up and active_model != "gemini-3.8-flash-tts":
+                print(
+                    f"  [FALLBACK] Model '{active_model}' returned NOT_FOUND; "
+                    f"switching to 'gemini-3.8-flash-tts' for audio/{job.rel_audio_path}..."
+                )
+                active_model = "gemini-3.8-flash-tts"
+                continue
             is_permanent = any(
                 k in err_up
                 for k in ("INVALID_ARGUMENT", "PERMISSION_DENIED", "UNAUTHENTICATED", "NOT_FOUND", "API_KEY_INVALID")
@@ -470,7 +518,6 @@ def run_batch(args: argparse.Namespace) -> int:
     use_vertex_express = env_bool("USE_VERTEXAI", False)
     effective_model = args.model
     if use_vertex_express:
-        # Vertex AI / Gemini Platform drops the `-preview-` infix on 2.5 TTS models
         if effective_model == "gemini-2.5-flash-preview-tts":
             effective_model = "gemini-2.5-flash-tts"
         elif effective_model == "gemini-2.5-pro-preview-tts":
@@ -478,8 +525,9 @@ def run_batch(args: argparse.Namespace) -> int:
         print(f"[INFO] Using Vertex AI Express Mode (model={effective_model})")
         client = genai.Client(vertexai=True, api_key=api_key)
     else:
-        print(f"[INFO] Using Gemini Developer API (model={effective_model})")
-        client = genai.Client(api_key=api_key)
+        # google-genai >= 3.0.0 defaults to v1; Gemini TTS models & speech_config require v1beta
+        print(f"[INFO] Using Gemini Developer API v1beta (model={effective_model})")
+        client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
 
     started = time.time()
     results = []
@@ -518,6 +566,7 @@ def run_batch(args: argparse.Namespace) -> int:
         results.append(res)
 
         if res["status"] == "generated":
+            effective_model = res.get("model", effective_model)
             tracker[rel_key] = {
                 "model": effective_model,
                 "voice": args.voice,
