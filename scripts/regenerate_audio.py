@@ -1,28 +1,34 @@
 #!/usr/bin/env python3
 """
-Batch Human-Like Arabic/English Audio Generator using Microsoft Edge Neural TTS (`edge-tts`).
+Batch Expressive Arabic/English Audio Generator using Google Gemini Native TTS API
+(`google-genai` SDK + `gemini-2.5-flash-preview-tts`).
 
-Scans all curriculum JSON files in `src/data/subjects/*.json` (including `wordsIndex.json`),
-maps every lesson, bilingual phrase, and vocabulary word to its EXACT existing relative MP3
-filename (e.g. `audio/arabic/u1-l1.mp3`, `audio/words/ar/<hash>.mp3`, `audio/english/u1-l1-en.mp3`),
-applies natural punctuation pause smoothing, synthesizes speech with `edge-tts`, and compresses
-each file via `ffmpeg` to crystal-clear 64kbps mono MP3 with normalized loudness.
+Features:
+- Maps all 1,267 curriculum lessons, English tracks, and vocabulary words in
+  `src/data/subjects/*.json` 1-to-1 to their exact existing MP3 filenames so zero links break.
+- Prepends an expressive, warm, child-friendly Algerian 3rd-grade Arabic teacher acting prompt.
+- Converts Gemini's native PCM/WAV audio cleanly via `ffmpeg` to 64kbps mono 24kHz MP3
+  with loudness normalization (`loudnorm`) to keep the offline APK lightweight & crisp.
+- Keeps `TEST_MODE=true` by default (generates only the first 5 MP3 samples for listening).
+- Smart rate-limiting (configurable delay + exponential backoff on 429/503) and resumable
+  upgrade tracking (`.gemini-tts-upgraded.json`) so large free-tier runs resume cleanly
+  without re-generating already-upgraded files or accidentally skipping old robotic MP3s.
 
 Environment Variables (or CLI flags):
-  TEST_MODE=true|false        Default: true (only generates first 5 MP3s for quality review)
-  TEST_LIMIT=5                Number of files to generate when TEST_MODE=true
-  VOICE=ar-SA-ZariyahNeural   Default Arabic neural voice
-  EN_VOICE=en-US-AriaNeural   Default English neural voice (for English lessons & words)
-  PITCH=+10Hz                 Default warm child-friendly pitch shift
-  RATE=-3%                    Default clear 3rd-grade reading rate
-  SUBJECT_FILTER=all          Filter by subject/folder (e.g. all, arabic, math, islamic, words)
-  OUTPUT_DIR=public/audio     Output root directory (mirrors to packs-data/g3/audio if present)
-  CONCURRENCY=4               Parallel synthesis workers
-  SKIP_EXISTING=false         Skip files that already exist and are non-empty
+  GEMINI_API_KEY               Required API key (read exclusively from environment)
+  TEST_MODE=true|false         Default: true (first 5 MP3 samples only)
+  TEST_LIMIT=5                 Number of files in TEST_MODE
+  MODEL=gemini-2.5-flash-preview-tts
+  VOICE=Aoede                  Warm expressive female voice (Aoede, Leda, Kore, Zephyr, etc.)
+  MIN_DELAY_SEC=6.5            Delay between API requests (free-tier friendly RPM pacing)
+  MAX_RETRIES=5                Exponential backoff retry limit on 429 / transient errors
+  SUBJECT_FILTER=all           all | arabic | islamic | math | science | civic | history_geo | english | activity | math_activity | words
+  OUTPUT_DIR=public/audio      Output root directory
+  SKIP_EXISTING=true|false     Skip files already recorded as upgraded in .gemini-tts-upgraded.json
 """
 
 import argparse
-import asyncio
+import base64
 import json
 import os
 import re
@@ -31,20 +37,34 @@ import subprocess
 import sys
 import tempfile
 import time
+import wave
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Optional
+from typing import Dict, List, Optional, Tuple
 
 try:
-    import edge_tts
+    from google import genai
+    from google.genai import types
 except ImportError:
-    edge_tts = None
+    genai = None
+    types = None
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SUBJECTS_DIR = REPO_ROOT / "src" / "data" / "subjects"
 
-# Priority ordering so TEST_MODE=true generates 5 rich Arabic lessons first for quick evaluation
+ARABIC_TEACHER_INSTRUCTION = (
+    "اقرأ هذا النص التعليمي بصوت معلمة عربية حنونة ومرحة ومفعمة بالحماس "
+    "لتلميذ في السنة الثالثة ابتدائي، بنطق فصيح سليم وتنفس طبيعي وإحساس دافئ بدون أي نبرة آلية:"
+)
+
+ENGLISH_TEACHER_INSTRUCTION = (
+    "Read this educational English text in a warm, cheerful, enthusiastic female "
+    "primary-school teacher voice for a 3rd-grade student, with clear natural pronunciation "
+    "and gentle pacing without any robotic tone:"
+)
+
+# Priority ordering so TEST_MODE=true produces 5 rich Arabic lessons first
 SUBJECT_ORDER = [
     "arabic.json",
     "islamic.json",
@@ -61,7 +81,7 @@ SUBJECT_ORDER = [
 
 @dataclass
 class AudioJob:
-    rel_audio_path: str  # e.g. "arabic/u1-l1.mp3" (relative to audio/)
+    rel_audio_path: str  # e.g. "arabic/u1-l1.mp3"
     text: str
     lang: str            # "ar" or "en"
     source: str          # e.g. "arabic.json:u1-l1"
@@ -76,7 +96,6 @@ def env_bool(name: str, default: bool) -> bool:
 
 
 def normalize_rel_audio_path(raw_path: str) -> Optional[str]:
-    """Convert './audio/arabic/u1-l1.mp3' -> 'arabic/u1-l1.mp3'."""
     if not raw_path or not isinstance(raw_path, str):
         return None
     clean = raw_path.strip().replace("\\", "/")
@@ -88,47 +107,21 @@ def normalize_rel_audio_path(raw_path: str) -> Optional[str]:
     return clean
 
 
-def smooth_punctuation_pauses(text: str, lang: str = "ar") -> str:
-    """
-    Smooths text punctuation so Neural TTS voices insert natural, unhurried breathing
-    pauses after commas, colons, periods, and list separators without speaking symbols.
-    """
+def clean_text_for_tts(text: str) -> str:
+    """Normalize whitespace and stray formatting while keeping Arabic diacritics & punctuation intact."""
     if not text:
         return ""
-
     t = text.strip()
-    # Normalize unicode whitespace and line breaks into clean sentence pauses
-    t = re.sub(r"[\r\n]+", ". ", t)
-    t = re.sub(r"[•▪●◦]", "، " if lang == "ar" else ", ", t)
-
-    # Remove decorative guillemets/quotes/brackets that can cause awkward prosody
-    t = re.sub(r"[«»\"“”\[\]]", "", t)
-
-    if lang == "ar":
-        # Convert dashes and slashes between clauses into natural Arabic comma pauses
-        t = re.sub(r"\s*[—–]\s*", "، ", t)
-        t = re.sub(r"\s*/\s*", "، ", t)
-        # Smooth comma/semicolon/colon pauses (double space + Arabic comma cues Neural TTS breather)
-        t = re.sub(r"\s*([،؛:])\s*", r"\1  ", t)
-        # Ensure clean sentence break pause after periods, Arabic question marks, exclamations
-        t = re.sub(r"\s*([.؟!])\s*", r"\1 ... ", t)
-        # Collapse excessive ellipses or spaces
-        t = re.sub(r"(?:\s*\.\.\.\s*){2,}", " ... ", t)
-        t = re.sub(r"[ \t]{3,}", "  ", t)
-        t = t.strip(" .،؛")
-        if t and t[-1] not in ".؟!":
-            t += "."
-    else:
-        t = re.sub(r"\s*[—–/]\s*", ", ", t)
-        t = re.sub(r"\s*([,;:])\s*", r"\1  ", t)
-        t = re.sub(r"\s*([.?!])\s*", r"\1 ... ", t)
-        t = re.sub(r"(?:\s*\.\.\.\s*){2,}", " ... ", t)
-        t = re.sub(r"[ \t]{3,}", "  ", t)
-        t = t.strip(" .,;")
-        if t and t[-1] not in ".?!":
-            t += "."
-
+    t = re.sub(r"[\r\n]+", " ", t)
+    t = re.sub(r"\s{2,}", " ", t)
     return t
+
+
+def build_tts_prompt(job: AudioJob) -> str:
+    body = clean_text_for_tts(job.text)
+    if job.lang == "en":
+        return f"{ENGLISH_TEACHER_INSTRUCTION}\n\n{body}"
+    return f"{ARABIC_TEACHER_INSTRUCTION}\n\n{body}"
 
 
 def collect_audio_jobs(subjects_dir: Path, subject_filter: str = "all") -> List[AudioJob]:
@@ -151,12 +144,11 @@ def collect_audio_jobs(subjects_dir: Path, subject_filter: str = "all") -> List[
         seen_paths.add(rel)
         jobs.append(AudioJob(rel_audio_path=rel, text=clean_text, lang=lang, source=source, kind=kind))
 
-    # Build ordered list of JSON files
     all_json = sorted(subjects_dir.glob("*.json"))
     order_rank = {name: idx for idx, name in enumerate(SUBJECT_ORDER)}
     all_json.sort(key=lambda p: (order_rank.get(p.name, 999), p.name))
 
-    # Pass 1: Collect all primary lesson audio files first (so TEST_MODE previews real lessons!)
+    # Pass 1: Primary lessons first (so TEST_MODE previews real Arabic lessons)
     for jf in all_json:
         if jf.name == "wordsIndex.json":
             continue
@@ -164,7 +156,6 @@ def collect_audio_jobs(subjects_dir: Path, subject_filter: str = "all") -> List[
         for unit in data.get("units", []):
             for lesson in unit.get("lessons", []):
                 lid = lesson.get("id", "unknown")
-                # Primary lesson explanation audio (always Arabic narration in this curriculum)
                 if lesson.get("audioFile"):
                     lesson_text = (
                         lesson.get("audioText")
@@ -172,7 +163,6 @@ def collect_audio_jobs(subjects_dir: Path, subject_filter: str = "all") -> List[
                         or lesson.get("title")
                         or ""
                     )
-                    # Note: english.json audioText is Arabic guidance, while audioEnText is English
                     is_en_only = (
                         lesson.get("audioLang", "").lower().startswith("en")
                         and not re.search(r"[\u0600-\u06FF]", lesson_text)
@@ -189,12 +179,11 @@ def collect_audio_jobs(subjects_dir: Path, subject_filter: str = "all") -> List[
                 en_text = lesson.get("audioEnText")
                 en_file = lesson.get("audioEnFile")
                 if not en_file and en_text and lesson.get("audioFile"):
-                    # Derive exact existing convention: ./audio/english/u1-l1.mp3 -> ./audio/english/u1-l1-en.mp3
                     en_file = re.sub(r"\.mp3$", "-en.mp3", lesson["audioFile"])
                 if en_file and en_text:
                     add_job(en_file, en_text, "en", f"{jf.name}:{lid}:en", "lesson_en")
 
-    # Pass 2: Collect vocabulary & bilingual word MP3s from lessons
+    # Pass 2: Vocabulary & bilingual word MP3s
     for jf in all_json:
         if jf.name == "wordsIndex.json":
             continue
@@ -210,7 +199,7 @@ def collect_audio_jobs(subjects_dir: Path, subject_filter: str = "all") -> List[
                     if b.get("audioFile") and b.get("en"):
                         add_job(b["audioFile"], b["en"], "en", f"{jf.name}:{lid}:bilingual", "bilingual")
 
-    # Pass 3: Catch any remaining word MP3s from wordsIndex.json
+    # Pass 3: Remaining entries in wordsIndex.json
     words_index_path = subjects_dir / "wordsIndex.json"
     if words_index_path.exists():
         wdata = json.loads(words_index_path.read_text(encoding="utf-8"))
@@ -228,11 +217,68 @@ def collect_audio_jobs(subjects_dir: Path, subject_filter: str = "all") -> List[
     return jobs
 
 
-def compress_to_64k_mono(ffmpeg_bin: str, src_mp3: Path, dst_mp3: Path) -> None:
+def find_ffmpeg() -> Optional[str]:
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    remotion_ff = REPO_ROOT / "promo-video" / "node_modules" / "@remotion" / "compositor-linux-x64-gnu" / "ffmpeg"
+    if remotion_ff.exists():
+        return str(remotion_ff)
+    return None
+
+
+def extract_audio_from_response(response) -> Tuple[bytes, str]:
+    """Extract raw audio bytes & MIME type from a google-genai GenerateContentResponse."""
+    candidates = getattr(response, "candidates", None) or []
+    for cand in candidates:
+        content = getattr(cand, "content", None)
+        parts = getattr(content, "parts", None) or []
+        for part in parts:
+            inline = getattr(part, "inline_data", None)
+            if inline and getattr(inline, "data", None):
+                raw = inline.data
+                if isinstance(raw, str):
+                    raw = base64.b64decode(raw)
+                mime = getattr(inline, "mime_type", None) or "audio/L16;codec=pcm;rate=24000"
+                return bytes(raw), mime
+    raise RuntimeError("Gemini TTS returned no inline audio data in response.")
+
+
+def write_input_audio(raw_bytes: bytes, mime_type: str, tmpdir: Path) -> Path:
     """
-    Compresses raw TTS MP3 to 64kbps mono 24kHz MP3 with gentle loudness normalization
-    and brief 120ms silence padding so playback never clips at start/end on Android WebView.
+    Wraps raw PCM linear16 (`audio/L16;codec=pcm;rate=24000`) into a standard WAV container
+    so ffmpeg encodes it reliably across all platforms. Passes WAV/MP3/OGG straight through.
     """
+    ml = (mime_type or "").lower()
+    is_wav = raw_bytes[:4] == b"RIFF" or "wav" in ml
+    is_mp3 = raw_bytes[:3] == b"ID3" or (len(raw_bytes) >= 2 and raw_bytes[0] == 0xFF and (raw_bytes[1] & 0xE0) == 0xE0) or "mpeg" in ml or "mp3" in ml
+
+    if is_wav:
+        p = tmpdir / "input.wav"
+        p.write_bytes(raw_bytes)
+        return p
+    if is_mp3:
+        p = tmpdir / "input.mp3"
+        p.write_bytes(raw_bytes)
+        return p
+
+    # Default: Gemini native TTS returns signed 16-bit little-endian mono PCM (24000 Hz)
+    rate_match = re.search(r"rate=(\d+)", ml)
+    sample_rate = int(rate_match.group(1)) if rate_match else 24000
+    ch_match = re.search(r"channels=(\d+)", ml)
+    channels = int(ch_match.group(1)) if ch_match else 1
+
+    wav_path = tmpdir / "input.wav"
+    with wave.open(str(wav_path), "wb") as wf:
+        wf.setnchannels(channels)
+        wf.setsampwidth(2)  # 16-bit PCM
+        wf.setframerate(sample_rate)
+        wf.writeframes(raw_bytes)
+    return wav_path
+
+
+def transcode_to_64k_mono_mp3(ffmpeg_bin: str, src_audio: Path, dst_mp3: Path) -> None:
+    """Transcode Gemini TTS audio cleanly to 64kbps mono 24kHz MP3 with normalized loudness."""
     dst_mp3.parent.mkdir(parents=True, exist_ok=True)
     cmd = [
         ffmpeg_bin,
@@ -241,7 +287,7 @@ def compress_to_64k_mono(ffmpeg_bin: str, src_mp3: Path, dst_mp3: Path) -> None:
         "-loglevel",
         "error",
         "-i",
-        str(src_mp3),
+        str(src_audio),
         "-af",
         "loudnorm=I=-16:TP=-1.5:LRA=11,apad=pad_dur=0.15",
         "-ac",
@@ -261,124 +307,151 @@ def compress_to_64k_mono(ffmpeg_bin: str, src_mp3: Path, dst_mp3: Path) -> None:
         raise RuntimeError(f"ffmpeg failed ({res.returncode}): {res.stderr.strip()}")
 
 
-async def synthesize_one(
-    job: AudioJob,
-    *,
-    ar_voice: str,
-    en_voice: str,
-    pitch: str,
-    rate: str,
-    output_dir: Path,
-    mirror_dir: Optional[Path],
-    ffmpeg_bin: Optional[str],
-    skip_existing: bool,
-    sem: asyncio.Semaphore,
-) -> dict:
-    dst_path = output_dir / job.rel_audio_path
-    if skip_existing and dst_path.exists() and dst_path.stat().st_size > 512:
-        return {"path": f"audio/{job.rel_audio_path}", "status": "skipped", "bytes": dst_path.stat().st_size}
-
-    voice = en_voice if job.lang == "en" else ar_voice
-    # Keep English words crisp & natural; apply warm pitch/rate to Arabic and gentle rate to English
-    eff_pitch = pitch if job.lang == "ar" else "+0Hz"
-    eff_rate = rate if job.lang == "ar" else "-5%"
-    smoothed_text = smooth_punctuation_pauses(job.text, job.lang)
-
-    async with sem:
-        last_err = None
-        for attempt in range(1, 4):
-            try:
-                with tempfile.TemporaryDirectory() as tmpdir:
-                    raw_mp3 = Path(tmpdir) / "raw.mp3"
-                    comm = edge_tts.Communicate(
-                        text=smoothed_text,
-                        voice=voice,
-                        rate=eff_rate,
-                        pitch=eff_pitch,
-                    )
-                    await comm.save(str(raw_mp3))
-
-                    if not raw_mp3.exists() or raw_mp3.stat().st_size < 100:
-                        raise RuntimeError("edge-tts produced empty MP3")
-
-                    dst_path.parent.mkdir(parents=True, exist_ok=True)
-                    if ffmpeg_bin:
-                        await asyncio.to_thread(compress_to_64k_mono, ffmpeg_bin, raw_mp3, dst_path)
-                    else:
-                        shutil.copy2(raw_mp3, dst_path)
-
-                    if mirror_dir is not None:
-                        mirror_dst = mirror_dir / job.rel_audio_path
-                        mirror_dst.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copy2(dst_path, mirror_dst)
-
-                    return {
-                        "path": f"audio/{job.rel_audio_path}",
-                        "source": job.source,
-                        "lang": job.lang,
-                        "voice": voice,
-                        "pitch": eff_pitch,
-                        "rate": eff_rate,
-                        "status": "generated",
-                        "bytes": dst_path.stat().st_size,
-                    }
-            except Exception as exc:
-                last_err = str(exc)
-                if attempt < 3:
-                    await asyncio.sleep(1.5 * attempt)
-
-        return {
-            "path": f"audio/{job.rel_audio_path}",
-            "source": job.source,
-            "status": "failed",
-            "error": last_err or "unknown error",
-        }
-
-
-def find_ffmpeg() -> Optional[str]:
-    found = shutil.which("ffmpeg")
-    if found:
-        return found
-    # Fallback to Remotion's bundled ffmpeg if present in workspace
-    remotion_ff = REPO_ROOT / "promo-video" / "node_modules" / "@remotion" / "compositor-linux-x64-gnu" / "ffmpeg"
-    if remotion_ff.exists():
-        return str(remotion_ff)
+def parse_retry_delay_seconds(err_text: str) -> Optional[float]:
+    m = re.search(r"retry(?:\s+in|\s+after|Delay[\"']?\s*[:=]\s*[\"']?)?\s*(\d+(?:\.\d+)?)\s*s", err_text, re.I)
+    if m:
+        return min(120.0, max(5.0, float(m.group(1)) + 2.0))
     return None
 
 
-async def run_batch(args: argparse.Namespace) -> int:
-    if edge_tts is None and not args.dry_run:
-        print("[ERROR] `edge-tts` is not installed. Run: pip install edge-tts", file=sys.stderr)
-        return 1
+def load_upgrade_tracker(tracker_path: Path) -> Dict[str, dict]:
+    if tracker_path.exists():
+        try:
+            data = json.loads(tracker_path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+        except Exception:
+            pass
+    return {}
 
-    ffmpeg_bin = find_ffmpeg()
-    if not ffmpeg_bin and not args.dry_run:
-        print("[WARN] ffmpeg not found — MP3s will be saved directly without 64kbps mono re-encoding.")
-    else:
-        print(f"[INFO] Using ffmpeg: {ffmpeg_bin}")
 
+def save_upgrade_tracker(tracker_path: Path, tracker: Dict[str, dict]) -> None:
+    tracker_path.parent.mkdir(parents=True, exist_ok=True)
+    tracker_path.write_text(json.dumps(tracker, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def synthesize_with_gemini(
+    client,
+    job: AudioJob,
+    *,
+    model: str,
+    voice: str,
+    ffmpeg_bin: str,
+    output_dir: Path,
+    mirror_dir: Optional[Path],
+    max_retries: int,
+) -> dict:
+    prompt = build_tts_prompt(job)
+    dst_path = output_dir / job.rel_audio_path
+    last_err = None
+
+    for attempt in range(1, max_retries + 1):
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_modalities=["AUDIO"],
+                    speech_config=types.SpeechConfig(
+                        voice_config=types.VoiceConfig(
+                            prebuilt_voice_config=types.PrebuiltVoiceConfig(
+                                voice_name=voice,
+                            )
+                        )
+                    ),
+                ),
+            )
+            raw_bytes, mime_type = extract_audio_from_response(response)
+            if len(raw_bytes) < 200:
+                raise RuntimeError(f"Audio payload unexpectedly small ({len(raw_bytes)} bytes)")
+
+            with tempfile.TemporaryDirectory() as tmpdir:
+                in_path = write_input_audio(raw_bytes, mime_type, Path(tmpdir))
+                transcode_to_64k_mono_mp3(ffmpeg_bin, in_path, dst_path)
+
+            if mirror_dir is not None:
+                mirror_dst = mirror_dir / job.rel_audio_path
+                mirror_dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(dst_path, mirror_dst)
+
+            return {
+                "path": f"audio/{job.rel_audio_path}",
+                "source": job.source,
+                "lang": job.lang,
+                "model": model,
+                "voice": voice,
+                "mime_in": mime_type,
+                "status": "generated",
+                "bytes": dst_path.stat().st_size,
+            }
+        except Exception as exc:
+            last_err = str(exc)
+            err_up = last_err.upper()
+            is_permanent = any(
+                k in err_up
+                for k in ("INVALID_ARGUMENT", "PERMISSION_DENIED", "UNAUTHENTICATED", "NOT_FOUND", "API_KEY_INVALID")
+            ) and "429" not in err_up and "RESOURCE_EXHAUSTED" not in err_up
+            if is_permanent:
+                print(f"  [ERROR] Permanent API error on audio/{job.rel_audio_path}: {last_err}", file=sys.stderr)
+                break
+            is_rate_limit = any(k in err_up for k in ("429", "RESOURCE_EXHAUSTED", "RATE", "QUOTA", "503", "UNAVAILABLE"))
+            if attempt < max_retries:
+                suggested = parse_retry_delay_seconds(last_err)
+                backoff = suggested if suggested else min(90.0, (12.0 if is_rate_limit else 4.0) * (2 ** (attempt - 1)))
+                print(
+                    f"  [RETRY {attempt}/{max_retries - 1}] audio/{job.rel_audio_path} "
+                    f"({('rate-limit' if is_rate_limit else 'transient')}): sleeping {backoff:.1f}s..."
+                )
+                time.sleep(backoff)
+            else:
+                break
+
+    return {
+        "path": f"audio/{job.rel_audio_path}",
+        "source": job.source,
+        "status": "failed",
+        "error": last_err or "unknown error",
+    }
+
+
+def run_batch(args: argparse.Namespace) -> int:
     all_jobs = collect_audio_jobs(SUBJECTS_DIR, args.subject_filter)
     total_found = len(all_jobs)
 
     if args.test_mode:
         jobs = all_jobs[: args.test_limit]
         print(
-            f"[TEST_MODE=true] Generating first {len(jobs)} of {total_found} mapped MP3 files "
-            f"(voice={args.voice}, pitch={args.pitch}, rate={args.rate})"
+            f"[TEST_MODE=true] Generating first {len(jobs)} of {total_found} mapped MP3s "
+            f"(model={args.model}, voice={args.voice})"
         )
     else:
         jobs = all_jobs
         print(
-            f"[TEST_MODE=false] Generating ALL {len(jobs)} mapped MP3 files "
-            f"(voice={args.voice}, pitch={args.pitch}, rate={args.rate}, concurrency={args.concurrency})"
+            f"[TEST_MODE=false] Processing ALL {len(jobs)} mapped MP3s "
+            f"(model={args.model}, voice={args.voice}, delay={args.min_delay}s, skip_existing={args.skip_existing})"
         )
 
     if args.dry_run:
         print(f"[DRY RUN] Total mapped audio files: {total_found} | Selected: {len(jobs)}")
-        for j in jobs[:10]:
-            preview = smooth_punctuation_pauses(j.text, j.lang)[:90]
-            print(f"  - audio/{j.rel_audio_path} [{j.lang} | {j.kind}] -> {preview}...")
+        for j in jobs[:5]:
+            print(f"  - audio/{j.rel_audio_path} [{j.lang} | {j.kind}]")
+            print(f"    Prompt: {build_tts_prompt(j)[:150]}...")
         return 0
+
+    if genai is None or types is None:
+        print("[ERROR] `google-genai` SDK is not installed. Run: pip install google-genai", file=sys.stderr)
+        return 1
+
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        print("[ERROR] GEMINI_API_KEY environment variable is not set.", file=sys.stderr)
+        return 1
+
+    ffmpeg_bin = find_ffmpeg()
+    if not ffmpeg_bin:
+        print("[ERROR] `ffmpeg` is required to convert Gemini TTS audio to 64kbps mono MP3.", file=sys.stderr)
+        return 1
+    print(f"[INFO] Using ffmpeg: {ffmpeg_bin}")
 
     output_dir = Path(args.output_dir)
     if not output_dir.is_absolute():
@@ -391,37 +464,71 @@ async def run_batch(args: argparse.Namespace) -> int:
         mirror_dir = pack_audio
         print(f"[INFO] Mirroring generated MP3s to local pack dir: {mirror_dir}")
 
-    sem = asyncio.Semaphore(max(1, args.concurrency))
+    tracker_path = output_dir / ".gemini-tts-upgraded.json"
+    tracker = load_upgrade_tracker(tracker_path)
+
+    use_vertex_express = env_bool("USE_VERTEXAI", api_key.startswith("AQ."))
+    effective_model = args.model
+    if use_vertex_express:
+        # Vertex AI / Gemini Platform Express Mode drops the `-preview-` infix on 2.5 TTS models
+        if effective_model == "gemini-2.5-flash-preview-tts":
+            effective_model = "gemini-2.5-flash-tts"
+        elif effective_model == "gemini-2.5-pro-preview-tts":
+            effective_model = "gemini-2.5-pro-tts"
+        print(f"[INFO] Detected Express Mode API key -> using vertexai=True (model={effective_model})")
+        client = genai.Client(vertexai=True, api_key=api_key)
+    else:
+        print(f"[INFO] Using Gemini Developer API (model={effective_model})")
+        client = genai.Client(api_key=api_key)
+
     started = time.time()
     results = []
-    done = 0
+    last_call_ts = 0.0
 
-    tasks = [
-        asyncio.create_task(
-            synthesize_one(
-                job,
-                ar_voice=args.voice,
-                en_voice=args.en_voice,
-                pitch=args.pitch,
-                rate=args.rate,
-                output_dir=output_dir,
-                mirror_dir=mirror_dir,
-                ffmpeg_bin=ffmpeg_bin,
-                skip_existing=args.skip_existing,
-                sem=sem,
-            )
+    for idx, job in enumerate(jobs, start=1):
+        rel_key = f"audio/{job.rel_audio_path}"
+        dst_path = output_dir / job.rel_audio_path
+
+        # Resume support: skip files already upgraded with Gemini TTS (or existing when requested)
+        if args.skip_existing and dst_path.exists() and dst_path.stat().st_size > 1024:
+            if rel_key in tracker:
+                res = {"path": rel_key, "status": "skipped", "bytes": dst_path.stat().st_size}
+                results.append(res)
+                if args.test_mode or idx % 25 == 0 or idx == len(jobs):
+                    print(f"[{idx}/{len(jobs)}] SKIPPED   {rel_key} (already Gemini-upgraded)")
+                continue
+
+        # Respect free-tier RPM rate limit between consecutive API calls
+        if last_call_ts > 0 and args.min_delay > 0:
+            elapsed_since = time.time() - last_call_ts
+            if elapsed_since < args.min_delay:
+                time.sleep(args.min_delay - elapsed_since)
+
+        last_call_ts = time.time()
+        res = synthesize_with_gemini(
+            client,
+            job,
+            model=effective_model,
+            voice=args.voice,
+            ffmpeg_bin=ffmpeg_bin,
+            output_dir=output_dir,
+            mirror_dir=mirror_dir,
+            max_retries=args.max_retries,
         )
-        for job in jobs
-    ]
-
-    for coro in asyncio.as_completed(tasks):
-        res = await coro
         results.append(res)
-        done += 1
-        if args.test_mode or done % 25 == 0 or done == len(jobs):
-            status_tag = res.get("status", "?")
-            size_kb = round(res.get("bytes", 0) / 1024, 1)
-            print(f"[{done}/{len(jobs)}] {status_tag.upper():9s} {res['path']} ({size_kb} KB)")
+
+        if res["status"] == "generated":
+            tracker[rel_key] = {
+                "model": effective_model,
+                "voice": args.voice,
+                "bytes": res["bytes"],
+                "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            }
+            # Persist tracker incrementally so interrupted runs can resume immediately
+            save_upgrade_tracker(tracker_path, tracker)
+
+        size_kb = round(res.get("bytes", 0) / 1024, 1)
+        print(f"[{idx}/{len(jobs)}] {res['status'].upper():9s} {rel_key} ({size_kb} KB)")
 
     elapsed = round(time.time() - started, 1)
     generated = [r for r in results if r["status"] == "generated"]
@@ -430,11 +537,11 @@ async def run_batch(args: argparse.Namespace) -> int:
     total_mb = round(sum(r.get("bytes", 0) for r in generated) / (1024 * 1024), 2)
 
     report = {
-        "test_mode": args.test_mode,
+        "engine": "google-genai-gemini-tts",
+        "backend": "vertexai-express" if use_vertex_express else "gemini-developer-api",
+        "model": effective_model,
         "voice": args.voice,
-        "en_voice": args.en_voice,
-        "pitch": args.pitch,
-        "rate": args.rate,
+        "test_mode": args.test_mode,
         "total_mapped": total_found,
         "selected": len(jobs),
         "generated": len(generated),
@@ -442,9 +549,8 @@ async def run_batch(args: argparse.Namespace) -> int:
         "failed": len(failed),
         "generated_mb": total_mb,
         "elapsed_seconds": elapsed,
-        "files": sorted(results, key=lambda x: x["path"]),
+        "files": results,
     }
-
     report_path = output_dir / "generation-report.json"
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -464,7 +570,7 @@ async def run_batch(args: argparse.Namespace) -> int:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Regenerate curriculum MP3 files with high-quality human-like Edge Neural TTS."
+        description="Regenerate curriculum MP3 files with Google Gemini Native TTS."
     )
     parser.add_argument(
         "--test-mode",
@@ -479,29 +585,31 @@ def parse_args() -> argparse.Namespace:
         help="Number of files to generate in TEST_MODE (default: 5).",
     )
     parser.add_argument(
+        "--model",
+        default=os.environ.get("MODEL", "gemini-2.5-flash-preview-tts"),
+        help="Gemini TTS model (default: gemini-2.5-flash-preview-tts).",
+    )
+    parser.add_argument(
         "--voice",
-        default=os.environ.get("VOICE", "ar-SA-ZariyahNeural"),
-        help="Arabic Edge TTS voice (default: ar-SA-ZariyahNeural).",
+        default=os.environ.get("VOICE", "Aoede"),
+        help="Gemini prebuilt voice name (default: Aoede; also Leda, Kore, Zephyr, Sulafat).",
     )
     parser.add_argument(
-        "--en-voice",
-        default=os.environ.get("EN_VOICE", "en-US-AriaNeural"),
-        help="English Edge TTS voice for English lessons/words (default: en-US-AriaNeural).",
+        "--min-delay",
+        type=float,
+        default=float(os.environ.get("MIN_DELAY_SEC", "6.5")),
+        help="Minimum delay in seconds between API calls for free-tier RPM safety (default: 6.5).",
     )
     parser.add_argument(
-        "--pitch",
-        default=os.environ.get("PITCH", "+10Hz"),
-        help="Pitch shift for Arabic voice (default: +10Hz).",
-    )
-    parser.add_argument(
-        "--rate",
-        default=os.environ.get("RATE", "-3%"),
-        help="Speaking rate for Arabic voice (default: -3%%).",
+        "--max-retries",
+        type=int,
+        default=int(os.environ.get("MAX_RETRIES", "5")),
+        help="Max exponential backoff retries per file (default: 5).",
     )
     parser.add_argument(
         "--subject-filter",
         default=os.environ.get("SUBJECT_FILTER", "all"),
-        help="Filter by audio subfolder (all, arabic, math, science, islamic, civic, history_geo, english, activity, math_activity, words).",
+        help="Filter by audio subfolder (all, arabic, islamic, math, science, civic, history_geo, english, activity, math_activity, words).",
     )
     parser.add_argument(
         "--output-dir",
@@ -509,16 +617,10 @@ def parse_args() -> argparse.Namespace:
         help="Output directory root for generated MP3 files (default: public/audio).",
     )
     parser.add_argument(
-        "--concurrency",
-        type=int,
-        default=int(os.environ.get("CONCURRENCY", "4")),
-        help="Max concurrent synthesis workers (default: 4).",
-    )
-    parser.add_argument(
         "--skip-existing",
-        action="store_true",
-        default=env_bool("SKIP_EXISTING", False),
-        help="Skip files that already exist and are non-empty.",
+        type=lambda s: str(s).lower() in ("1", "true", "yes", "on"),
+        default=env_bool("SKIP_EXISTING", True),
+        help="Skip files already recorded in .gemini-tts-upgraded.json (default: true).",
     )
     parser.add_argument(
         "--no-mirror-pack",
@@ -530,10 +632,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="List mapped MP3 files and smoothed texts without calling edge-tts.",
+        help="Verify all 1,267 mapped MP3 filenames and prompts without calling Gemini API.",
     )
     return parser.parse_args()
 
 
 if __name__ == "__main__":
-    sys.exit(asyncio.run(run_batch(parse_args())))
+    sys.exit(run_batch(parse_args()))

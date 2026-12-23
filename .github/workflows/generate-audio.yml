@@ -1,10 +1,10 @@
-name: Generate Human-Like Arabic Audio (Edge TTS)
+name: Generate Human-Like Arabic Audio (Gemini TTS)
 
 on:
   workflow_dispatch:
     inputs:
       test_mode:
-        description: "TEST_MODE: Only generate first 5 MP3 samples for quality check"
+        description: "TEST_MODE: Only generate first 5 MP3 samples for quality listening"
         type: boolean
         required: true
         default: true
@@ -14,27 +14,27 @@ on:
         required: false
         default: "5"
       voice:
-        description: "Arabic Neural Voice (edge-tts)"
+        description: "Gemini Prebuilt Expressive Voice"
         type: choice
         required: true
-        default: "ar-SA-ZariyahNeural"
+        default: "Aoede"
         options:
-          - "ar-SA-ZariyahNeural"
-          - "ar-DZ-AminaNeural"
-          - "ar-EG-SalmaNeural"
-          - "ar-MA-MounaNeural"
-          - "ar-TN-ReemNeural"
-          - "ar-SA-HamedNeural"
-      pitch:
-        description: "Voice pitch shift (e.g. +10Hz for warm child-friendly tone)"
+          - "Aoede"
+          - "Leda"
+          - "Kore"
+          - "Zephyr"
+          - "Sulafat"
+          - "Puck"
+      model:
+        description: "Gemini TTS Model"
         type: string
-        required: true
-        default: "+10Hz"
-      rate:
-        description: "Speaking rate (e.g. -3% for clear 3rd-grade reading)"
+        required: false
+        default: "gemini-2.5-flash-preview-tts"
+      min_delay_sec:
+        description: "Seconds between requests (safe pacing for free-tier RPM)"
         type: string
-        required: true
-        default: "-3%"
+        required: false
+        default: "6.5"
       subject_filter:
         description: "Filter by subject folder (or 'all' for all 1,267 files)"
         type: choice
@@ -53,10 +53,10 @@ on:
           - "math_activity"
           - "words"
       skip_existing:
-        description: "Skip already existing MP3 files (useful for resuming)"
+        description: "Resume mode: skip files already upgraded by Gemini TTS"
         type: boolean
         required: false
-        default: false
+        default: true
       commit_to_repo:
         description: "Commit generated MP3s back to repo (ignored when TEST_MODE=true)"
         type: boolean
@@ -69,7 +69,7 @@ permissions:
 jobs:
   generate-audio:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
 
     steps:
       - name: Checkout repository
@@ -80,23 +80,23 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install edge-tts and ffmpeg
+      - name: Install google-genai and ffmpeg
         run: |
-          python3 -m pip install --upgrade pip edge-tts
+          python3 -m pip install --upgrade pip google-genai
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
           ffmpeg -version | head -n 1
 
-      - name: Generate MP3 audio files
+      - name: Generate expressive MP3 audio via Gemini TTS
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TEST_MODE: ${{ inputs.test_mode }}
           TEST_LIMIT: ${{ inputs.test_limit }}
+          MODEL: ${{ inputs.model }}
           VOICE: ${{ inputs.voice }}
-          PITCH: ${{ inputs.pitch }}
-          RATE: ${{ inputs.rate }}
+          MIN_DELAY_SEC: ${{ inputs.min_delay_sec }}
           SUBJECT_FILTER: ${{ inputs.subject_filter }}
           SKIP_EXISTING: ${{ inputs.skip_existing }}
-          CONCURRENCY: "4"
           OUTPUT_DIR: ${{ inputs.test_mode && 'audio-test-output' || 'public/audio' }}
         run: |
           python3 scripts/regenerate_audio.py --no-mirror-pack
@@ -105,7 +105,7 @@ jobs:
         if: ${{ inputs.test_mode }}
         uses: actions/upload-artifact@v4
         with:
-          name: test-audio-samples-${{ inputs.voice }}
+          name: gemini-tts-samples-${{ inputs.voice }}
           path: audio-test-output/
           retention-days: 14
 
@@ -113,11 +113,11 @@ jobs:
         if: ${{ !inputs.test_mode }}
         uses: actions/upload-artifact@v4
         with:
-          name: full-audio-generation-report
+          name: gemini-tts-full-report
           path: public/audio/generation-report.json
           retention-days: 14
 
-      - name: Commit and push generated MP3 files (Full Mode)
+      - name: Commit and push upgraded MP3 files (Full Mode)
         if: ${{ !inputs.test_mode && inputs.commit_to_repo }}
         run: |
           rm -f public/audio/generation-report.json
@@ -128,6 +128,6 @@ jobs:
             echo "No audio changes to commit."
           else
             COUNT=$(git diff --cached --name-only | grep -c '\.mp3$' || true)
-            git commit -m "chore(audio): regenerate ${COUNT} neural Arabic MP3s (${{ inputs.voice }}, ${{ inputs.pitch }}, ${{ inputs.rate }}) [skip ci]"
+            git commit -m "chore(audio): upgrade ${COUNT} MP3s with Gemini TTS (${{ inputs.voice }}) [skip ci]"
             git push
           fi
