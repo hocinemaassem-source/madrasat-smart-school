@@ -60,6 +60,114 @@
     ]
   },
   {
+    "id": "arabic_adab_alhadith",
+    "title": "أنشودة آداب الحديث",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_adab_alhadith.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "استمع إلى أنشودة آداب الحديث وردّد معها" }
+    ]
+  },
+  {
+    "id": "arabic_alaayad",
+    "title": "أنشودة الأعياد",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_alaayad.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "استمع إلى أنشودة الأعياد وردّد معها" }
+    ]
+  },
+  {
+    "id": "arabic_alalam",
+    "title": "أنشودة العَلَم",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_alalam.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "استمع إلى أنشودة العَلَم وردّد معها" }
+    ]
+  },
+  {
+    "id": "arabic_alburtuqala",
+    "title": "أنشودة البرتقالة",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_alburtuqala.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "استمع إلى أنشودة البرتقالة وردّد معها" }
+    ]
+  },
+  {
+    "id": "arabic_alfakihani",
+    "title": "أنشودة الفاكهاني",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_alfakihani.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "استمع إلى أنشودة الفاكهاني وردّد معها" }
+    ]
+  },
+  {
+    "id": "arabic_alhasub",
+    "title": "أنشودة الحاسوب",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_alhasub.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "استمع إلى أنشودة الحاسوب وردّد معها" }
+    ]
+  },
+  {
+    "id": "arabic_almaa",
+    "title": "أنشودة الماء",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_almaa.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "استمع إلى أنشودة الماء وردّد معها" }
+    ]
+  },
+  {
+    "id": "arabic_almasrah",
+    "title": "أنشودة المسرح (يا رابع الفنون)",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_almasrah.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "استمع إلى أنشودة المسرح وردّد معها" }
+    ]
+  },
+  {
+    "id": "arabic_alqatira",
+    "title": "أنشودة القاطرة",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_alqatira.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "تجمّعوا وارتبطوا حذارِ أن تختلطوا" }
+    ]
+  },
+  {
+    "id": "arabic_annaht",
+    "title": "أنشودة النحت",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_annaht.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "استمع إلى أنشودة النحت وردّد معها" }
+    ]
+  },
+  {
+    "id": "arabic_kurat_alqadam",
+    "title": "أنشودة كرة القدم",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_kurat_alqadam.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "استمع إلى أنشودة كرة القدم وردّد معها" }
+    ]
+  },
+  {
+    "id": "arabic_sindbad",
+    "title": "أنشودة سندباد",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_sindbad.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "استمع إلى أنشودة سندباد وردّد معها" }
+    ]
+  },
+  {
     "id": "islamic_takathur",
     "title": "سورة التكاثر",
     "subject": "islamic",
