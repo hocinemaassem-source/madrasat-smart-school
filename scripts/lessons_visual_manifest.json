@@ -1,148 +1,1052 @@
 {
+  "version": "2.0",
   "style_suffixes": {
-    "lesson": "3D Pixar animation style, warm lighting, vibrant colors, child-friendly, NO text, NO letters, NO watermarks",
-    "autism": "calm pastel sensory-friendly 3D illustration, soft uncluttered cream background, NO text, NO letters, NO watermarks"
+    "identity": "3D Pixar animation style, soft warm studio lighting, vibrant friendly colors, modest Algerian educational theme, clean rounded character design, centered composition, no text, no letters, no words, no numbers, no logos, no watermark, no signature",
+    "chars": "3D Pixar animation style, warm golden lighting, vibrant child-friendly colors, modest Algerian cultural details, expressive friendly character, centered subject, no text, no letters, no words, no numbers, no logos, no watermark, no signature",
+    "bgs": "3D Pixar animation style, soft dreamy vertical portrait background 9:16, gentle depth of field, open uncluttered middle area for UI cards, warm peaceful lighting, modest Algerian scenery, no text, no letters, no words, no numbers, no logos, no watermark, no signature",
+    "chants": "3D Pixar animation style, joyful cinematic storytelling frame, warm glowing lighting, vibrant harmonious colors, child-friendly modest Algerian theme, no text, no letters, no words, no numbers, no logos, no watermark, no signature",
+    "autism": "calm pastel sensory-friendly 3D illustration, soft uncluttered cream background, gentle rounded shapes, low visual noise, reassuring friendly mood, no text, no letters, no words, no numbers, no logos, no watermark, no signature"
   },
-  "lessons": [
+  "identity": [
     {
-      "id": "arabic-u1-l2",
+      "id": "teacher_umm_abdelrahman",
+      "role": "teacher",
+      "title_ar": "المعلمة أم عبد الرحمان",
+      "output": "public/assets/identity/teacher_umm_abdelrahman.webp",
+      "prompt": "Portrait of a kind smiling modest Algerian female elementary school teacher in her 30s wearing a neat soft teal hijab and a modest navy blazer over a cream blouse, warm expressive eyes, holding a closed wooden pointer and a small flower, clearly a woman and gentle educator"
+    },
+    {
+      "id": "student_adam",
+      "role": "student",
+      "title_ar": "آدم",
+      "output": "public/assets/identity/student_adam.webp",
+      "prompt": "Portrait of a cheerful 8-year-old Algerian boy named Adam with short neatly styled dark wavy hair, warm hazel eyes, bright joyful smile, wearing a royal blue knitted school sweater over a crisp white collar shirt, holding a closed sky-blue notebook"
+    },
+    {
+      "id": "student_abdelrahman",
+      "role": "student",
+      "title_ar": "عبد الرحمان",
+      "output": "public/assets/identity/student_abdelrahman.webp",
+      "prompt": "Portrait of a friendly 9-year-old Algerian boy named Abdelrahman with straight combed dark brown hair, round warm brown eyes, gentle confident smile, wearing a modest emerald green polo shirt with a neat beige vest, holding a small brass compass and backpack strap, clearly distinct appearance from Adam"
+    },
+    {
+      "id": "autism_routine",
+      "role": "autism_section",
+      "style": "autism",
+      "title_ar": "الروتين اليومي",
+      "output": "public/assets/identity/autism_routine.webp",
+      "prompt": "Simple clear pastel 3D icon of a friendly wooden daily schedule board with three rounded visual tiles showing a rising sun, a toothbrush, and a cozy moon arranged neatly"
+    },
+    {
+      "id": "autism_pecs",
+      "role": "autism_section",
+      "style": "autism",
+      "title_ar": "التواصل بالصور",
+      "output": "public/assets/identity/autism_pecs.webp",
+      "prompt": "Simple clear pastel 3D icon of three overlapping rounded picture communication cards showing a red apple, a glass of pure water, and a gentle waving hand"
+    },
+    {
+      "id": "autism_emotions",
+      "role": "autism_section",
+      "style": "autism",
+      "title_ar": "المشاعر والتعبير",
+      "output": "public/assets/identity/autism_emotions.webp",
+      "prompt": "Simple clear pastel 3D icon of three gentle smiling rounded heart-shaped faces expressing happiness, calmness, and warmth arranged softly side by side"
+    },
+    {
+      "id": "autism_focus",
+      "role": "autism_section",
+      "style": "autism",
+      "title_ar": "التركيز والمطابقة",
+      "output": "public/assets/identity/autism_focus.webp",
+      "prompt": "Simple clear pastel 3D icon of smooth rounded puzzle pieces in mint green, sky blue, and soft yellow fitting together harmoniously with a tiny golden star"
+    }
+  ],
+  "chars": [
+    {
+      "id": "arabic_u1_l1_dining_table",
+      "subject": "arabic",
+      "title_ar": "حول مائدة الطعام",
+      "output": "public/assets/lessons/chars/arabic_u1_l1_dining_table.webp",
+      "prompt": "A warm Algerian family gathered modestly around a traditional wooden dining table with fresh bread, olives, oranges, and mint tea in a sunlit living room"
+    },
+    {
+      "id": "arabic_u1_l2_not_selfish",
       "subject": "arabic",
       "title_ar": "أنا لست أنانياً",
-      "output": "public/assets/lessons/arabic_u1_l2_not_selfish.webp",
-      "prompt": "A cheerful young boy sharing colorful toy blocks and fresh apples with his smiling friends in a cozy sunlit living room"
+      "output": "public/assets/lessons/chars/arabic_u1_l2_not_selfish.webp",
+      "prompt": "A generous young Algerian girl in a yellow cardigan happily sharing colorful wooden toy blocks and fresh red apples with two smiling classmates"
     },
     {
-      "id": "arabic-u1-l5",
+      "id": "arabic_u1_l5_promise",
       "subject": "arabic",
       "title_ar": "الوعد هو الوعد",
-      "output": "public/assets/lessons/arabic_u1_l5_promise.webp",
-      "prompt": "Two honest Algerian school friends shaking hands under an olive tree near a traditional stone courtyard, warm golden afternoon light"
+      "output": "public/assets/lessons/chars/arabic_u1_l5_promise.webp",
+      "prompt": "Two honest Algerian school friends wearing modest casual clothes shaking hands warmly under an ancient olive tree near a sunny stone courtyard"
     },
     {
-      "id": "arabic-u1-l7",
+      "id": "arabic_u1_l7_proud_rooster",
       "subject": "arabic",
       "title_ar": "الديك المغرور",
-      "output": "public/assets/lessons/arabic_u1_l7_proud_rooster.webp",
-      "prompt": "A proud colorful rooster strutting on a sunny farm fence while little chicks and a wise hen watch from the barn"
+      "output": "public/assets/lessons/chars/arabic_u1_l7_proud_rooster.webp",
+      "prompt": "A proud colorful rooster with shimmering feathers strutting on a sunny wooden farm fence while cute fluffy chicks and a calm wise hen watch from the barn"
     },
     {
-      "id": "arabic-u1-l8",
+      "id": "arabic_u1_l8_butterfly_ant",
       "subject": "arabic",
       "title_ar": "الفراشة والنملة",
-      "output": "public/assets/lessons/arabic_u1_l8_butterfly_ant.webp",
-      "prompt": "A delicate colorful butterfly landing near a hardworking little ant carrying a wheat grain in a blooming green meadow"
+      "output": "public/assets/lessons/chars/arabic_u1_l8_butterfly_ant.webp",
+      "prompt": "A delicate colorful butterfly resting near a hardworking smiling little ant carrying a golden wheat grain across a blooming green meadow"
     },
     {
-      "id": "arabic-si-lounis",
+      "id": "arabic_u2_eid_celebration",
+      "subject": "arabic",
+      "title_ar": "العيد والأفراح",
+      "output": "public/assets/lessons/chars/arabic_u2_eid_celebration.webp",
+      "prompt": "Joyful Algerian grandparents greeting visiting children in neat festive traditional attire with a tray of pastries and colorful balloons in a bright courtyard"
+    },
+    {
+      "id": "arabic_si_lounis_mill",
       "subject": "arabic",
       "title_ar": "مطحنة سي لونيس",
-      "output": "public/assets/lessons/arabic_si_lounis_mill.webp",
-      "prompt": "An old stone watermill by a sparkling mountain stream in Kabylie Algeria with a kind elderly miller holding a wooden grain scoop"
+      "output": "public/assets/lessons/chars/arabic_si_lounis_mill.webp",
+      "prompt": "Kind elderly Kabyle Algerian miller Si Lounis with a neat white beard and traditional wool vest standing beside an old stone watermill and sparkling mountain stream holding a wooden grain scoop"
     },
     {
-      "id": "arabic-music",
+      "id": "arabic_love_music",
       "subject": "arabic",
       "title_ar": "كم أحب الموسيقى",
-      "output": "public/assets/lessons/arabic_love_music.webp",
-      "prompt": "A joyful young girl playing a classical wooden oud in a bright music conservatory room with soft musical glow"
+      "output": "public/assets/lessons/chars/arabic_love_music.webp",
+      "prompt": "A joyful young Algerian girl with braided hair and modest pink dress playing a classical wooden oud in a cozy sunlit music room with soft golden sparkles"
     },
     {
-      "id": "math-u1-l1",
+      "id": "arabic_merchant_ramadan",
+      "subject": "arabic",
+      "title_ar": "التاجر والشهر الفضيل",
+      "output": "public/assets/lessons/chars/arabic_merchant_ramadan.webp",
+      "prompt": "A kind honest Algerian shopkeeper in a traditional white gandoura handing a basket of fresh dates and bread to a grateful neighbor under glowing brass Ramadan lanterns"
+    },
+    {
+      "id": "math_rachid_abacus",
       "subject": "math",
-      "title_ar": "الأعداد من 0 إلى 99",
-      "output": "public/assets/lessons/math_u1_l1_numbers.webp",
-      "prompt": "Colorful wooden counting abacus beads and stackable pastel cubes arranged neatly on a bright classroom desk"
+      "title_ar": "رشيد والأعداد",
+      "output": "public/assets/lessons/chars/math_rachid_abacus.webp",
+      "prompt": "Clever curious Algerian boy Rachid wearing round glasses and an orange sweater happily counting colorful wooden abacus beads and pastel cubes at a sunny wooden desk"
     },
     {
-      "id": "math-u1-l3",
+      "id": "math_u1_l3_lengths",
       "subject": "math",
       "title_ar": "مقارنة أطوال",
-      "output": "public/assets/lessons/math_u1_l3_lengths.webp",
-      "prompt": "Cute cartoon pencils, ribbons, and a wooden ruler lined up side by side on a sunny table to compare short and long"
+      "output": "public/assets/lessons/chars/math_u1_l3_lengths.webp",
+      "prompt": "A cheerful young carpenter girl named Yasmine in a denim apron comparing colorful pencils, silk ribbons, and a smooth wooden ruler side by side on a bright workshop table"
     },
     {
-      "id": "science-u1-l1",
+      "id": "math_u1_l4_grid_navigation",
+      "subject": "math",
+      "title_ar": "التنقل على مرصوفة",
+      "output": "public/assets/lessons/chars/math_u1_l4_grid_navigation.webp",
+      "prompt": "A playful little robot toy and a smiling boy with curly hair stepping carefully along colorful tiled courtyard squares following a treasure path"
+    },
+    {
+      "id": "math_geometry_builder",
+      "subject": "math",
+      "title_ar": "الأشكال والهندسة",
+      "output": "public/assets/lessons/chars/math_geometry_builder.webp",
+      "prompt": "A focused young Algerian architect boy stacking glossy 3D wooden cubes, cones, spheres, and colorful triangular blocks into a miniature castle on a sunny desk"
+    },
+    {
+      "id": "math_time_clock",
+      "subject": "math",
+      "title_ar": "قراءة الساعة والزمن",
+      "output": "public/assets/lessons/chars/math_time_clock.webp",
+      "prompt": "A friendly wise owl character holding a large round pastel wooden analog clock with colorful moving hands beside a sunny window showing morning light"
+    },
+    {
+      "id": "math_market_coins",
+      "subject": "math",
+      "title_ar": "الحساب والنقود",
+      "output": "public/assets/lessons/chars/math_market_coins.webp",
+      "prompt": "A smiling young grocer organizing shiny blank golden coins beside wicker baskets of oranges, pomegranates, and fresh tomatoes at a cheerful Algerian morning market"
+    },
+    {
+      "id": "science_u1_l1_varied_food",
       "subject": "science",
       "title_ar": "أغذيتي متنوعة",
-      "output": "public/assets/lessons/science_u1_l1_varied_food.webp",
-      "prompt": "A colorful wooden picnic table filled with fresh fruits, crisp vegetables, milk, bread, and honey in a sunny garden"
+      "output": "public/assets/lessons/chars/science_u1_l1_varied_food.webp",
+      "prompt": "A lively young Algerian girl nutritionist in a clean white apron presenting a wooden picnic table filled with colorful fruits, crisp vegetables, milk, whole bread, and golden honey"
     },
     {
-      "id": "science-u1-l3",
+      "id": "science_u1_l3_heartbeat",
       "subject": "science",
       "title_ar": "النبض ودقات القلب",
-      "output": "public/assets/lessons/science_u1_l3_heartbeat.webp",
-      "prompt": "A friendly young doctor child listening with a toy stethoscope to a happy teddy bear in a bright clinic"
+      "output": "public/assets/lessons/chars/science_u1_l3_heartbeat.webp",
+      "prompt": "A friendly young doctor boy wearing a neat little white coat gently listening with a toy stethoscope to a happy plush teddy bear in a bright sunlit clinic"
     },
     {
-      "id": "science-u2-l1",
+      "id": "science_u2_l1_animal_movement",
       "subject": "science",
       "title_ar": "أنماط التنقل عند الحيوان",
-      "output": "public/assets/lessons/science_u2_l1_animal_movement.webp",
-      "prompt": "A leaping gazelle, a swimming blue fish in a clear pond, and a soaring eagle over green hills in harmony"
+      "output": "public/assets/lessons/chars/science_u2_l1_animal_movement.webp",
+      "prompt": "A graceful leaping Saharan gazelle, a sparkling blue fish swimming in a clear oasis pond, and a soaring golden eagle above green Atlas hills in sunny harmony"
     },
     {
-      "id": "islamic-u1-l1",
+      "id": "science_electricity_lab",
+      "subject": "science",
+      "title_ar": "الدارة الكهربائية",
+      "output": "public/assets/lessons/chars/science_electricity_lab.webp",
+      "prompt": "A fascinated young Algerian girl scientist with safety goggles lighting up a warm glowing miniature light bulb connected with colorful insulated wires on a tidy wooden lab bench"
+    },
+    {
+      "id": "science_water_cycle",
+      "subject": "science",
+      "title_ar": "الماء وحالاته",
+      "output": "public/assets/lessons/chars/science_water_cycle.webp",
+      "prompt": "A curious young explorer boy watching sparkling clear water droplets evaporate toward fluffy white clouds over green hills and a gentle blue mountain stream"
+    },
+    {
+      "id": "science_plants_growth",
+      "subject": "science",
+      "title_ar": "نمو النباتات",
+      "output": "public/assets/lessons/chars/science_plants_growth.webp",
+      "prompt": "A cheerful Algerian grandmother botanist and a little girl watering tiny green sprouts in terracotta pots inside a sunny greenhouse full of blooming olive and mint plants"
+    },
+    {
+      "id": "islamic_u1_l1_pillars",
       "subject": "islamic",
-      "title_ar": "أركان الإسلام وأركان الإيمان",
-      "output": "public/assets/lessons/islamic_u1_l1_pillars.webp",
-      "prompt": "Five glowing golden marble pillars inside a peaceful sunlit mosque courtyard with olive trees and lanterns"
+      "title_ar": "أركان الإسلام والإيمان",
+      "output": "public/assets/lessons/chars/islamic_u1_l1_pillars.webp",
+      "prompt": "Five glowing carved marble pillars arranged inside a serene sunlit Maghrebi mosque courtyard with arched doorways, lush olive trees, and hanging brass lanterns"
     },
     {
-      "id": "islamic-u1-l6",
+      "id": "islamic_quran_circle",
+      "subject": "islamic",
+      "title_ar": "فضل تعلم القرآن",
+      "output": "public/assets/lessons/chars/islamic_quran_circle.webp",
+      "prompt": "A gentle modest Algerian elderly teacher sitting on a soft woven carpet in a peaceful sunlit mosque corner with three attentive children holding closed ornate wooden book stands"
+    },
+    {
+      "id": "islamic_u1_l6_parents",
       "subject": "islamic",
       "title_ar": "الإحسان للوالدين",
-      "output": "public/assets/lessons/islamic_u1_l6_parents.webp",
-      "prompt": "A kind child warmly offering a cup of mint tea and fresh dates to smiling parents in a cozy Algerian home"
+      "output": "public/assets/lessons/chars/islamic_u1_l6_parents.webp",
+      "prompt": "A kind respectful Algerian daughter wearing a soft pastel headscarf warmly offering a small tray of mint tea and fresh golden dates to her smiling parents at home"
     },
     {
-      "id": "islamic-u1-l7",
+      "id": "islamic_u1_l7_childhood",
       "subject": "islamic",
       "title_ar": "طفولة النبي ﷺ",
-      "output": "public/assets/lessons/islamic_u1_l7_childhood.webp",
-      "prompt": "Peaceful golden desert hills under a starry twilight sky with gentle sheep grazing near Bedouin tents"
+      "output": "public/assets/lessons/chars/islamic_u1_l7_childhood.webp",
+      "prompt": "Peaceful golden desert hills under a soft starry twilight sky with gentle fluffy white sheep grazing quietly near cozy traditional woven desert tents and palm trees"
     },
     {
-      "id": "civic-u1-l4",
+      "id": "islamic_wudu_courtyard",
+      "subject": "islamic",
+      "title_ar": "الوضوء والطهارة",
+      "output": "public/assets/lessons/chars/islamic_wudu_courtyard.webp",
+      "prompt": "A sparkling clean traditional turquoise zellige stone fountain in a peaceful sunny courtyard with gentle pure water flowing into a marble basin"
+    },
+    {
+      "id": "civic_u1_l4_hygiene",
       "subject": "civic",
       "title_ar": "صحتي في نظافتي",
-      "output": "public/assets/lessons/civic_u1_l4_hygiene.webp",
-      "prompt": "A sparkling clean bathroom sink with bubbly soap, a soft towel, and a cute toothbrush cup in morning sunlight"
+      "output": "public/assets/lessons/chars/civic_u1_l4_hygiene.webp",
+      "prompt": "A cheerful tidy little boy washing his hands joyfully with fluffy white soap bubbles at a sparkling clean ceramic sink with a soft pastel towel in bright morning sunlight"
     },
     {
-      "id": "civic-u2-l1",
+      "id": "civic_u2_l1_diversity",
       "subject": "civic",
       "title_ar": "التنوع الثقافي في وطني",
-      "output": "public/assets/lessons/civic_u2_l1_diversity.webp",
-      "prompt": "Happy children in traditional Algerian attire from Kabylie, Sahara, and Algiers holding hands at a festive cultural celebration"
+      "output": "public/assets/lessons/chars/civic_u2_l1_diversity.webp",
+      "prompt": "Four happy diverse Algerian children wearing colorful modest traditional attire from Kabylie, the Sahara, Aurès, and Algiers holding hands cheerfully in a sunny town square"
     },
     {
-      "id": "history-u2-l1",
+      "id": "civic_traffic_safety",
+      "subject": "civic",
+      "title_ar": "السلامة المرورية",
+      "output": "public/assets/lessons/chars/civic_traffic_safety.webp",
+      "prompt": "A kind smiling traffic officer helping two careful schoolchildren cross safely on white zebra stripes beside a glowing green pedestrian light and calm leafy boulevard"
+    },
+    {
+      "id": "history_u1_timeline",
+      "subject": "history_geo",
+      "title_ar": "الزمان والخط الزمني",
+      "output": "public/assets/lessons/chars/history_u1_timeline.webp",
+      "prompt": "A friendly wise Algerian grandfather historian showing a wooden hourglass, an antique brass pocket watch, and colorful photo frames to two curious kids in a warm study"
+    },
+    {
+      "id": "history_u2_l1_antiquities",
       "subject": "history_geo",
       "title_ar": "أنواع الآثار القديمة",
-      "output": "public/assets/lessons/history_u2_l1_antiquities.webp",
-      "prompt": "Ancient Roman stone columns and carved pottery vessels at Timgad Algeria bathed in warm sunset light"
+      "output": "public/assets/lessons/chars/history_u2_l1_antiquities.webp",
+      "prompt": "A curious young archaeologist girl holding a magnifying glass near majestic ancient Roman stone columns and carved clay pottery vessels in Timgad Algeria at golden sunset"
     },
     {
-      "id": "english-u1-l1",
+      "id": "geo_compass_map",
+      "subject": "history_geo",
+      "title_ar": "الجهات والخريطة",
+      "output": "public/assets/lessons/chars/geo_compass_map.webp",
+      "prompt": "A bright young scout boy with a khaki sun hat examining a polished golden compass and a colorful rolled parchment relief map showing green mountains and golden dunes"
+    },
+    {
+      "id": "english_u1_l1_greetings",
       "subject": "english",
       "title_ar": "Greetings & Introducing Myself",
-      "output": "public/assets/lessons/english_u1_l1_greetings.webp",
-      "prompt": "Two friendly students waving hello with big smiles at a bright school gate with backpacks"
+      "output": "public/assets/lessons/chars/english_u1_l1_greetings.webp",
+      "prompt": "Two friendly new classmates, a smiling girl with a lavender backpack and a cheerful boy with a yellow backpack, waving hello warmly at a bright sunny school gate"
     },
     {
-      "id": "english-u1-l2",
+      "id": "english_u1_l2_family",
       "subject": "english",
       "title_ar": "My Family Members",
-      "output": "public/assets/lessons/english_u1_l2_family.webp",
-      "prompt": "A warm loving family of grandparents, parents, and two children smiling together in a sunny garden"
+      "output": "public/assets/lessons/chars/english_u1_l2_family.webp",
+      "prompt": "A loving multigenerational Algerian family with smiling grandparents, modest parents, a young daughter, and a little brother posing happily in a blooming garden"
     },
     {
-      "id": "english-u2-l1",
+      "id": "english_u2_l1_classroom",
       "subject": "english",
       "title_ar": "School Objects & Classroom",
-      "output": "public/assets/lessons/english_u2_l1_classroom.webp",
-      "prompt": "A tidy colorful classroom desk with a blue backpack, sharpened pencils, notebooks, and a globe"
+      "output": "public/assets/lessons/chars/english_u2_l1_classroom.webp",
+      "prompt": "A friendly little hedgehog mascot wearing tiny glasses sitting neatly beside a blue backpack, sharpened colored pencils, a blank notebook, and a miniature spinning globe on a tidy desk"
+    },
+    {
+      "id": "english_pets_friends",
+      "subject": "english",
+      "title_ar": "My Cute Pets",
+      "output": "public/assets/lessons/chars/english_pets_friends.webp",
+      "prompt": "A smiling young girl cuddling a fluffy white kitten beside a cheerful yellow canary in a clean sunlit cage, a cute brown rabbit, and a small glass bowl with a bright goldfish"
+    }
+  ],
+  "bgs": [
+    {
+      "id": "bg_01_nature_meadow",
+      "title_ar": "طبيعة ومرج أخضر",
+      "output": "public/assets/lessons/bgs/bg_01_nature_meadow.webp",
+      "prompt": "Peaceful rolling emerald green hills covered with tiny wildflowers, tall cypress and olive trees under a soft bright blue sky with fluffy white clouds"
+    },
+    {
+      "id": "bg_02_algerian_village",
+      "title_ar": "قرية جزائرية وجبال",
+      "output": "public/assets/lessons/bgs/bg_02_algerian_village.webp",
+      "prompt": "Scenic traditional Algerian mountain village in Kabylie with terracotta-roofed stone houses nestled among misty green peaks and winding cobblestone paths"
+    },
+    {
+      "id": "bg_03_mosque_arabesque",
+      "title_ar": "مسجد وزخرفة إسلامية",
+      "output": "public/assets/lessons/bgs/bg_03_mosque_arabesque.webp",
+      "prompt": "Serene arched Maghrebi mosque courtyard with delicate turquoise and cream geometric zellige tilework, warm golden sunlight streaming through pillars, tranquil mood"
+    },
+    {
+      "id": "bg_04_school_courtyard",
+      "title_ar": "ساحة المدرسة",
+      "output": "public/assets/lessons/bgs/bg_04_school_courtyard.webp",
+      "prompt": "Cheerful bright primary school courtyard with warm cream arches, potted olive trees, colorful pastel benches, and a sparkling clear morning sky"
+    },
+    {
+      "id": "bg_05_science_lab",
+      "title_ar": "مختبر العلوم والكهرباء",
+      "output": "public/assets/lessons/bgs/bg_05_science_lab.webp",
+      "prompt": "Softly blurred cozy children science laboratory interior with warm wooden shelves, glass beakers filled with pastel liquids, and gentle glowing light bulbs"
+    },
+    {
+      "id": "bg_06_water_stream",
+      "title_ar": "ماء وشلال جبلي",
+      "output": "public/assets/lessons/bgs/bg_06_water_stream.webp",
+      "prompt": "Crystal clear sparkling blue mountain stream cascading softly over smooth rounded river stones surrounded by lush green ferns and dappled sunlight"
+    },
+    {
+      "id": "bg_07_history_ruins",
+      "title_ar": "آثار وتاريخ قديم",
+      "output": "public/assets/lessons/bgs/bg_07_history_ruins.webp",
+      "prompt": "Majestic ancient Roman stone arches and columns inspired by Timgad Algeria standing over warm golden grassy hills under a dreamy amber sunset sky"
+    },
+    {
+      "id": "bg_08_four_seasons",
+      "title_ar": "فصول السنة الأربعة",
+      "output": "public/assets/lessons/bgs/bg_08_four_seasons.webp",
+      "prompt": "Dreamy panoramic fantasy valley seamlessly blending fresh spring blossoms, golden summer sunbeams, warm autumn amber leaves, and soft gentle winter snow peaks"
+    },
+    {
+      "id": "bg_09_family_home",
+      "title_ar": "البيت العائلي الدافئ",
+      "output": "public/assets/lessons/bgs/bg_09_family_home.webp",
+      "prompt": "Cozy sunlit Algerian family living room interior with soft woven geometric rug, comfortable cream cushions, arched window with sheer curtains, and potted mint plant"
+    },
+    {
+      "id": "bg_10_math_world",
+      "title_ar": "عالم الرياضيات والأشكال",
+      "output": "public/assets/lessons/bgs/bg_10_math_world.webp",
+      "prompt": "Soft dreamy pastel playroom sky with gently floating glossy wooden cubes, spheres, triangles, and colorful counting beads bathed in warm diffused sunlight"
+    },
+    {
+      "id": "bg_11_health_nutrition",
+      "title_ar": "حديقة الصحة والتغذية",
+      "output": "public/assets/lessons/bgs/bg_11_health_nutrition.webp",
+      "prompt": "Lush sunlit orchard garden terrace with wooden crates overflowing with fresh oranges, red apples, green herbs, olive branches, and sparkling morning dew"
+    },
+    {
+      "id": "bg_12_sahara_oasis",
+      "title_ar": "الصحراء والواحة",
+      "output": "public/assets/lessons/bgs/bg_12_sahara_oasis.webp",
+      "prompt": "Breathtaking peaceful Algerian Sahara desert dunes glowing warm gold beside a tranquil emerald oasis pool framed by swaying date palm trees"
+    },
+    {
+      "id": "bg_13_sunny_farm",
+      "title_ar": "مزرعة وحيوانات هادئة",
+      "output": "public/assets/lessons/bgs/bg_13_sunny_farm.webp",
+      "prompt": "Charming sunny countryside farm with a cozy wooden barn, neat golden hay bales, green pasture fences, and soft rolling hills in the warm morning haze"
+    },
+    {
+      "id": "bg_14_safe_street",
+      "title_ar": "شارع المدينة والسلامة",
+      "output": "public/assets/lessons/bgs/bg_14_safe_street.webp",
+      "prompt": "Clean peaceful leafy city boulevard with gentle sunlit sidewalks, neat white crosswalk stripes, blooming jacaranda trees, and pastel apartment buildings"
+    },
+    {
+      "id": "bg_15_cozy_library",
+      "title_ar": "مكتبة هادئة وقصص",
+      "output": "public/assets/lessons/bgs/bg_15_cozy_library.webp",
+      "prompt": "Warm magical children library interior with tall arched wooden bookshelves filled with colorful blank-spined books, soft pendant lamps, and cozy reading cushions"
+    },
+    {
+      "id": "bg_16_music_garden",
+      "title_ar": "حديقة الموسيقى والأناشيد",
+      "output": "public/assets/lessons/bgs/bg_16_music_garden.webp",
+      "prompt": "Enchanting sunlit conservatory garden filled with blooming jasmine vines, a classical wooden gazebo, soft golden floating dust motes, and gentle pastel glow"
+    },
+    {
+      "id": "bg_17_ramadan_night",
+      "title_ar": "سماء الليل والفوانيس",
+      "output": "public/assets/lessons/bgs/bg_17_ramadan_night.webp",
+      "prompt": "Peaceful deep indigo twilight sky studded with twinkling golden stars and a slender crescent moon illuminating hanging glowing brass lanterns over calm rooftops"
+    },
+    {
+      "id": "bg_18_morning_orchard",
+      "title_ar": "صباح مشرق وبستان",
+      "output": "public/assets/lessons/bgs/bg_18_morning_orchard.webp",
+      "prompt": "Radiant golden sunrise beaming softly across rows of Mediterranean orange and olive trees along a tranquil dirt path with drifting butterflies"
+    }
+  ],
+  "chants": [
+    {
+      "id": "arabic_ubowa_tufula_scene1",
+      "chant_id": "arabic_ubowa_tufula",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "نشيد الأبوّة والطفولة — مشهد 1",
+      "output": "public/assets/chants/arabic_ubowa_tufula_scene1.webp",
+      "prompt": "A loving Algerian father walking hand in hand with his cheerful young son down a sunny tree-lined garden path"
+    },
+    {
+      "id": "arabic_ubowa_tufula_scene2",
+      "chant_id": "arabic_ubowa_tufula",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "نشيد الأبوّة والطفولة — مشهد 2",
+      "output": "public/assets/chants/arabic_ubowa_tufula_scene2.webp",
+      "prompt": "The father helping his smiling son read a colorful picture book together on a cozy sunlit balcony"
+    },
+    {
+      "id": "arabic_ubowa_tufula_scene3",
+      "chant_id": "arabic_ubowa_tufula",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "نشيد الأبوّة والطفولة — مشهد 3",
+      "output": "public/assets/chants/arabic_ubowa_tufula_scene3.webp",
+      "prompt": "The proud father warmly hugging his joyful child under glowing golden afternoon sunlight with blooming flowers"
+    },
+    {
+      "id": "arabic_marhaban_ramadan_scene1",
+      "chant_id": "arabic_marhaban_ramadan",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "مرحباً رمضان — مشهد 1",
+      "output": "public/assets/chants/arabic_marhaban_ramadan_scene1.webp",
+      "prompt": "A smiling child looking out an arched window at a glowing golden crescent moon and twinkling evening stars"
+    },
+    {
+      "id": "arabic_marhaban_ramadan_scene2",
+      "chant_id": "arabic_marhaban_ramadan",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "مرحباً رمضان — مشهد 2",
+      "output": "public/assets/chants/arabic_marhaban_ramadan_scene2.webp",
+      "prompt": "A warm Algerian family lighting ornate brass lanterns and arranging dates and mint tea on a festive table"
+    },
+    {
+      "id": "arabic_marhaban_ramadan_scene3",
+      "chant_id": "arabic_marhaban_ramadan",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "مرحباً رمضان — مشهد 3",
+      "output": "public/assets/chants/arabic_marhaban_ramadan_scene3.webp",
+      "prompt": "Peaceful golden dawn light shining softly over a tranquil Maghrebi mosque dome and courtyard olive trees"
+    },
+    {
+      "id": "arabic_shahid_watan_scene1",
+      "chant_id": "arabic_shahid_watan",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "شهيد الوطن — مشهد 1",
+      "output": "public/assets/chants/arabic_shahid_watan_scene1.webp",
+      "prompt": "Majestic green Algerian Atlas mountains bathed in radiant sunrise light with soaring white doves in the clear sky"
+    },
+    {
+      "id": "arabic_shahid_watan_scene2",
+      "chant_id": "arabic_shahid_watan",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "شهيد الوطن — مشهد 2",
+      "output": "public/assets/chants/arabic_shahid_watan_scene2.webp",
+      "prompt": "Peaceful children laying fresh olive branches and blooming red roses by a clean sunlit stone monument"
+    },
+    {
+      "id": "arabic_shahid_watan_scene3",
+      "chant_id": "arabic_shahid_watan",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "شهيد الوطن — مشهد 3",
+      "output": "public/assets/chants/arabic_shahid_watan_scene3.webp",
+      "prompt": "Joyful diverse Algerian children standing together smiling warmly on a sunny hilltop overlooking green valleys"
+    },
+    {
+      "id": "arabic_tabiaa_scene1",
+      "chant_id": "arabic_tabiaa",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "محفوظة الطبيعة — مشهد 1",
+      "output": "public/assets/chants/arabic_tabiaa_scene1.webp",
+      "prompt": "A radiant spring morning sunrise illuminating a sparkling green meadow full of colorful blooming wildflowers"
+    },
+    {
+      "id": "arabic_tabiaa_scene2",
+      "chant_id": "arabic_tabiaa",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "محفوظة الطبيعة — مشهد 2",
+      "output": "public/assets/chants/arabic_tabiaa_scene2.webp",
+      "prompt": "Cheerful colorful songbirds singing joyfully on blossoming almond tree branches above gentle fluttering butterflies"
+    },
+    {
+      "id": "arabic_tabiaa_scene3",
+      "chant_id": "arabic_tabiaa",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "محفوظة الطبيعة — مشهد 3",
+      "output": "public/assets/chants/arabic_tabiaa_scene3.webp",
+      "prompt": "A crystal clear brook winding through green hills glowing warmly in peaceful golden sunlight"
+    },
+    {
+      "id": "arabic_jaddi_bahhar_scene1",
+      "chant_id": "arabic_jaddi_bahhar",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "جدّي بحّار — مشهد 1",
+      "output": "public/assets/chants/arabic_jaddi_bahhar_scene1.webp",
+      "prompt": "A kind smiling elderly Algerian fisherman grandfather in a cozy wool sweater standing by a wooden fishing boat at sunrise"
+    },
+    {
+      "id": "arabic_jaddi_bahhar_scene2",
+      "chant_id": "arabic_jaddi_bahhar",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "جدّي بحّار — مشهد 2",
+      "output": "public/assets/chants/arabic_jaddi_bahhar_scene2.webp",
+      "prompt": "The sturdy little wooden boat gliding peacefully over sparkling turquoise Mediterranean waves beneath friendly seagulls"
+    },
+    {
+      "id": "arabic_jaddi_bahhar_scene3",
+      "chant_id": "arabic_jaddi_bahhar",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "جدّي بحّار — مشهد 3",
+      "output": "public/assets/chants/arabic_jaddi_bahhar_scene3.webp",
+      "prompt": "The grandfather returning joyfully to a sunny harbor sharing a fresh basket of fish and smiling warmly with his grandson"
+    },
+    {
+      "id": "arabic_adab_alhadith_scene1",
+      "chant_id": "arabic_adab_alhadith",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "أنشودة آداب الحديث — مشهد 1",
+      "output": "public/assets/chants/arabic_adab_alhadith_scene1.webp",
+      "prompt": "Two polite young students sitting calmly on cozy classroom cushions listening attentively with gentle smiles"
+    },
+    {
+      "id": "arabic_adab_alhadith_scene2",
+      "chant_id": "arabic_adab_alhadith",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "أنشودة آداب الحديث — مشهد 2",
+      "output": "public/assets/chants/arabic_adab_alhadith_scene2.webp",
+      "prompt": "One smiling child speaking kindly while friends nod respectfully under warm sunlit classroom windows"
+    },
+    {
+      "id": "arabic_adab_alhadith_scene3",
+      "chant_id": "arabic_adab_alhadith",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "أنشودة آداب الحديث — مشهد 3",
+      "output": "public/assets/chants/arabic_adab_alhadith_scene3.webp",
+      "prompt": "A happy circle of diverse classmates shaking hands warmly showing kindness and good manners"
+    },
+    {
+      "id": "arabic_alaayad_scene1",
+      "chant_id": "arabic_alaayad",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "أنشودة الأعياد — مشهد 1",
+      "output": "public/assets/chants/arabic_alaayad_scene1.webp",
+      "prompt": "A joyful bright courtyard decorated with colorful pastel bunting, glowing lanterns, and floating balloons"
+    },
+    {
+      "id": "arabic_alaayad_scene2",
+      "chant_id": "arabic_alaayad",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "أنشودة الأعياد — مشهد 2",
+      "output": "public/assets/chants/arabic_alaayad_scene2.webp",
+      "prompt": "Happy Algerian children in neat festive traditional outfits sharing trays of pastries and smiling warmly with grandparents"
+    },
+    {
+      "id": "arabic_alaayad_scene3",
+      "chant_id": "arabic_alaayad",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "أنشودة الأعياد — مشهد 3",
+      "output": "public/assets/chants/arabic_alaayad_scene3.webp",
+      "prompt": "Warm golden sunset light glowing over a peaceful family garden gathering filled with laughter and harmony"
+    },
+    {
+      "id": "arabic_alalam_scene1",
+      "chant_id": "arabic_alalam",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "أنشودة العَلَم — مشهد 1",
+      "output": "public/assets/chants/arabic_alalam_scene1.webp",
+      "prompt": "A crisp sunny blue morning sky over a cheerful primary schoolyard lined with green olive trees"
+    },
+    {
+      "id": "arabic_alalam_scene2",
+      "chant_id": "arabic_alalam",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "أنشودة العَلَم — مشهد 2",
+      "output": "public/assets/chants/arabic_alalam_scene2.webp",
+      "prompt": "Smiling schoolchildren standing proudly and respectfully together in neat rows looking upward in morning light"
+    },
+    {
+      "id": "arabic_alalam_scene3",
+      "chant_id": "arabic_alalam",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "أنشودة العَلَم — مشهد 3",
+      "output": "public/assets/chants/arabic_alalam_scene3.webp",
+      "prompt": "Peaceful white doves soaring gracefully above green hills and blossoming trees bathed in golden sunlight"
+    },
+    {
+      "id": "arabic_alburtuqala_scene1",
+      "chant_id": "arabic_alburtuqala",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "أنشودة البرتقالة — مشهد 1",
+      "output": "public/assets/chants/arabic_alburtuqala_scene1.webp",
+      "prompt": "A lush sunlit Algerian orange orchard loaded with bright glossy ripe oranges hanging among glossy green leaves"
+    },
+    {
+      "id": "arabic_alburtuqala_scene2",
+      "chant_id": "arabic_alburtuqala",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "أنشودة البرتقالة — مشهد 2",
+      "output": "public/assets/chants/arabic_alburtuqala_scene2.webp",
+      "prompt": "A smiling little girl reaching gently to pick a fresh juicy orange into a woven wicker basket"
+    },
+    {
+      "id": "arabic_alburtuqala_scene3",
+      "chant_id": "arabic_alburtuqala",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "أنشودة البرتقالة — مشهد 3",
+      "output": "public/assets/chants/arabic_alburtuqala_scene3.webp",
+      "prompt": "A cheerful wooden table displaying freshly sliced bright oranges, orange blossoms, and a clear glass of sunny juice"
+    },
+    {
+      "id": "arabic_alfakihani_scene1",
+      "chant_id": "arabic_alfakihani",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "أنشودة الفاكهاني — مشهد 1",
+      "output": "public/assets/chants/arabic_alfakihani_scene1.webp",
+      "prompt": "A cheerful colorful outdoor Algerian fruit market stall overflowing with baskets of apples, grapes, pears, and figs"
+    },
+    {
+      "id": "arabic_alfakihani_scene2",
+      "chant_id": "arabic_alfakihani",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "أنشودة الفاكهاني — مشهد 2",
+      "output": "public/assets/chants/arabic_alfakihani_scene2.webp",
+      "prompt": "A friendly smiling fruit seller in a neat apron placing fresh ripe peaches into a woven basket for a happy child"
+    },
+    {
+      "id": "arabic_alfakihani_scene3",
+      "chant_id": "arabic_alfakihani",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "أنشودة الفاكهاني — مشهد 3",
+      "output": "public/assets/chants/arabic_alfakihani_scene3.webp",
+      "prompt": "A sunny family kitchen table filled with a gorgeous rainbow bowl of washed fresh seasonal fruits"
+    },
+    {
+      "id": "arabic_alhasub_scene1",
+      "chant_id": "arabic_alhasub",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "أنشودة الحاسوب — مشهد 1",
+      "output": "public/assets/chants/arabic_alhasub_scene1.webp",
+      "prompt": "A bright tidy study desk featuring a sleek modern pastel laptop computer beside a small desk lamp and neat notebook"
+    },
+    {
+      "id": "arabic_alhasub_scene2",
+      "chant_id": "arabic_alhasub",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "أنشودة الحاسوب — مشهد 2",
+      "output": "public/assets/chants/arabic_alhasub_scene2.webp",
+      "prompt": "A curious smiling student sitting with proper posture exploring colorful glowing shapes and stars floating softly above the screen"
+    },
+    {
+      "id": "arabic_alhasub_scene3",
+      "chant_id": "arabic_alhasub",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "أنشودة الحاسوب — مشهد 3",
+      "output": "public/assets/chants/arabic_alhasub_scene3.webp",
+      "prompt": "Two happy classmates collaborating cheerfully at a clean sunlit learning station filled with warm inspiration"
+    },
+    {
+      "id": "arabic_almaa_scene1",
+      "chant_id": "arabic_almaa",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "أنشودة الماء — مشهد 1",
+      "output": "public/assets/chants/arabic_almaa_scene1.webp",
+      "prompt": "Sparkling pure mountain waterfall cascading gracefully into a calm crystal turquoise pool surrounded by green ferns"
+    },
+    {
+      "id": "arabic_almaa_scene2",
+      "chant_id": "arabic_almaa",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "أنشودة الماء — مشهد 2",
+      "output": "public/assets/chants/arabic_almaa_scene2.webp",
+      "prompt": "Gentle clear rain droplets watering blooming wildflowers, olive trees, and smiling green garden sprouts"
+    },
+    {
+      "id": "arabic_almaa_scene3",
+      "chant_id": "arabic_almaa",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "أنشودة الماء — مشهد 3",
+      "output": "public/assets/chants/arabic_almaa_scene3.webp",
+      "prompt": "A cheerful child happily filling a clear glass of pure refreshing water from a sparkling clean tap"
+    },
+    {
+      "id": "arabic_almasrah_scene1",
+      "chant_id": "arabic_almasrah",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "أنشودة المسرح (يا رابع الفنون) — مشهد 1",
+      "output": "public/assets/chants/arabic_almasrah_scene1.webp",
+      "prompt": "A cozy warmly lit children theater stage framed by soft velvet red curtains and gentle golden footlights"
+    },
+    {
+      "id": "arabic_almasrah_scene2",
+      "chant_id": "arabic_almasrah",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "أنشودة المسرح (يا رابع الفنون) — مشهد 2",
+      "output": "public/assets/chants/arabic_almasrah_scene2.webp",
+      "prompt": "Cheerful young students wearing cute imaginative animal paper masks performing a joyful play on the wooden stage"
+    },
+    {
+      "id": "arabic_almasrah_scene3",
+      "chant_id": "arabic_almasrah",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "أنشودة المسرح (يا رابع الفنون) — مشهد 3",
+      "output": "public/assets/chants/arabic_almasrah_scene3.webp",
+      "prompt": "A smiling audience of happy children and proud parents clapping warmly beneath twinkling stage lights"
+    },
+    {
+      "id": "arabic_alqatira_scene1",
+      "chant_id": "arabic_alqatira",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "أنشودة القاطرة — مشهد 1",
+      "output": "public/assets/chants/arabic_alqatira_scene1.webp",
+      "prompt": "A charming colorful vintage toy steam train resting at a sunny countryside station puffing tiny soft white clouds"
+    },
+    {
+      "id": "arabic_alqatira_scene2",
+      "chant_id": "arabic_alqatira",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "أنشودة القاطرة — مشهد 2",
+      "output": "public/assets/chants/arabic_alqatira_scene2.webp",
+      "prompt": "The cheerful connected train cars winding smoothly across a stone bridge over green valleys and blooming hills"
+    },
+    {
+      "id": "arabic_alqatira_scene3",
+      "chant_id": "arabic_alqatira",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "أنشودة القاطرة — مشهد 3",
+      "output": "public/assets/chants/arabic_alqatira_scene3.webp",
+      "prompt": "The happy little train arriving peacefully at a golden sunlit hillside village surrounded by welcoming waving kids"
+    },
+    {
+      "id": "arabic_annaht_scene1",
+      "chant_id": "arabic_annaht",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "أنشودة النحت — مشهد 1",
+      "output": "public/assets/chants/arabic_annaht_scene1.webp",
+      "prompt": "A cozy bright art workshop table with soft smooth terracotta clay, wooden sculpting tools, and warm sunlight"
+    },
+    {
+      "id": "arabic_annaht_scene2",
+      "chant_id": "arabic_annaht",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "أنشودة النحت — مشهد 2",
+      "output": "public/assets/chants/arabic_annaht_scene2.webp",
+      "prompt": "A focused smiling young artist carefully shaping a cute miniature clay bird and decorated bowl with gentle hands"
+    },
+    {
+      "id": "arabic_annaht_scene3",
+      "chant_id": "arabic_annaht",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "أنشودة النحت — مشهد 3",
+      "output": "public/assets/chants/arabic_annaht_scene3.webp",
+      "prompt": "Finished glossy handmade pottery vases and cute sculpted animal figurines displayed neatly on a sunny wooden shelf"
+    },
+    {
+      "id": "arabic_kurat_alqadam_scene1",
+      "chant_id": "arabic_kurat_alqadam",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "أنشودة كرة القدم — مشهد 1",
+      "output": "public/assets/chants/arabic_kurat_alqadam_scene1.webp",
+      "prompt": "A lush sunny green neighborhood football pitch with neat white goal nets beneath a bright blue sky"
+    },
+    {
+      "id": "arabic_kurat_alqadam_scene2",
+      "chant_id": "arabic_kurat_alqadam",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "أنشودة كرة القدم — مشهد 2",
+      "output": "public/assets/chants/arabic_kurat_alqadam_scene2.webp",
+      "prompt": "Diverse energetic children in colorful modest sports jerseys passing a classic soccer ball happily with big smiles"
+    },
+    {
+      "id": "arabic_kurat_alqadam_scene3",
+      "chant_id": "arabic_kurat_alqadam",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "أنشودة كرة القدم — مشهد 3",
+      "output": "public/assets/chants/arabic_kurat_alqadam_scene3.webp",
+      "prompt": "Friendly teammates celebrating teamwork with high-fives together under warm golden late-afternoon sunshine"
+    },
+    {
+      "id": "arabic_sindbad_scene1",
+      "chant_id": "arabic_sindbad",
+      "scene": 1,
+      "subject": "arabic",
+      "title_ar": "أنشودة سندباد — مشهد 1",
+      "output": "public/assets/chants/arabic_sindbad_scene1.webp",
+      "prompt": "An adventurous classic wooden sailboat with billowing cream sails resting by a golden coastal harbor at sunrise"
+    },
+    {
+      "id": "arabic_sindbad_scene2",
+      "chant_id": "arabic_sindbad",
+      "scene": 2,
+      "subject": "arabic",
+      "title_ar": "أنشودة سندباد — مشهد 2",
+      "output": "public/assets/chants/arabic_sindbad_scene2.webp",
+      "prompt": "The magical ship sailing smoothly across sparkling deep blue waves past lush green islands and friendly jumping dolphins"
+    },
+    {
+      "id": "arabic_sindbad_scene3",
+      "chant_id": "arabic_sindbad",
+      "scene": 3,
+      "subject": "arabic",
+      "title_ar": "أنشودة سندباد — مشهد 3",
+      "output": "public/assets/chants/arabic_sindbad_scene3.webp",
+      "prompt": "A warm golden sunset over a calm harbor as a young explorer smiles gazing at the glowing starry horizon"
+    },
+    {
+      "id": "islamic_takathur_scene1",
+      "chant_id": "islamic_takathur",
+      "scene": 1,
+      "subject": "islamic",
+      "title_ar": "سورة التكاثر — مشهد 1",
+      "output": "public/assets/chants/islamic_takathur_scene1.webp",
+      "prompt": "Golden afternoon light shining across a serene orchard valley contrasting simple olive trees with glittering piles of coins fading away"
+    },
+    {
+      "id": "islamic_takathur_scene2",
+      "chant_id": "islamic_takathur",
+      "scene": 2,
+      "subject": "islamic",
+      "title_ar": "سورة التكاثر — مشهد 2",
+      "output": "public/assets/chants/islamic_takathur_scene2.webp",
+      "prompt": "A peaceful reflective twilight scene with gentle wind rustling through autumn leaves near a quiet stone pathway"
+    },
+    {
+      "id": "islamic_takathur_scene3",
+      "chant_id": "islamic_takathur",
+      "scene": 3,
+      "subject": "islamic",
+      "title_ar": "سورة التكاثر — مشهد 3",
+      "output": "public/assets/chants/islamic_takathur_scene3.webp",
+      "prompt": "A radiant tranquil sunrise illuminating abundant pure natural blessings of clear water, warm bread, fresh fruit, and gratitude"
+    },
+    {
+      "id": "islamic_qadr_scene1",
+      "chant_id": "islamic_qadr",
+      "scene": 1,
+      "subject": "islamic",
+      "title_ar": "سورة القدر — مشهد 1",
+      "output": "public/assets/chants/islamic_qadr_scene1.webp",
+      "prompt": "A breathtaking serene night sky illuminated by a soft glowing crescent moon and thousands of sparkling golden stars"
+    },
+    {
+      "id": "islamic_qadr_scene2",
+      "chant_id": "islamic_qadr",
+      "scene": 2,
+      "subject": "islamic",
+      "title_ar": "سورة القدر — مشهد 2",
+      "output": "public/assets/chants/islamic_qadr_scene2.webp",
+      "prompt": "Peaceful golden beams of gentle celestial light descending silently over calm Maghrebi mosque domes and olive groves"
+    },
+    {
+      "id": "islamic_qadr_scene3",
+      "chant_id": "islamic_qadr",
+      "scene": 3,
+      "subject": "islamic",
+      "title_ar": "سورة القدر — مشهد 3",
+      "output": "public/assets/chants/islamic_qadr_scene3.webp",
+      "prompt": "Soft rosy lavender dawn breaking peacefully across the tranquil horizon bringing warmth, calm, and serenity"
+    },
+    {
+      "id": "islamic_zalzala_scene1",
+      "chant_id": "islamic_zalzala",
+      "scene": 1,
+      "subject": "islamic",
+      "title_ar": "سورة الزلزلة — مشهد 1",
+      "output": "public/assets/chants/islamic_zalzala_scene1.webp",
+      "prompt": "Majestic towering mountains and vast desert plains standing beneath a dramatic glowing amber sky"
+    },
+    {
+      "id": "islamic_zalzala_scene2",
+      "chant_id": "islamic_zalzala",
+      "scene": 2,
+      "subject": "islamic",
+      "title_ar": "سورة الزلزلة — مشهد 2",
+      "output": "public/assets/chants/islamic_zalzala_scene2.webp",
+      "prompt": "Bright golden morning rays breaking gently through peaceful clouds illuminating a blossoming balanced green earth"
+    },
+    {
+      "id": "islamic_zalzala_scene3",
+      "chant_id": "islamic_zalzala",
+      "scene": 3,
+      "subject": "islamic",
+      "title_ar": "سورة الزلزلة — مشهد 3",
+      "output": "public/assets/chants/islamic_zalzala_scene3.webp",
+      "prompt": "A tiny luminous golden seed sprouting into a flourishing green tree symbolizing every small good deed shining brightly"
+    },
+    {
+      "id": "english_greetings_song_scene1",
+      "chant_id": "english_greetings_song",
+      "scene": 1,
+      "subject": "english",
+      "title_ar": "Hello & Greetings Song — مشهد 1",
+      "output": "public/assets/chants/english_greetings_song_scene1.webp",
+      "prompt": "Bright golden morning sun rising over a welcoming pastel elementary school gate lined with cheerful flowers"
+    },
+    {
+      "id": "english_greetings_song_scene2",
+      "chant_id": "english_greetings_song",
+      "scene": 2,
+      "subject": "english",
+      "title_ar": "Hello & Greetings Song — مشهد 2",
+      "output": "public/assets/chants/english_greetings_song_scene2.webp",
+      "prompt": "Two smiling students waving hello joyfully to a kind modest teacher with warm open gestures in the schoolyard"
+    },
+    {
+      "id": "english_greetings_song_scene3",
+      "chant_id": "english_greetings_song",
+      "scene": 3,
+      "subject": "english",
+      "title_ar": "Hello & Greetings Song — مشهد 3",
+      "output": "public/assets/chants/english_greetings_song_scene3.webp",
+      "prompt": "A diverse circle of happy classmates smiling and sharing friendly handshakes together in a sunny courtyard"
+    },
+    {
+      "id": "english_days_chant_scene1",
+      "chant_id": "english_days_chant",
+      "scene": 1,
+      "subject": "english",
+      "title_ar": "Days of the Week Chant — مشهد 1",
+      "output": "public/assets/chants/english_days_chant_scene1.webp",
+      "prompt": "A cheerful bright meadow with a cozy wooden sundial glowing warmly beneath a radiant pastel morning sun"
+    },
+    {
+      "id": "english_days_chant_scene2",
+      "chant_id": "english_days_chant",
+      "scene": 2,
+      "subject": "english",
+      "title_ar": "Days of the Week Chant — مشهد 2",
+      "output": "public/assets/chants/english_days_chant_scene2.webp",
+      "prompt": "Seven colorful floating rounded stepping stones curving playfully across a sparkling garden brook surrounded by butterflies"
+    },
+    {
+      "id": "english_days_chant_scene3",
+      "chant_id": "english_days_chant",
+      "scene": 3,
+      "subject": "english",
+      "title_ar": "Days of the Week Chant — مشهد 3",
+      "output": "public/assets/chants/english_days_chant_scene3.webp",
+      "prompt": "A joyful peaceful sunset sky with soft rainbow clouds shining over a happy park and cozy village houses"
+    },
+    {
+      "id": "music_sullam_do_re_mi_scene1",
+      "chant_id": "music_sullam_do_re_mi",
+      "scene": 1,
+      "subject": "music_art",
+      "title_ar": "نشيد السُّلَّم الموسيقي — مشهد 1",
+      "output": "public/assets/chants/music_sullam_do_re_mi_scene1.webp",
+      "prompt": "Seven glowing pastel translucent steps ascending gracefully like a rainbow staircase inside a sunlit music garden"
+    },
+    {
+      "id": "music_sullam_do_re_mi_scene2",
+      "chant_id": "music_sullam_do_re_mi",
+      "scene": 2,
+      "subject": "music_art",
+      "title_ar": "نشيد السُّلَّم الموسيقي — مشهد 2",
+      "output": "public/assets/chants/music_sullam_do_re_mi_scene2.webp",
+      "prompt": "A joyful young child gently tapping a colorful wooden xylophone surrounded by soft shimmering musical sparkles"
+    },
+    {
+      "id": "music_sullam_do_re_mi_scene3",
+      "chant_id": "music_sullam_do_re_mi",
+      "scene": 3,
+      "subject": "music_art",
+      "title_ar": "نشيد السُّلَّم الموسيقي — مشهد 3",
+      "output": "public/assets/chants/music_sullam_do_re_mi_scene3.webp",
+      "prompt": "A harmonious sunny conservatory filled with gentle golden light, blooming jasmine, a wooden oud, and peaceful joy"
     }
   ],
   "autism_cards": [

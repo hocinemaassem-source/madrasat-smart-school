@@ -1,14 +1,31 @@
-name: Generate Lesson & Autism Visuals
+name: Generate 3D Pixar Visual Assets
 
 on:
-  push:
-    branches: [ "main" ]
-    paths:
-      - "scripts/lessons_visual_manifest.json"
-      - "scripts/generate_lesson_images.py"
-      - ".github/workflows/generate-lesson-images.yml"
+  workflow_dispatch:
+    inputs:
+      category:
+        description: "الفئة المطلوب توليدها (identity / bgs / chants / chars / all)"
+        required: true
+        default: "identity"
+        type: choice
+        options:
+          - all
+          - identity
+          - bgs
+          - chants
+          - chars
+      batch_size:
+        description: "عدد الصور في هذه الدفعة (لتفادي Timeout)"
+        required: true
+        default: "25"
+        type: string
+      delay:
+        description: "التأخير الزمني بين كل صورة وأخرى (بالثواني)"
+        required: false
+        default: "3.0"
+        type: string
   schedule:
-    # Daily automatic batch (03:15 UTC) until all manifest visuals are complete
+    # Optional daily automatic batch (03:15 UTC) until all manifest visuals are complete
     - cron: "15 3 * * *"
 
 permissions:
@@ -21,11 +38,13 @@ concurrency:
 jobs:
   generate-visuals:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: main
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -35,18 +54,33 @@ jobs:
       - name: Install Pillow
         run: python -m pip install --upgrade pip pillow
 
-      - name: Generate batch of 20 visuals (idempotent)
-        run: python scripts/generate_lesson_images.py --limit 20 --delay 2.5
+      - name: Generate compressed WebP visuals batch
+        env:
+          INPUT_CATEGORY: ${{ inputs.category || 'all' }}
+          INPUT_BATCH_SIZE: ${{ inputs.batch_size || '25' }}
+          INPUT_DELAY: ${{ inputs.delay || '3.0' }}
+        run: |
+          python scripts/generate_lesson_images.py \
+            --category "${INPUT_CATEGORY}" \
+            --batch-size "${INPUT_BATCH_SIZE}" \
+            --delay "${INPUT_DELAY}"
 
-      - name: Commit and push generated WebP assets
+      - name: Commit and push generated WebP assets to main
+        env:
+          INPUT_CATEGORY: ${{ inputs.category || 'all' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/assets/lessons public/assets/autism/cards
+
+          mkdir -p public/assets/identity public/assets/lessons/chars public/assets/lessons/bgs public/assets/chants
+          git add public/assets/identity public/assets/lessons/chars public/assets/lessons/bgs public/assets/chants
+
           if git diff --cached --quiet; then
             echo "No new visual assets generated in this run."
             exit 0
           fi
-          git commit -m "chore(assets): auto-generate lesson & autism WebP visuals [skip ci]"
+
+          COUNT=$(git diff --cached --name-only | wc -l | tr -d ' ')
+          git commit -m "chore(assets): generate ${COUNT} WebP visuals (${INPUT_CATEGORY}) [skip ci]"
           git pull --rebase origin main
           git push origin main
