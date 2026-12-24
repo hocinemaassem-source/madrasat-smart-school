@@ -448,5 +448,293 @@
     "voice": "Aoede",
     "bytes": 142316,
     "updated_at": "2026-12-23T11:47:56Z"
+  },
+  "audio/arabic/u4-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 311084,
+    "updated_at": "2026-12-24T09:06:35Z"
+  },
+  "audio/arabic/u6-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 296492,
+    "updated_at": "2026-12-24T09:06:35Z"
+  },
+  "audio/islamic/u1-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 122540,
+    "updated_at": "2026-12-24T09:06:35Z"
+  },
+  "audio/islamic/u1-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 149996,
+    "updated_at": "2026-12-24T09:06:35Z"
+  },
+  "audio/islamic/u1-l7.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 208364,
+    "updated_at": "2026-12-24T09:09:28Z"
+  },
+  "audio/islamic/u1-l8.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 131948,
+    "updated_at": "2026-12-24T09:09:28Z"
+  },
+  "audio/islamic/u1-l9.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 121004,
+    "updated_at": "2026-12-24T09:09:28Z"
+  },
+  "audio/islamic/u1-l10.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 116204,
+    "updated_at": "2026-12-24T09:09:28Z"
+  },
+  "audio/islamic/u1-l11.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 130604,
+    "updated_at": "2026-12-24T09:11:42Z"
+  },
+  "audio/islamic/u1-l12.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 182444,
+    "updated_at": "2026-12-24T09:11:42Z"
+  },
+  "audio/islamic/u1-l13.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 154220,
+    "updated_at": "2026-12-24T09:11:42Z"
+  },
+  "audio/islamic/u2-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 171500,
+    "updated_at": "2026-12-24T09:11:42Z"
+  },
+  "audio/islamic/u2-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 188204,
+    "updated_at": "2026-12-24T09:12:37Z"
+  },
+  "audio/islamic/u2-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 175340,
+    "updated_at": "2026-12-24T09:12:37Z"
+  },
+  "audio/islamic/u2-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 151148,
+    "updated_at": "2026-12-24T09:12:37Z"
+  },
+  "audio/islamic/u2-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 166700,
+    "updated_at": "2026-12-24T09:12:37Z"
+  },
+  "audio/islamic/u2-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 195692,
+    "updated_at": "2026-12-24T09:15:05Z"
+  },
+  "audio/islamic/u2-l7.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 186092,
+    "updated_at": "2026-12-24T09:15:05Z"
+  },
+  "audio/islamic/u2-l8.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 195692,
+    "updated_at": "2026-12-24T09:15:05Z"
+  },
+  "audio/islamic/u2-l9.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 164012,
+    "updated_at": "2026-12-24T09:15:05Z"
+  },
+  "audio/islamic/u2-l10.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 119084,
+    "updated_at": "2026-12-24T09:17:46Z"
+  },
+  "audio/islamic/u3-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 209132,
+    "updated_at": "2026-12-24T09:17:46Z"
+  },
+  "audio/islamic/u3-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 175148,
+    "updated_at": "2026-12-24T09:17:46Z"
+  },
+  "audio/islamic/u3-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 180524,
+    "updated_at": "2026-12-24T09:17:46Z"
+  },
+  "audio/islamic/u3-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 192812,
+    "updated_at": "2026-12-24T09:18:30Z"
+  },
+  "audio/islamic/u3-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 150956,
+    "updated_at": "2026-12-24T09:18:30Z"
+  },
+  "audio/islamic/u3-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 155372,
+    "updated_at": "2026-12-24T09:18:30Z"
+  },
+  "audio/islamic/u3-l7.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 184748,
+    "updated_at": "2026-12-24T09:18:30Z"
+  },
+  "audio/islamic/u3-l8.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 139820,
+    "updated_at": "2026-12-24T09:19:40Z"
+  },
+  "audio/math/u1-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 153644,
+    "updated_at": "2026-12-24T09:19:40Z"
+  },
+  "audio/math/u1-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 114860,
+    "updated_at": "2026-12-24T09:19:40Z"
+  },
+  "audio/math/u1-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 119468,
+    "updated_at": "2026-12-24T09:19:40Z"
+  },
+  "audio/math/u1-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 166316,
+    "updated_at": "2026-12-24T09:20:27Z"
+  },
+  "audio/math/u1-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 164204,
+    "updated_at": "2026-12-24T09:20:27Z"
+  },
+  "audio/math/u1-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 186860,
+    "updated_at": "2026-12-24T09:20:27Z"
+  },
+  "audio/math/u1-l7.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 131948,
+    "updated_at": "2026-12-24T09:20:27Z"
+  },
+  "audio/math/u1-l8.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 137708,
+    "updated_at": "2026-12-24T09:21:34Z"
+  },
+  "audio/math/u1-l9.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 130988,
+    "updated_at": "2026-12-24T09:21:34Z"
+  },
+  "audio/math/u1-l10.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 146156,
+    "updated_at": "2026-12-24T09:21:34Z"
+  },
+  "audio/math/u1-l11.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 120812,
+    "updated_at": "2026-12-24T09:21:34Z"
+  },
+  "audio/math/u1-l12.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 130028,
+    "updated_at": "2026-12-24T09:25:18Z"
+  },
+  "audio/math/u1-l13.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 182444,
+    "updated_at": "2026-12-24T09:25:18Z"
+  },
+  "audio/math/u1-l14.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 147308,
+    "updated_at": "2026-12-24T09:25:18Z"
+  },
+  "audio/math/u1-l15.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 124460,
+    "updated_at": "2026-12-24T09:25:18Z"
+  },
+  "audio/math/u1-l16.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 93740,
+    "updated_at": "2026-12-24T09:26:08Z"
+  },
+  "audio/math/u1-l17.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 125036,
+    "updated_at": "2026-12-24T09:26:08Z"
+  },
+  "audio/math/u1-l18.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 149612,
+    "updated_at": "2026-12-24T09:26:08Z"
+  },
+  "audio/math/u2-l19.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 145388,
+    "updated_at": "2026-12-24T09:26:08Z"
   }
 }
