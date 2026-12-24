@@ -45,6 +45,11 @@ export default function CandyDashboardPanel({
 
   const handleSubjectClick = (card) => {
     voiceGuide.playSfx('tap');
+    if (card.id === 'music_art' && onOpenSection) {
+      voiceGuide.speakText('أهلاً بك في ركن الأناشيد والموسيقى والكاريوكي!', { lang: 'ar-SA' });
+      onOpenSection('chants');
+      return;
+    }
     const targetId = card.buildingId || card.id;
     const building = G3_SUBJECT_BUILDINGS.find((b) => b.id === targetId) || G3_SUBJECT_BUILDINGS[0];
     if (building) {

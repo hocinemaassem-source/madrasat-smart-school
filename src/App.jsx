@@ -19,6 +19,7 @@ import VoiceReadingCoachScreen from './screens/VoiceReadingCoachScreen';
 import ParentPortalScreen from './screens/ParentPortalScreen';
 import AutismSupportScreen from './screens/AutismSupportScreen';
 import ParentPinGate from './components/parent/ParentPinGate';
+import ChantKaraokePlayer from './components/ChantKaraokePlayer';
 
 import SubjectPathMap from './components/map/SubjectPathMap';
 import SmartReviewBagScreen from './components/map/SmartReviewBagScreen';
@@ -208,7 +209,7 @@ function SchoolAppShell() {
       }
       if (cur.screen === 'parent_portal') {
         setScreen(cur.previousScreenBeforeParent || 'profiles');
-      } else if (cur.screen === 'autism_gate' || cur.screen === 'autism_mode') {
+      } else if (cur.screen === 'autism_gate' || cur.screen === 'autism_mode' || cur.screen === 'chants') {
         setScreen('g3_courtyard');
       } else if (cur.screen === 'lesson_room') {
         setScreen('subject_map');
@@ -405,6 +406,8 @@ function SchoolAppShell() {
           onOpenSection={(sectionId) => {
             if (sectionId === 'writing') {
               setScreen('voice_coach');
+            } else if (sectionId === 'chants') {
+              setScreen('chants');
             } else if (sectionId === 'review_mistakes') {
               setScreen('smart_review');
             } else if (sectionId === 'library') {
@@ -422,6 +425,10 @@ function SchoolAppShell() {
             setScreen('grades_hub');
           }}
         />
+      )}
+
+      {screen === 'chants' && (
+        <ChantKaraokePlayer onBack={() => setScreen('g3_courtyard')} />
       )}
 
       {screen === 'autism_gate' && (

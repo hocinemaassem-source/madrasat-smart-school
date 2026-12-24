@@ -1,0 +1,137 @@
+[
+  {
+    "id": "arabic_ubowa_tufula",
+    "title": "نشيد الأبوّة والطفولة",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_ubowa_tufula.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "حبيبي بهجةُ الدنيا، ونورُ القلبِ والعينِ" },
+      { "start": null, "end": null, "text": "كأنّي حينَ تلقاني، أرى الدنيا بِحُلّتَينِ" },
+      { "start": null, "end": null, "text": "بِكَ الآمالُ باسمةٌ، وأحلامي قريبَةٌ منّي" },
+      { "start": null, "end": null, "text": "فَكُنْ يا بُنَيَّ مُجتهداً، تنَلْ عِزّاً وتُكرَمِ" }
+    ]
+  },
+  {
+    "id": "arabic_marhaban_ramadan",
+    "title": "مرحباً رمضان",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_marhaban_ramadan.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "مرحباً يا شهرَ الصيامْ، جئتَ بالخيرِ والسلامْ" },
+      { "start": null, "end": null, "text": "تُشرِقُ الأنوارُ فينا، وتَصْفو فيكَ الأيامْ" },
+      { "start": null, "end": null, "text": "نقرأُ القرآنَ فجراً، ونُصلّي في وئامْ" },
+      { "start": null, "end": null, "text": "رمضانُ يا حبيبَ القلبِ، أهلاً بكَ كلَّ عامْ" }
+    ]
+  },
+  {
+    "id": "arabic_shahid_watan",
+    "title": "شهيد الوطن",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_shahid_watan.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "يا شهيدَ الوطنِ الغالي، دمتَ فخراً للأجيالِ" },
+      { "start": null, "end": null, "text": "بذلْتَ الروحَ كي نحيا، أحراراً فوقَ الجبالِ" },
+      { "start": null, "end": null, "text": "في قلوبِنا ذِكراكَ، تبقى نُوراً في الليالي" },
+      { "start": null, "end": null, "text": "تحيا الجزائرُ حُرّةً، عاليةً في كلِّ حالِ" }
+    ]
+  },
+  {
+    "id": "arabic_tabiaa",
+    "title": "محفوظة الطبيعة",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_tabiaa.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "ما أجملَ الصبحَ البديعْ، والشمسُ تزهو في الربيعْ" },
+      { "start": null, "end": null, "text": "والطيرُ يشدو فَرِحاً، فوقَ الغصونِ والقطيعْ" },
+      { "start": null, "end": null, "text": "والزهرُ فاحَ عِطرُهُ، يكسو الروابي والجميعْ" },
+      { "start": null, "end": null, "text": "سبحانَ مَنْ أبدعها، ربٌّ كريمٌ وسميعْ" }
+    ]
+  },
+  {
+    "id": "arabic_jaddi_bahhar",
+    "title": "جدّي بحّار",
+    "subject": "arabic",
+    "audioPath": "/audio/chants/arabic_jaddi_bahhar.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "جدّي يا أقوى بحّارْ، في البحرِ ركبتَ الأخطارْ" },
+      { "start": null, "end": null, "text": "تُبحرُ والريحُ تُنادي، والموجُ يعلو كالأسوارْ" },
+      { "start": null, "end": null, "text": "تعودُ بالخيرِ إلينا، وتروي لنا أحلى الأخبارْ" },
+      { "start": null, "end": null, "text": "حفظَكَ اللهُ يا جدّي، يا رمزَ العزمِ والإصرارْ" }
+    ]
+  },
+  {
+    "id": "islamic_takathur",
+    "title": "سورة التكاثر",
+    "subject": "islamic",
+    "audioPath": "/audio/chants/islamic_takathur.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" },
+      { "start": null, "end": null, "text": "أَلْهَاكُمُ التَّكَاثُرُ ﴿١﴾ حَتَّىٰ زُرْتُمُ الْمَقَابِرَ ﴿٢﴾" },
+      { "start": null, "end": null, "text": "كَلَّا سَوْفَ تَعْلَمُونَ ﴿٣﴾ ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ ﴿٤﴾" },
+      { "start": null, "end": null, "text": "كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ ﴿٥﴾ لَتَرَوُنَّ الْجَحِيمَ ﴿٦﴾" },
+      { "start": null, "end": null, "text": "ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ ﴿٧﴾ ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ ﴿٨﴾" }
+    ]
+  },
+  {
+    "id": "islamic_qadr",
+    "title": "سورة القدر",
+    "subject": "islamic",
+    "audioPath": "/audio/chants/islamic_qadr.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" },
+      { "start": null, "end": null, "text": "إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ﴿١﴾" },
+      { "start": null, "end": null, "text": "وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ ﴿٢﴾" },
+      { "start": null, "end": null, "text": "لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ ﴿٣﴾" },
+      { "start": null, "end": null, "text": "تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ ﴿٤﴾" },
+      { "start": null, "end": null, "text": "سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ ﴿٥﴾" }
+    ]
+  },
+  {
+    "id": "islamic_zalzala",
+    "title": "سورة الزلزلة",
+    "subject": "islamic",
+    "audioPath": "/audio/chants/islamic_zalzala.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" },
+      { "start": null, "end": null, "text": "إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا ﴿١﴾ وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا ﴿٢﴾" },
+      { "start": null, "end": null, "text": "وَقَالَ الْإِنسَانُ مَا لَهَا ﴿٣﴾ يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا ﴿٤﴾" },
+      { "start": null, "end": null, "text": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا ﴿٥﴾ يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا لِّيُرَوْا أَعْمَالَهُمْ ﴿٦﴾" },
+      { "start": null, "end": null, "text": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ ﴿٧﴾ وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ ﴿٨﴾" }
+    ]
+  },
+  {
+    "id": "english_greetings_song",
+    "title": "Hello & Greetings Song",
+    "subject": "english",
+    "audioPath": "/audio/chants/english_greetings_song.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "Hello, hello! How are you today?" },
+      { "start": null, "end": null, "text": "I am fine, thank you! Let's learn and play!" },
+      { "start": null, "end": null, "text": "Good morning teacher, good morning friends!" },
+      { "start": null, "end": null, "text": "Learning together never, ever ends!" }
+    ]
+  },
+  {
+    "id": "english_days_chant",
+    "title": "Days of the Week Chant",
+    "subject": "english",
+    "audioPath": "/audio/chants/english_days_chant.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "Sunday, Monday, Tuesday too," },
+      { "start": null, "end": null, "text": "Wednesday, Thursday, just for you!" },
+      { "start": null, "end": null, "text": "Friday, Saturday, one week is done," },
+      { "start": null, "end": null, "text": "Seven happy days under the sun!" }
+    ]
+  },
+  {
+    "id": "music_sullam_do_re_mi",
+    "title": "نشيد السُّلَّم الموسيقي",
+    "subject": "music_art",
+    "audioPath": "/audio/chants/music_sullam_do_re_mi.mp3",
+    "lines": [
+      { "start": null, "end": null, "text": "دو ري مي فا صول لا سي — سبعُ نغماتٍ في حِسّي" },
+      { "start": null, "end": null, "text": "تُبهجُ قلبي وتُغنّي، وتُزهرُ فينا كالشمسِ" },
+      { "start": null, "end": null, "text": "نَعزفُ لحناً بانسجامٍ، في مدرسةِ الغدِ والأمسِ" }
+    ]
+  }
+]
