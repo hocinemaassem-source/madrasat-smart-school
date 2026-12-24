@@ -3,9 +3,13 @@ name: Android APK Build
 on:
   push:
     branches: [ "main" ]
+    tags: [ "v*" ]
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -48,9 +52,42 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
 
+      - name: Prepare versioned APK filename
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VER="${GITHUB_REF#refs/tags/}"
+          else
+            VER="dev-${GITHUB_SHA::7}"
+          fi
+          cp android/app/build/outputs/apk/debug/app-debug.apk "madrasat-al-ikhwa-${VER}.apk"
+          echo "APK_NAME=madrasat-al-ikhwa-${VER}.apk" >> "$GITHUB_ENV"
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: madrasat-al-ikhwa-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish GitHub Release (on v* tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          cat <<'EOF' > /tmp/release-notes.md
+          ### الجديد فقط في الإصدار v4.2.0
+
+          - **واجهة 3D Candy جديدة كلياً** متوافقة مع شاشات الهواتف (360px) بدون أي خروج أفقي، مع بطاقات المواد والأقسام وشخصية المعلمة أم عبد الرحمان.
+          - **وضع دعم التوحّد (محمي بكود الأولياء)** بألوان هادئة (Pastel): التواصل بالصور (PECS)، الروتين اليومي، المشاعر، والتركيز والمطابقة.
+          - **مشغل الأناشيد والكاريوكي:** ضغط وربط **17 أنشودة عربية** للسنة الثالثة ابتدائي بملفات MP3 خفيفة ومهيأة للعمل أوفلاين داخل التطبيق.
+          - **صور دروس جديدة (25 صورة WebP):** صور توضيحية حسب موضوع الدرس (القرآن، الوضوء والصلاة، خريطة وتاريخ الجزائر، الجمع والطرح والضرب، الهندسة، الكهرباء، الماء والمادة، النباتات، الحيوانات، الغذاء الصحي، السلامة المرورية، الإملاء، القواعد، إلخ).
+          - **تحديث الصوتيات أوفلاين:** إضافة دفعة جديدة من الملفات الصوتية المولّدة للدروس (العربية، التربية الإسلامية، والرياضيات) بصوت طبيعي.
+          - **تخزين أكثر استقراراً:** دمج Capacitor Preferences لحفظ بيانات الطفل وإعداداته بأمان، وتوحيد اسم التطبيق **مدرسة الإخوة**.
+          - **تنظيف نهائي:** إزالة أي بقايا للغة الفرنسية، التربية البدنية، ووضع المكفوفين.
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_NAME" --clobber
+          else
+            gh release create "$TAG" "$APK_NAME" --latest --title "مدرسة الإخوة : آدم وعبد الرحمان $TAG" --notes-file /tmp/release-notes.md
+          fi
