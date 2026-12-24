@@ -8,6 +8,7 @@
 // and provides full one-tap JSON Backup & Restore.
 
 import { db } from '../services/db';
+import { getItem, setItem } from '../utils/storage';
 
 const EXT_DB_NAME = 'madrasat_ikhwa_academy_v4';
 const EXT_DB_VERSION = 1;
@@ -348,11 +349,9 @@ class OfflineAcademyStore {
     }
 
     const preferences = {};
-    if (typeof window !== 'undefined' && window.localStorage) {
-      for (const k of PREF_KEYS) {
-        const val = window.localStorage.getItem(k);
-        if (val !== null) preferences[k] = val;
-      }
+    for (const k of PREF_KEYS) {
+      const val = await getItem(k);
+      if (val !== null) preferences[k] = val;
     }
 
     return {
@@ -399,16 +398,11 @@ class OfflineAcademyStore {
       }
     }
 
-    // Restore localStorage preferences safely
-    if (
-      payload.preferences &&
-      typeof payload.preferences === 'object' &&
-      typeof window !== 'undefined' &&
-      window.localStorage
-    ) {
+    // Restore persistent preferences safely
+    if (payload.preferences && typeof payload.preferences === 'object') {
       for (const k of PREF_KEYS) {
         if (typeof payload.preferences[k] === 'string') {
-          window.localStorage.setItem(k, payload.preferences[k]);
+          await setItem(k, payload.preferences[k]);
         }
       }
     }

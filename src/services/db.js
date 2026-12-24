@@ -5,6 +5,7 @@
 import { Capacitor } from '@capacitor/core';
 import { GRADES_REGISTRY, G3_SUBJECT_BUILDINGS } from '../data/gradesRegistry';
 import { STICKERS_CATALOG } from '../data/stickers';
+import { getItemSync, setItemSync } from '../utils/storage';
 
 const IDB_NAME = 'madrasat_abdelrahman_sqlite_v3';
 const IDB_VERSION = 2;
@@ -294,16 +295,16 @@ class SchoolDatabase {
         await this.put('profiles', p);
       }
       if (typeof window !== 'undefined') {
-        window.localStorage?.setItem('madrasat_seeded_brothers_v4', '1');
+        setItemSync('madrasat_seeded_brothers_v4', '1');
       }
     } else if (
       typeof window !== 'undefined' &&
-      window.localStorage?.getItem('madrasat_seeded_brothers_v4') !== '1'
+      getItemSync('madrasat_seeded_brothers_v4') !== '1'
     ) {
       if (!existingProfiles.some((p) => p.id === 'profile_adam' || p.name === 'آدم')) {
         await this.put('profiles', DEFAULT_PROFILES[0]);
       }
-      window.localStorage?.setItem('madrasat_seeded_brothers_v4', '1');
+      setItemSync('madrasat_seeded_brothers_v4', '1');
     }
 
     const existingGrades = await this.getAll('grades');
@@ -338,10 +339,10 @@ class SchoolDatabase {
   async _migrateLegacyProgress() {
     if (typeof window === 'undefined') return;
     try {
-      if (window.localStorage?.getItem(MIGRATION_FLAG_KEY) === '1') return;
+      if (getItemSync(MIGRATION_FLAG_KEY) === '1') return;
 
       // 1. Migrate legacy v1 localStorage (madrasat_adam_abdelrahman_v1)
-      const rawV1 = window.localStorage?.getItem('madrasat_adam_abdelrahman_v1');
+      const rawV1 = getItemSync('madrasat_adam_abdelrahman_v1');
       if (rawV1) {
         const parsed = JSON.parse(rawV1);
         const completed = parsed?.completedLessons || parsed?.progress || {};
@@ -370,7 +371,7 @@ class SchoolDatabase {
       }
 
       await this.recomputeProfileTotals('profile_abdelrahman');
-      window.localStorage?.setItem(MIGRATION_FLAG_KEY, '1');
+      setItemSync(MIGRATION_FLAG_KEY, '1');
     } catch (err) {
       console.warn('[DB] Legacy migration skipped:', err);
     }

@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { voiceGuide } from '../../services/voiceGuide';
+import { getItemSync, removeItemSync, setItemSync } from '../../utils/storage';
 
 const DARK_KEY = 'madrasat_dark_mode';
 const EYE_REST_KEY = 'madrasat_eye_rest_enabled';
@@ -10,12 +11,12 @@ const AccessibilityContext = createContext(null);
 export function AccessibilityProvider({ children }) {
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return window.localStorage?.getItem(DARK_KEY) === '1';
+    return getItemSync(DARK_KEY) === '1';
   });
 
   const [eyeRestEnabled, setEyeRestEnabled] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return window.localStorage?.getItem(EYE_REST_KEY) === '1';
+    return getItemSync(EYE_REST_KEY) === '1';
   });
 
   const [eyeRestSecondsLeft, setEyeRestSecondsLeft] = useState(EYE_REST_INTERVAL_SEC);
@@ -29,22 +30,22 @@ export function AccessibilityProvider({ children }) {
     }
     if (typeof window !== 'undefined') {
       try {
-        window.localStorage?.removeItem('madrasat_blind_mode');
+        removeItemSync('madrasat_blind_mode');
       } catch (_) {}
     }
   }, []);
 
-  // Sync HTML class & localStorage for Dark Mode
+  // Sync HTML class & persistent storage for Dark Mode
   useEffect(() => {
     if (typeof document === 'undefined') return;
     document.documentElement.classList.toggle('dark', darkMode);
-    window.localStorage?.setItem(DARK_KEY, darkMode ? '1' : '0');
+    setItemSync(DARK_KEY, darkMode ? '1' : '0');
   }, [darkMode]);
 
   // Sync Eye-Rest Timer preference & countdown
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      window.localStorage?.setItem(EYE_REST_KEY, eyeRestEnabled ? '1' : '0');
+      setItemSync(EYE_REST_KEY, eyeRestEnabled ? '1' : '0');
     }
     if (!eyeRestEnabled) {
       setEyeRestSecondsLeft(EYE_REST_INTERVAL_SEC);

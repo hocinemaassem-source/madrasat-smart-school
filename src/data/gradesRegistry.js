@@ -12,6 +12,46 @@ export const ART_ASSETS = {
   avatarGirl: './assets/art/avatar-girl.webp',
 };
 
+export const BACKGROUND_ASSETS = {
+  homeBg: './assets/backgrounds/home-bg.webp',
+  pathBg: './assets/backgrounds/path-bg.webp',
+  quizBg: './assets/backgrounds/quiz-bg.webp',
+};
+
+export const MASCOT_ASSETS = {
+  starTeacher: './assets/mascots/mascot-star.webp',
+  classroomTeacher: './assets/mascots/teacher-classroom.webp',
+};
+
+export const AUTISM_ASSETS = {
+  cover: './assets/autism/autism_mode.webp',
+  pecs: './assets/autism/autism_pecs.webp',
+  routine: './assets/autism/autism_routine.webp',
+  emotions: './assets/autism/autism_emotions.webp',
+  focus: './assets/autism/autism_focus.webp',
+};
+
+export const CANDY_SUBJECT_CARDS = [
+  { id: 'arabic', title: 'اللغة العربية', image: './assets/cards/arabic.webp', gradient: 'from-teal-400 to-emerald-600', border: 'border-emerald-300' },
+  { id: 'math', title: 'الرياضيات', image: './assets/cards/math.webp', gradient: 'from-orange-400 to-amber-600', border: 'border-amber-300' },
+  { id: 'islamic', title: 'التربية الإسلامية', image: './assets/cards/islamic.webp', gradient: 'from-emerald-400 to-teal-700', border: 'border-teal-300' },
+  { id: 'civic', title: 'التربية المدنية', image: './assets/cards/civic.webp', gradient: 'from-green-400 to-emerald-600', border: 'border-green-300' },
+  { id: 'science', title: 'التربية العلمية', image: './assets/cards/science.webp', gradient: 'from-sky-400 to-cyan-600', border: 'border-sky-300' },
+  { id: 'history_geo', title: 'التاريخ والجغرافيا', image: './assets/cards/history_geo.webp', gradient: 'from-amber-400 to-yellow-600', border: 'border-yellow-300' },
+  { id: 'english', title: 'اللغة الإنجليزية', image: './assets/cards/english.webp', gradient: 'from-blue-400 to-indigo-600', border: 'border-blue-300' },
+  { id: 'music_art', title: 'الموسيقى والفنية', image: './assets/cards/music_art.webp', gradient: 'from-fuchsia-400 to-purple-600', border: 'border-purple-300', buildingId: 'voice_coach' },
+];
+
+export const SECTION_CARDS = [
+  { id: 'writing', title: 'أنا أكتب', image: './assets/cards/writing.webp', badge: 'تعبير وإملاء', color: 'from-rose-400 to-pink-600' },
+  { id: 'review_mistakes', title: 'النقائص', image: './assets/cards/review_mistakes.webp', badge: 'مراجعة ذكية', color: 'from-violet-400 to-purple-600' },
+  { id: 'library', title: 'المكتبة', image: './assets/cards/library.webp', badge: 'كتب PDF', color: 'from-sky-400 to-blue-600' },
+  { id: 'shop', title: 'المتجر', image: './assets/cards/shop.webp', badge: 'نجوم ومكافآت', color: 'from-amber-400 to-orange-500' },
+  { id: 'achievements', title: 'الشهادات', image: './assets/cards/achievements.webp', badge: 'إنجازاتي', color: 'from-yellow-400 to-amber-600' },
+  { id: 'parents_space', title: 'الأولياء', image: './assets/cards/parents_space.webp', badge: 'محمي بالكود', color: 'from-slate-600 to-slate-800' },
+  { id: 'session_summary', title: 'ملخص الجلسة', image: './assets/cards/session_summary.webp', badge: 'تقرير اليوم', color: 'from-teal-400 to-cyan-600' },
+];
+
 // Starting point of the student avatar on the Grades Hub path (bottom center)
 export const GRADES_HUB_AVATAR_START = { x: 50, y: 90 };
 

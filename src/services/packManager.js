@@ -9,6 +9,7 @@
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { db } from './db';
+import { getItemSync, removeItemSync, setItemSync } from '../utils/storage';
 
 const DEFAULT_PACK_CONFIGS = {
   g3: {
@@ -60,8 +61,7 @@ class PackManager {
   getPackConfig(packId = 'g3') {
     const cfg = DEFAULT_PACK_CONFIGS[packId];
     if (!cfg) return null;
-    const customUrl =
-      typeof window !== 'undefined' ? window.localStorage?.getItem(STORAGE_CUSTOM_BASE_URL) : null;
+    const customUrl = typeof window !== 'undefined' ? getItemSync(STORAGE_CUSTOM_BASE_URL) : null;
     if (customUrl && customUrl.trim()) {
       const clean = customUrl.trim().replace(/\/+$/, '');
       return {
@@ -76,15 +76,15 @@ class PackManager {
   setCustomPackBaseUrl(url) {
     if (typeof window === 'undefined') return;
     if (!url || !url.trim()) {
-      window.localStorage?.removeItem(STORAGE_CUSTOM_BASE_URL);
+      removeItemSync(STORAGE_CUSTOM_BASE_URL);
     } else {
-      window.localStorage?.setItem(STORAGE_CUSTOM_BASE_URL, url.trim());
+      setItemSync(STORAGE_CUSTOM_BASE_URL, url.trim());
     }
   }
 
   getCustomPackBaseUrl() {
     if (typeof window === 'undefined') return '';
-    return window.localStorage?.getItem(STORAGE_CUSTOM_BASE_URL) || '';
+    return getItemSync(STORAGE_CUSTOM_BASE_URL) || '';
   }
 
   /**

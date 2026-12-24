@@ -14,6 +14,7 @@
   body {
     font-family: 'Cairo', 'Tajawal', 'Readex Pro', system-ui, sans-serif;
     direction: rtl;
+    overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
     background-color: #f8fafc;
@@ -135,4 +136,35 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Glossy 3D Candy UI Cards */
+.candy-card-3d {
+  box-shadow:
+    0 6px 0 rgba(15, 23, 42, 0.14),
+    0 12px 24px -8px rgba(15, 23, 42, 0.22),
+    inset 0 2px 1px rgba(255, 255, 255, 0.75);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.candy-card-3d:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 rgba(15, 23, 42, 0.14),
+    0 6px 12px -4px rgba(15, 23, 42, 0.18),
+    inset 0 2px 1px rgba(255, 255, 255, 0.6);
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 3.6s ease-in-out infinite;
 }

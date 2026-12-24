@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Brain } from 'lucide-react';
+import { Brain, Castle, LayoutGrid } from 'lucide-react';
 import {
   ART_ASSETS,
   G3_BUILDING_LESSON_COUNTS,
@@ -8,6 +8,7 @@ import {
 } from '../data/gradesRegistry';
 import TopHudBar from '../components/TopHudBar';
 import WalkingAvatar from '../components/WalkingAvatar';
+import CandyDashboardPanel from '../components/CandyDashboardPanel';
 import { voiceGuide } from '../services/voiceGuide';
 
 /**
@@ -40,7 +41,7 @@ function ProgressRing({ percent = 0, color = '#0F766E' }) {
 }
 
 /**
- * Screen 3: Grade 3 Courtyard (ساحة السنة الثالثة — 8 مباني للمواد + حقيبة المراجعة الذكية)
+ * Screen 3: Grade 3 Courtyard (ساحة السنة الثالثة — لوحة 3D للمواد + الساحة التفاعلية)
  */
 export default function G3CourtyardScreen({
   profile,
@@ -52,8 +53,11 @@ export default function G3CourtyardScreen({
   onOpenBuilding,
   onOpenAlbum,
   onOpenSmartReview,
+  onOpenSection,
+  onOpenAutismMode,
   onBackToGradesHub,
 }) {
+  const [viewMode, setViewMode] = useState('candy');
   const [walkPath, setWalkPath] = useState(null);
   const [targetBuilding, setTargetBuilding] = useState(null);
   const [isWalking, setIsWalking] = useState(false);
@@ -100,6 +104,54 @@ export default function G3CourtyardScreen({
     voiceGuide.playSfx('success');
     onOpenBuilding(targetBuilding);
   };
+
+  if (viewMode === 'candy') {
+    return (
+      <div className="min-h-dvh w-full max-w-full overflow-x-hidden">
+        <TopHudBar
+          profile={profile}
+          onBack={() => {
+            voiceGuide.playSfx('tap');
+            onBackToGradesHub();
+          }}
+          backLabel="ساحة السنوات"
+          onOpenAlbum={() => {
+            voiceGuide.playSfx('tap');
+            onOpenAlbum();
+          }}
+          unlockedCount={unlockedRewardsCount}
+          muted={muted}
+          onToggleMute={onToggleMute}
+        />
+        <div className="relative z-20 mx-auto flex max-w-2xl justify-center gap-2 px-3 pt-2">
+          <button
+            type="button"
+            onClick={() => setViewMode('candy')}
+            className="flex items-center gap-1.5 rounded-full bg-amber-500 px-3.5 py-1.5 text-xs font-black text-white shadow-md"
+          >
+            <LayoutGrid className="h-3.5 w-3.5" />
+            <span>لوحة المواد 3D</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('courtyard')}
+            className="flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-black text-slate-700 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700"
+          >
+            <Castle className="h-3.5 w-3.5" />
+            <span>الساحة التفاعلية</span>
+          </button>
+        </div>
+        <CandyDashboardPanel
+          profile={profile}
+          progressList={progressList}
+          dueReviewCount={dueReviewCount}
+          onOpenBuilding={onOpenBuilding}
+          onOpenSection={onOpenSection}
+          onOpenAutismMode={onOpenAutismMode}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="map-stage-wrapper pb-16">

@@ -10,6 +10,7 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { resolvePackAssetUrl } from './packManager';
 import { db } from './db';
+import { getItemSync, setItemSync } from '../utils/storage';
 
 const NativeTts = registerPlugin('NativeTts');
 
@@ -113,14 +114,14 @@ class VoiceGuideEngine {
 
   _readSyncVoiceProfile() {
     if (typeof window === 'undefined') return 'woman';
-    const saved = window.localStorage?.getItem(VOICE_STORAGE_KEY);
+    const saved = getItemSync(VOICE_STORAGE_KEY);
     if (VOICE_PROFILES.some((v) => v.id === saved)) return saved;
     return 'woman';
   }
 
   _readSyncNumber(key, fallback, clampFn) {
     if (typeof window === 'undefined') return clampFn(fallback);
-    const raw = window.localStorage?.getItem(key);
+    const raw = getItemSync(key);
     if (raw === null || raw === '') return clampFn(fallback);
     const parsed = Number(raw);
     return Number.isFinite(parsed) ? clampFn(parsed) : clampFn(fallback);
@@ -136,19 +137,19 @@ class VoiceGuideEngine {
       if (fromDb && VOICE_PROFILES.some((v) => v.id === fromDb)) {
         this.voiceProfileId = fromDb;
         if (typeof window !== 'undefined') {
-          window.localStorage?.setItem(VOICE_STORAGE_KEY, fromDb);
+          setItemSync(VOICE_STORAGE_KEY, fromDb);
         }
       }
       if (dbPitch !== null && dbPitch !== '') {
         this.voicePitch = clampPitch(dbPitch);
         if (typeof window !== 'undefined') {
-          window.localStorage?.setItem(VOICE_PITCH_STORAGE_KEY, String(this.voicePitch));
+          setItemSync(VOICE_PITCH_STORAGE_KEY, String(this.voicePitch));
         }
       }
       if (dbSpeed !== null && dbSpeed !== '') {
         this.voiceSpeed = clampSpeed(dbSpeed);
         if (typeof window !== 'undefined') {
-          window.localStorage?.setItem(VOICE_SPEED_STORAGE_KEY, String(this.voiceSpeed));
+          setItemSync(VOICE_SPEED_STORAGE_KEY, String(this.voiceSpeed));
         }
       }
       this.emit();
@@ -179,9 +180,9 @@ class VoiceGuideEngine {
     this.voiceSpeed = clampSpeed(prof.ttsRateMult);
 
     if (typeof window !== 'undefined') {
-      window.localStorage?.setItem(VOICE_STORAGE_KEY, prof.id);
-      window.localStorage?.setItem(VOICE_PITCH_STORAGE_KEY, String(this.voicePitch));
-      window.localStorage?.setItem(VOICE_SPEED_STORAGE_KEY, String(this.voiceSpeed));
+      setItemSync(VOICE_STORAGE_KEY, prof.id);
+      setItemSync(VOICE_PITCH_STORAGE_KEY, String(this.voicePitch));
+      setItemSync(VOICE_SPEED_STORAGE_KEY, String(this.voiceSpeed));
     }
     if (this.audio) {
       this._applyVoiceProfileToAudioElement(this.audio, this.rate);
@@ -200,7 +201,7 @@ class VoiceGuideEngine {
   async setVoicePitch(pitch) {
     this.voicePitch = clampPitch(pitch);
     if (typeof window !== 'undefined') {
-      window.localStorage?.setItem(VOICE_PITCH_STORAGE_KEY, String(this.voicePitch));
+      setItemSync(VOICE_PITCH_STORAGE_KEY, String(this.voicePitch));
     }
     if (this.audio) {
       this._applyVoiceProfileToAudioElement(this.audio, this.rate);
@@ -215,7 +216,7 @@ class VoiceGuideEngine {
   async setVoiceSpeed(speed) {
     this.voiceSpeed = clampSpeed(speed);
     if (typeof window !== 'undefined') {
-      window.localStorage?.setItem(VOICE_SPEED_STORAGE_KEY, String(this.voiceSpeed));
+      setItemSync(VOICE_SPEED_STORAGE_KEY, String(this.voiceSpeed));
     }
     if (this.audio) {
       this._applyVoiceProfileToAudioElement(this.audio, this.rate);

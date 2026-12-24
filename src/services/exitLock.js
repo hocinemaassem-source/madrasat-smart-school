@@ -7,6 +7,7 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import { db } from './db';
+import { getItemSync, setItemSync } from '../utils/storage';
 
 const KioskLock = registerPlugin('KioskLock');
 
@@ -24,12 +25,12 @@ class ExitLockService {
 
   _readSyncEnabled() {
     if (typeof window === 'undefined') return false;
-    return window.localStorage?.getItem(LS_ENABLED_KEY) === '1';
+    return getItemSync(LS_ENABLED_KEY) === '1';
   }
 
   _readSyncPin() {
     if (typeof window === 'undefined') return DEFAULT_EXIT_PIN;
-    const saved = window.localStorage?.getItem(LS_PIN_KEY);
+    const saved = getItemSync(LS_PIN_KEY);
     return saved && /^\d{4}$/.test(saved) ? saved : DEFAULT_EXIT_PIN;
   }
 
@@ -56,13 +57,13 @@ class ExitLockService {
       if (dbEnabled !== null) {
         this.enabled = dbEnabled === '1';
         if (typeof window !== 'undefined') {
-          window.localStorage?.setItem(LS_ENABLED_KEY, this.enabled ? '1' : '0');
+          setItemSync(LS_ENABLED_KEY, this.enabled ? '1' : '0');
         }
       }
       if (dbPin && /^\d{4}$/.test(dbPin)) {
         this.pin = dbPin;
         if (typeof window !== 'undefined') {
-          window.localStorage?.setItem(LS_PIN_KEY, dbPin);
+          setItemSync(LS_PIN_KEY, dbPin);
         }
       }
       this.emit();
@@ -97,7 +98,7 @@ class ExitLockService {
     }
     this.pin = clean;
     if (typeof window !== 'undefined') {
-      window.localStorage?.setItem(LS_PIN_KEY, clean);
+      setItemSync(LS_PIN_KEY, clean);
     }
     this.emit();
     try {
@@ -135,7 +136,7 @@ class ExitLockService {
   async enableLock() {
     this.enabled = true;
     if (typeof window !== 'undefined') {
-      window.localStorage?.setItem(LS_ENABLED_KEY, '1');
+      setItemSync(LS_ENABLED_KEY, '1');
     }
     this.emit();
     try {
@@ -149,7 +150,7 @@ class ExitLockService {
     const nativeRes = await this.disableKioskPinning();
     this.enabled = false;
     if (typeof window !== 'undefined') {
-      window.localStorage?.setItem(LS_ENABLED_KEY, '0');
+      setItemSync(LS_ENABLED_KEY, '0');
     }
     this.emit();
     try {

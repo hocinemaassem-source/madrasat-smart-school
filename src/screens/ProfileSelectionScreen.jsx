@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, Plus, Sparkles, Star, X } from 'lucide-react';
-import { ART_ASSETS } from '../data/gradesRegistry';
+import { ART_ASSETS, BACKGROUND_ASSETS, MASCOT_ASSETS } from '../data/gradesRegistry';
 import { voiceGuide } from '../services/voiceGuide';
 import AccessibilityQuickBar from '../components/accessibility/AccessibilityQuickBar';
 
 /**
  * Screen 1: Profile Selection (اختيار التلميذ)
  * - Default pre-seeded profiles: آدم and عبد الرحمان, plus "+ إضافة تلميذ"
- * - Dark Mode + Blind / Low-Vision Mode quick toggles
+ * - Dark Mode + Eye-Rest + Voice Changer quick toggles
  * - Discreet corner lock button for PIN-protected Parent Space (فضاء الأولياء)
  */
 export default function ProfileSelectionScreen({
@@ -55,13 +55,13 @@ export default function ProfileSelectionScreen({
   };
 
   return (
-    <div className="relative flex min-h-dvh flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-blue-50 via-[#F8FAFC] to-emerald-50 px-4 py-5 dark:from-[#0F172A] dark:via-[#0F172A] dark:to-slate-900">
+    <div className="relative flex min-h-dvh w-full max-w-full flex-col items-center justify-between overflow-x-hidden bg-gradient-to-b from-blue-50 via-[#F8FAFC] to-emerald-50 px-4 py-5 dark:from-[#0F172A] dark:via-[#0F172A] dark:to-slate-900">
       {/* Soft Pixar background campus backdrop */}
       <img
-        src={ART_ASSETS.gradesHubBg}
+        src={BACKGROUND_ASSETS.homeBg}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15 blur-[2px] dark:opacity-10"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 blur-[1px] dark:opacity-10"
       />
 
       {/* Top Bar: Accessibility Controls + Parent Space Button */}
@@ -92,14 +92,14 @@ export default function ProfileSelectionScreen({
           animate={{ opacity: 1, y: 0 }}
           className="mb-4 flex flex-col items-center"
         >
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-amber-500 to-orange-500 px-5 py-1.5 text-xs font-black text-white shadow-lg ring-4 ring-white/80 dark:ring-slate-800 sm:text-sm">
-            <Sparkles className="h-4 w-4" />
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-amber-500 to-orange-500 px-4 py-1.5 text-[11px] font-black text-white shadow-lg ring-4 ring-white/80 dark:ring-slate-800 sm:text-sm">
+            <Sparkles className="h-4 w-4 shrink-0" />
             <span>أوفلاين 100% • بدون إعلانات • السنة الثالثة ابتدائي 🇩🇿</span>
           </div>
-          <h1 className="font-display text-3xl font-black tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+          <h1 className="font-display text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             مدرسة الإخوة : آدم وعبد الرحمان
           </h1>
-          <p className="mt-2 text-base font-bold text-slate-600 dark:text-slate-300 sm:text-lg">
+          <p className="mt-2 text-sm font-bold text-slate-600 dark:text-slate-300 sm:text-lg">
             من سيدرس معنا اليوم؟ اضغط على صورتك!
           </p>
         </motion.div>
@@ -107,16 +107,16 @@ export default function ProfileSelectionScreen({
         {/* Teacher Greeting Bubble */}
         <div className="mb-6 flex items-center justify-center gap-3">
           <img
-            src={ART_ASSETS.teacherExplaining}
-            alt="المعلّم الافتراضي"
-            className="h-24 w-24 animate-float-slow object-contain drop-shadow-xl sm:h-28 sm:w-28"
+            src={MASCOT_ASSETS.starTeacher}
+            alt="المعلمة أم عبد الرحمان"
+            className="h-24 w-24 shrink-0 animate-float-gentle object-contain drop-shadow-xl sm:h-28 sm:w-28"
           />
-          <div className="rounded-3xl bg-white/95 px-5 py-3 text-right shadow-card ring-2 ring-blue-200 dark:bg-slate-800 dark:ring-slate-700">
+          <div className="rounded-3xl bg-white/95 px-4 py-3 text-right shadow-card ring-2 ring-blue-200 dark:bg-slate-800 dark:ring-slate-700">
             <p className="text-sm font-extrabold text-blue-800 dark:text-blue-300 sm:text-base">
               أهلاً بأبطال الجزائر! 🌟
             </p>
             <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 sm:text-sm">
-              4 مراحل ممتعة في كل درس + 9 كتب PDF + بطاقة استحسان ذهبية!
+              4 مراحل ممتعة في كل درس + 8 كتب PDF + بطاقة استحسان ذهبية!
             </p>
           </div>
         </div>

@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, Delete, Lock, ShieldCheck } from 'lucide-react';
 import { db } from '../../services/db';
 import { voiceGuide } from '../../services/voiceGuide';
+import { getItemSync, setItemSync } from '../../utils/storage';
 
 export const PARENT_PIN_STORAGE_KEY = 'madrasat_parent_pin_v4';
 export const DEFAULT_PARENT_PIN = '0000';
 
 export function getSavedParentPinSync() {
   if (typeof window === 'undefined') return DEFAULT_PARENT_PIN;
-  const val = window.localStorage?.getItem(PARENT_PIN_STORAGE_KEY);
+  const val = getItemSync(PARENT_PIN_STORAGE_KEY);
   return val && /^\d{4}$/.test(val) ? val : DEFAULT_PARENT_PIN;
 }
 
@@ -16,7 +17,7 @@ export async function saveParentPin(newPin) {
   const clean = String(newPin || '').replace(/\D/g, '').slice(0, 4);
   if (clean.length !== 4) throw new Error('يجب أن يتكون الكود من 4 أرقام.');
   if (typeof window !== 'undefined') {
-    window.localStorage?.setItem(PARENT_PIN_STORAGE_KEY, clean);
+    setItemSync(PARENT_PIN_STORAGE_KEY, clean);
   }
   try {
     await db.setSetting('parent_space_pin', clean);
@@ -27,7 +28,7 @@ export async function saveParentPin(newPin) {
 /**
  * 4-Digit PIN Protection Gate for فضاء الأولياء (default PIN: 0000, changeable by parent)
  */
-export default function ParentPinGate({ onUnlocked, onBack }) {
+export default function ParentPinGate({ onUnlocked, onBack, title = 'فضاء الأولياء المحمي' }) {
   const [expectedPin, setExpectedPin] = useState(() => getSavedParentPinSync());
   const [entered, setEntered] = useState('');
   const [error, setError] = useState('');
@@ -38,7 +39,7 @@ export default function ParentPinGate({ onUnlocked, onBack }) {
       .then((fromDb) => {
         if (fromDb && /^\d{4}$/.test(fromDb)) {
           setExpectedPin(fromDb);
-          window.localStorage?.setItem(PARENT_PIN_STORAGE_KEY, fromDb);
+          setItemSync(PARENT_PIN_STORAGE_KEY, fromDb);
         }
       })
       .catch(() => {});
@@ -102,8 +103,8 @@ export default function ParentPinGate({ onUnlocked, onBack }) {
           <div className="w-12" />
         </div>
 
-        <h1 className="font-display text-2xl font-black text-slate-900 dark:text-white">
-          فضاء الأولياء 🛡️
+        <h1 className="font-display text-xl font-black text-slate-900 dark:text-white sm:text-2xl">
+          {title} 🛡️
         </h1>
         <p className="mt-1 text-xs font-bold text-slate-500 dark:text-slate-400">
           أدخل الكود السرّي المكوّن من 4 أرقام للدخول

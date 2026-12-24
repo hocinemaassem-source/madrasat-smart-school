@@ -9,6 +9,7 @@ import { packManager } from './services/packManager';
 import { voiceGuide } from './services/voiceGuide';
 import { exitLock } from './services/exitLock';
 import { checkRemoteControl, getPersistedLockState } from './services/remoteControl';
+import { hydrateStorage } from './utils/storage';
 
 import ProfileSelectionScreen from './screens/ProfileSelectionScreen';
 import GradesHubScreen from './screens/GradesHubScreen';
@@ -16,6 +17,8 @@ import PackDownloadScreen from './screens/PackDownloadScreen';
 import G3CourtyardScreen from './screens/G3CourtyardScreen';
 import VoiceReadingCoachScreen from './screens/VoiceReadingCoachScreen';
 import ParentPortalScreen from './screens/ParentPortalScreen';
+import AutismSupportScreen from './screens/AutismSupportScreen';
+import ParentPinGate from './components/parent/ParentPinGate';
 
 import SubjectPathMap from './components/map/SubjectPathMap';
 import SmartReviewBagScreen from './components/map/SmartReviewBagScreen';
@@ -127,10 +130,11 @@ function SchoolAppShell() {
     }
   }, []);
 
-  // Boot Core SQLite/IndexedDB + Extended Offline Store + Saved Voice Profile + Exit Lock + Remote Check
+  // Boot Persistent Capacitor Preferences + Core SQLite/IndexedDB + Extended Offline Store + Saved Voice Profile + Exit Lock + Remote Check
   useEffect(() => {
     let mounted = true;
-    Promise.all([db.init(), offlineStore.init()])
+    hydrateStorage()
+      .then(() => Promise.all([db.init(), offlineStore.init()]))
       .then(() =>
         Promise.all([
           db.getProfiles(),
@@ -204,6 +208,8 @@ function SchoolAppShell() {
       }
       if (cur.screen === 'parent_portal') {
         setScreen(cur.previousScreenBeforeParent || 'profiles');
+      } else if (cur.screen === 'autism_gate' || cur.screen === 'autism_mode') {
+        setScreen('g3_courtyard');
       } else if (cur.screen === 'lesson_room') {
         setScreen('subject_map');
       } else if (
@@ -396,11 +402,38 @@ function SchoolAppShell() {
           onOpenBuilding={handleOpenBuilding}
           onOpenAlbum={() => setShowAlbum(true)}
           onOpenSmartReview={() => setScreen('smart_review')}
+          onOpenSection={(sectionId) => {
+            if (sectionId === 'writing') {
+              setScreen('voice_coach');
+            } else if (sectionId === 'review_mistakes') {
+              setScreen('smart_review');
+            } else if (sectionId === 'library') {
+              setScreen('pdf_library');
+            } else if (sectionId === 'shop' || sectionId === 'achievements') {
+              setShowAlbum(true);
+            } else if (sectionId === 'parents_space' || sectionId === 'session_summary') {
+              setPreviousScreenBeforeParent('g3_courtyard');
+              setScreen('parent_portal');
+            }
+          }}
+          onOpenAutismMode={() => setScreen('autism_gate')}
           onBackToGradesHub={() => {
             voiceGuide.stop();
             setScreen('grades_hub');
           }}
         />
+      )}
+
+      {screen === 'autism_gate' && (
+        <ParentPinGate
+          title="وضع دعم التوحّد — دخول الأولياء"
+          onUnlocked={() => setScreen('autism_mode')}
+          onBack={() => setScreen('g3_courtyard')}
+        />
+      )}
+
+      {screen === 'autism_mode' && (
+        <AutismSupportScreen onBack={() => setScreen('g3_courtyard')} />
       )}
 
       {screen === 'subject_map' && activeBuilding && (

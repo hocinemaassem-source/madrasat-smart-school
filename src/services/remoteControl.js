@@ -6,6 +6,7 @@
 // - Leaves offline-first usage 100% uninterrupted when up-to-date & unlocked
 
 import { Capacitor, registerPlugin } from '@capacitor/core';
+import { getItemSync, removeItemSync, setItemSync } from '../utils/storage';
 
 export const APP_VERSION = '4.1.0';
 
@@ -70,7 +71,7 @@ export function shouldLockForConfig(config, currentVersion = APP_VERSION) {
 export function getPersistedLockState() {
   if (typeof window === 'undefined') return { locked: false, config: null };
   try {
-    const raw = window.localStorage?.getItem(STORAGE_LOCK_KEY);
+    const raw = getItemSync(STORAGE_LOCK_KEY);
     if (!raw) return { locked: false, config: null };
     const parsed = JSON.parse(raw);
     if (!parsed || !parsed.locked || !parsed.config) {
@@ -90,7 +91,7 @@ export function getPersistedLockState() {
 export function savePersistedLockState(config) {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage?.setItem(
+    setItemSync(
       STORAGE_LOCK_KEY,
       JSON.stringify({
         locked: true,
@@ -104,7 +105,7 @@ export function savePersistedLockState(config) {
 export function clearPersistedLockState() {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage?.removeItem(STORAGE_LOCK_KEY);
+    removeItemSync(STORAGE_LOCK_KEY);
   } catch (_) {}
 }
 
