@@ -53,7 +53,7 @@ function drawCertificateOnCanvas(canvas, { studentName, subjectTitle, lessonTitl
 
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '800 30px Cairo, sans-serif';
-  ctx.fillText('مدرسة الإخوة : آدم وعبد الرحمان 🇩🇿', W / 2, 130);
+  ctx.fillText('مدرسة أم عبد الرحمان 🇩🇿', W / 2, 130);
 
   // Main Certificate Heading
   ctx.fillStyle = '#B45309';
@@ -190,7 +190,7 @@ export default function Stage4SummaryCertificate({
         const file = new File([blob], `certificate-${studentName}.png`, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
-            title: 'بطاقة استحسان — مدرسة الإخوة',
+            title: 'بطاقة استحسان — مدرسة أم عبد الرحمان',
             text: `حصل ${studentName} على 100% في درس ${lesson?.title} (${subjectTitle})! 🌟`,
             files: [file],
           });
@@ -198,7 +198,7 @@ export default function Stage4SummaryCertificate({
           return;
         }
         await navigator.share({
-          title: 'بطاقة استحسان — مدرسة الإخوة',
+          title: 'بطاقة استحسان — مدرسة أم عبد الرحمان',
           text: `حصل ${studentName} على 100% في درس «${lesson?.title}» في مادة ${subjectTitle}! 🏆`,
         });
         setShareNote('تمت المشاركة بنجاح 🎉');

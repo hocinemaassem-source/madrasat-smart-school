@@ -59,13 +59,13 @@ jobs:
           else
             VER="dev-${GITHUB_SHA::7}"
           fi
-          cp android/app/build/outputs/apk/debug/app-debug.apk "madrasat-al-ikhwa-${VER}.apk"
-          echo "APK_NAME=madrasat-al-ikhwa-${VER}.apk" >> "$GITHUB_ENV"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "madrasat-umm-abdelrahman-${VER}.apk"
+          echo "APK_NAME=madrasat-umm-abdelrahman-${VER}.apk" >> "$GITHUB_ENV"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: madrasat-al-ikhwa-debug-apk
+          name: madrasat-umm-abdelrahman-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
@@ -76,15 +76,14 @@ jobs:
         run: |
           TAG="${GITHUB_REF#refs/tags/}"
           cat <<EOF > /tmp/release-notes.md
-          ### الجديد في الإصدار $TAG — مطابقة الأصول البصرية الحقيقية
+          ### الجديد في الإصدار $TAG — الهوية الجديدة «مدرسة أم عبد الرحمان»
 
-          - **مطابقة أسماء مشاهد الأناشيد الفعلية:** تحديث \`visualEngine.js\` لقراءة \`chants/*_scene{1,2,3}.webp\` (بدون شرطة سفلية قبل الرقم) — **25/25** مطابقة مباشرة مع **44** Fallback نظيف على القرص.
-          - **ربط الخلفيات الـ 17 الحقيقية في \`public/assets/lessons/bgs/\`:** إعادة وسم جميع الـ **382 درساً** لتطابق ملفاتها الفعلية مباشرة (**382/382**) مع Fallback تلقائي للخلفية المتبقية (\`bg_13\`).
-          - **ربط صور الهوية الـ 7 المكتملة:** جميع صور المعلمة أم عبد الرحمان وآدم وعبد الرحمان وأقسام التوحد متوفرة ومربوطة بمسارات نسبية أوفلاين 100%.
-          - **ضمان صفر صور مكسورة:** نظام \`SafeImage\` و Fallbacks يعمل بالكامل للصور المتبقية (1 خلفية + 27 شخصية درس + 44 مشهد نشيد).
+          - **تحديث اسم التطبيق الكامل:** إعادة التسمية في كامل المشروع وملفات أندرويد و PWA والشهادات إلى **«مدرسة أم عبد الرحمان»** مع الحفاظ على معرف التطبيق ومفاتيح التخزين بدون فقدان أي بيانات.
+          - **تحديث الأيقونة الخارجية والداخلية:** توليد وتحديث جميع مقاسات أيقونات أندرويد (\`mdpi\` إلى \`xxxhdpi\` مع Adaptive Icon) وأيقونات الويب و \`favicon.ico\` و \`manifest.json\` والشعار الداخلي من الأيقونة الرسمية الجديدة.
+          - **اسم ملف APK الجديد:** \`madrasat-umm-abdelrahman-$TAG.apk\`.
           EOF
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$APK_NAME" --clobber
           else
-            gh release create "$TAG" "$APK_NAME" --latest --title "مدرسة الإخوة : آدم وعبد الرحمان $TAG" --notes-file /tmp/release-notes.md
+            gh release create "$TAG" "$APK_NAME" --latest --title "مدرسة أم عبد الرحمان $TAG" --notes-file /tmp/release-notes.md
           fi

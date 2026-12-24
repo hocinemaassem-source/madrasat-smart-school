@@ -40,7 +40,7 @@ import ExitPinModal from './components/ExitPinModal';
 import ForceUpdateLockScreen from './components/ForceUpdateLockScreen';
 
 /**
- * مدرسة الإخوة : آدم وعبد الرحمان — Offline-First Gamified 4-Stage School World
+ * مدرسة أم عبد الرحمان — Offline-First Gamified 4-Stage School World
  * Navigation Stack & Android Hardware Back Button hierarchy:
  * Remote Force Update Lock (unbypassable) → Modal (VoiceChanger / EyeRest / ExitPin / PDF / Sticker Album)
  * → 4-Stage Lesson → Subject Path Map / Voice Coach / Smart Review / PDF Library
@@ -342,12 +342,12 @@ function SchoolAppShell() {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center bg-[#F8FAFC] p-6 text-center dark:bg-[#0F172A]">
         <img
-          src="./assets/art/teacher-explaining.webp"
-          alt="مدرسة الإخوة"
-          className="h-32 w-32 animate-float-slow object-contain"
+          src="./icons/app-icon.png"
+          alt="مدرسة أم عبد الرحمان"
+          className="h-32 w-32 animate-float-slow rounded-3xl object-cover shadow-xl ring-4 ring-white/80"
         />
         <h1 className="mt-4 font-display text-2xl font-black text-blue-900 dark:text-white">
-          مدرسة الإخوة : آدم وعبد الرحمان
+          مدرسة أم عبد الرحمان
         </h1>
         <p className="mt-1 text-sm font-bold text-slate-500 dark:text-slate-400">
           جاري تجهيز المدرسة...

@@ -355,7 +355,7 @@ class OfflineAcademyStore {
     }
 
     return {
-      app: 'مدرسة الإخوة: آدم وعبد الرحمان',
+      app: 'مدرسة أم عبد الرحمان',
       schemaVersion: 4,
       exportedAt: new Date().toISOString(),
       coreData,

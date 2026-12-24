@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">مدرسة الإخوة</string>
-    <string name="title_activity_main">مدرسة الإخوة</string>
+    <string name="app_name">مدرسة أم عبد الرحمان</string>
+    <string name="title_activity_main">مدرسة أم عبد الرحمان</string>
     <string name="package_name">com.madrasat.abdelrahman</string>
     <string name="custom_url_scheme">com.madrasat.abdelrahman</string>
 </resources>

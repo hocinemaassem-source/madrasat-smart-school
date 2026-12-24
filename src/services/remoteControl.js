@@ -23,7 +23,7 @@ const DEFAULT_LOCK_PAYLOAD = {
   latestVersion: APP_VERSION,
   forceLock: false,
   title: 'تحديث جديد متوفر',
-  message: 'يرجى تحميل وتثبيت التحديث الجديد لمواصلة استخدام تطبيق مدرسة الإخوة.',
+  message: 'يرجى تحميل وتثبيت التحديث الجديد لمواصلة استخدام تطبيق مدرسة أم عبد الرحمان.',
   updateUrl: 'https://github.com/hocinemaassem-source/madrasat-smart-school/releases/latest',
 };
 

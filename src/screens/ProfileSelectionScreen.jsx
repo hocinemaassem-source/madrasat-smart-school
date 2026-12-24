@@ -27,7 +27,7 @@ export default function ProfileSelectionScreen({
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      voiceGuide.speakText('مرحباً بكم في مدرسة الإخوة: آدم وعبد الرحمان! اختر صورتك لنبدأ المغامرة!', {
+      voiceGuide.speakText('مرحباً بكم في مدرسة أم عبد الرحمان! اختر صورتك لنبدأ المغامرة!', {
         lang: 'ar-SA',
       });
     }, 350);
@@ -49,7 +49,7 @@ export default function ProfileSelectionScreen({
     try {
       const created = await onCreateProfile({ name: newName.trim(), gender: newGender });
       voiceGuide.playSfx('success');
-      voiceGuide.speakText(`مرحباً بك يا ${created.name} في مدرسة الإخوة!`, { lang: 'ar-SA' });
+      voiceGuide.speakText(`مرحباً بك يا ${created.name} في مدرسة أم عبد الرحمان!`, { lang: 'ar-SA' });
       setNewName('');
       setShowAddModal(false);
     } finally {
@@ -105,12 +105,17 @@ export default function ProfileSelectionScreen({
           animate={{ opacity: 1, y: 0 }}
           className="mb-4 flex flex-col items-center"
         >
+          <img
+            src="./icons/app-icon.png"
+            alt="شعار مدرسة أم عبد الرحمان"
+            className="mb-3 h-24 w-24 rounded-3xl object-cover shadow-xl ring-4 ring-white/90 dark:ring-slate-700 sm:h-28 sm:w-28"
+          />
           <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-amber-500 to-orange-500 px-4 py-1.5 text-[11px] font-black text-white shadow-lg ring-4 ring-white/80 dark:ring-slate-800 sm:text-sm">
             <Sparkles className="h-4 w-4 shrink-0" />
             <span>أوفلاين 100% • بدون إعلانات • السنة الثالثة ابتدائي 🇩🇿</span>
           </div>
           <h1 className="font-display text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-            مدرسة الإخوة : آدم وعبد الرحمان
+            مدرسة أم عبد الرحمان
           </h1>
           <p className="mt-2 text-sm font-bold text-slate-600 dark:text-slate-300 sm:text-lg">
             من سيدرس معنا اليوم؟ اضغط على صورتك!

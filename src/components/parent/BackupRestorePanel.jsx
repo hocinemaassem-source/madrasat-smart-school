@@ -24,7 +24,7 @@ export default function BackupRestorePanel({ onRestored }) {
       const dateStamp = new Date().toISOString().slice(0, 10);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `madrasat-al-ikhwa-backup-${dateStamp}.json`;
+      a.download = `madrasat-umm-abdelrahman-backup-${dateStamp}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

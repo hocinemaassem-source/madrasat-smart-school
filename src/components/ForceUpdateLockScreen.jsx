@@ -20,7 +20,7 @@ export default function ForceUpdateLockScreen({
   const title = config?.title || 'تحديث جديد متوفر';
   const message =
     config?.message ||
-    'يرجى تحميل وتثبيت التحديث الجديد لمواصلة استخدام تطبيق مدرسة الإخوة.';
+    'يرجى تحميل وتثبيت التحديث الجديد لمواصلة استخدام تطبيق مدرسة أم عبد الرحمان.';
   const requiredVersion = config?.minVersion || config?.latestVersion || APP_VERSION;
   const latestVersion = config?.latestVersion || requiredVersion;
   const updateUrl =

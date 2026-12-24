@@ -41,7 +41,7 @@ export const VOICE_PROFILES = [
     mp3PitchRate: 1.14,
     preservesPitch: false,
     preferFemale: true,
-    previewText: 'أهلاً يا صديقي! أنا صديقك في مدرسة الإخوة، هيا نقرأ درس اليوم معاً!',
+    previewText: 'أهلاً يا صديقي! أنا صديقك في مدرسة أم عبد الرحمان، هيا نقرأ درس اليوم معاً!',
   },
   {
     id: 'cartoon',
@@ -77,7 +77,7 @@ export const VOICE_PROFILES = [
     mp3PitchRate: 1.1,
     preservesPitch: false,
     preferFemale: false,
-    previewText: 'أهلاً بك يا بطل! أنا الروبوت الذكي في مدرسة الإخوة، جاهز للمغامرة!',
+    previewText: 'أهلاً بك يا بطل! أنا الروبوت الذكي في مدرسة أم عبد الرحمان، جاهز للمغامرة!',
   },
 ];
 

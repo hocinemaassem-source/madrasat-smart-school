@@ -1,12 +1,12 @@
 {
-  "name": "مدرسة الإخوة: آدم وعبد الرحمان",
-  "short_name": "مدرسة الإخوة",
+  "name": "مدرسة أم عبد الرحمان",
+  "short_name": "مدرسة أم عبد الرحمان",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#086961",
+  "background_color": "#F4E8CC",
   "theme_color": "#0F766E",
   "icons": [
     {
