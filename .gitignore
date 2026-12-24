@@ -2,7 +2,6 @@ node_modules/
 dist/
 dist-packs/
 packs-data/
-public/books/
 public/audio/*
 !public/audio/chants/
 public/cmaps/

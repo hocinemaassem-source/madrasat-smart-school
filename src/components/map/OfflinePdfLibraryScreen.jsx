@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from 'react';
-import { BookOpen, CheckCircle2, Search } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { BookOpen, CheckCircle2, Search, AlertCircle } from 'lucide-react';
 import { voiceGuide } from '../../services/voiceGuide';
+import { packManager } from '../../services/packManager';
 import AccessibilityQuickBar from '../accessibility/AccessibilityQuickBar';
 
-// All 9 bundled Algerian Ministry (ONPS) Grade 3 PDF Textbooks
+// Approved Algerian Ministry (ONPS) Grade 3 PDF Textbooks (8 subjects, NO French / PE)
 export const ONPS_PDF_BOOKS = [
   {
     id: 'arabic',
@@ -98,10 +99,35 @@ export const ONPS_PDF_BOOKS = [
 ];
 
 /**
- * Integrated Offline PDF Library (مكتبة الكتب المدرسية الرسمية — 9 كتب ONPS أوفلاين 100%)
+ * Integrated Offline PDF Library (مكتبة الكتب المدرسية الرسمية — تحقق فعلي أوفلاين 100%)
  */
 export default function OfflinePdfLibraryScreen({ onOpenPdf }) {
   const [query, setQuery] = useState('');
+  const [availability, setAvailability] = useState({});
+
+  useEffect(() => {
+    let active = true;
+    async function checkBooks() {
+      const results = await Promise.all(
+        ONPS_PDF_BOOKS.map(async (book) => {
+          const probe = await packManager._probeBundledFile(book.pdf);
+          return [book.id, probe.ok];
+        })
+      );
+      if (active) {
+        setAvailability(Object.fromEntries(results));
+      }
+    }
+    checkBooks();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const readyCount = useMemo(
+    () => ONPS_PDF_BOOKS.filter((b) => availability[b.id] === true).length,
+    [availability]
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -123,7 +149,11 @@ export default function OfflinePdfLibraryScreen({ onOpenPdf }) {
           <div>
             <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 text-xs font-black">
               <CheckCircle2 className="h-3.5 w-3.5" />
-              <span>9 كتب مدرسية رسمية ONPS • تعمل بدون إنترنت 100%</span>
+              <span>
+                {readyCount === ONPS_PDF_BOOKS.length
+                  ? `${ONPS_PDF_BOOKS.length} كتب مدرسية رسمية ONPS • تعمل بدون إنترنت 100%`
+                  : `${readyCount} من ${ONPS_PDF_BOOKS.length} كتب جاهزة أوفلاين محلياً`}
+              </span>
             </span>
             <h1 className="mt-2 font-display text-2xl font-black">مكتبة الكتب المدرسية PDF 📚</h1>
             <p className="text-xs font-bold text-white/85">
@@ -149,37 +179,58 @@ export default function OfflinePdfLibraryScreen({ onOpenPdf }) {
 
         {/* Books Grid */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {filtered.map((book) => (
-            <button
-              key={book.id}
-              type="button"
-              data-testid={`library-book-${book.id}`}
-              onClick={() => {
-                voiceGuide.playSfx('tap');
-                onOpenPdf(book, 1);
-              }}
-              className="group flex items-center gap-3.5 rounded-3xl bg-white p-4 text-right shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:ring-blue-400 active:scale-98 dark:bg-slate-800 dark:ring-slate-700"
-            >
-              <div
-                className={`flex h-16 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b ${book.color} text-3xl text-white shadow-md`}
+          {filtered.map((book) => {
+            const status = availability[book.id];
+            const isReady = status === true;
+            const isMissing = status === false;
+            return (
+              <button
+                key={book.id}
+                type="button"
+                data-testid={`library-book-${book.id}`}
+                onClick={() => {
+                  voiceGuide.playSfx('tap');
+                  onOpenPdf(book, 1);
+                }}
+                className="group flex items-center gap-3.5 rounded-3xl bg-white p-4 text-right shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:ring-blue-400 active:scale-98 dark:bg-slate-800 dark:ring-slate-700"
               >
-                {book.icon}
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <span className="text-[11px] font-black text-blue-700 dark:text-blue-300">
-                  {book.category}
-                </span>
-                <h2 className="mt-0.5 line-clamp-2 text-sm font-black leading-snug text-slate-900 dark:text-white">
-                  {book.title}
-                </h2>
-                <div className="mt-1.5 flex items-center gap-2 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
-                  <BookOpen className="h-3.5 w-3.5" />
-                  <span>{book.totalPages} صفحة • جاهز أوفلاين</span>
+                <div
+                  className={`flex h-16 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b ${book.color} text-3xl text-white shadow-md`}
+                >
+                  {book.icon}
                 </div>
-              </div>
-            </button>
-          ))}
+
+                <div className="min-w-0 flex-1">
+                  <span className="text-[11px] font-black text-blue-700 dark:text-blue-300">
+                    {book.category}
+                  </span>
+                  <h2 className="mt-0.5 line-clamp-2 text-sm font-black leading-snug text-slate-900 dark:text-white">
+                    {book.title}
+                  </h2>
+                  <div
+                    className={`mt-1.5 flex items-center gap-2 text-[11px] font-bold ${
+                      isMissing
+                        ? 'text-amber-700 dark:text-amber-300'
+                        : 'text-emerald-700 dark:text-emerald-300'
+                    }`}
+                  >
+                    {isMissing ? (
+                      <AlertCircle className="h-3.5 w-3.5" />
+                    ) : (
+                      <BookOpen className="h-3.5 w-3.5" />
+                    )}
+                    <span>
+                      {isReady
+                        ? `${book.totalPages} صفحة • جاهز أوفلاين`
+                        : isMissing
+                          ? `${book.totalPages} صفحة • غير متوفر محلياً`
+                          : `${book.totalPages} صفحة • جاري التحقق...`}
+                    </span>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </main>
     </div>

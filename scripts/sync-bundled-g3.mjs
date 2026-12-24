@@ -33,15 +33,18 @@ function copyDir(src, dst) {
   return count;
 }
 
+const cmapsCount = copyDir(path.join(pdfjsRoot, 'cmaps'), path.join(pubDir, 'cmaps'));
+const stdFontsCount = copyDir(path.join(pdfjsRoot, 'standard_fonts'), path.join(pubDir, 'standard_fonts'));
+
 if (!fs.existsSync(packSrc)) {
-  console.warn('[sync-bundled-g3] packs-data/g3 not found — skipping media copy.');
+  console.warn(
+    `[sync-bundled-g3] packs-data/g3 not found — synced ${cmapsCount} cmaps and ${stdFontsCount} standard fonts.`
+  );
   process.exit(0);
 }
 
 const pdfCount = copyDir(path.join(packSrc, 'books'), path.join(pubDir, 'books'));
 const audioCount = copyDir(path.join(packSrc, 'audio'), path.join(pubDir, 'audio'));
-const cmapsCount = copyDir(path.join(pdfjsRoot, 'cmaps'), path.join(pubDir, 'cmaps'));
-const stdFontsCount = copyDir(path.join(pdfjsRoot, 'standard_fonts'), path.join(pubDir, 'standard_fonts'));
 
 // Write full bundled manifest to public/assets/pack-g3-manifest.json so packManager can verify real files
 const fullManifestSrc = path.join(packSrc, 'manifest.json');
