@@ -101,7 +101,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u1-l1.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u1-l2",
@@ -188,7 +188,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u1-l2.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u1-l3",
@@ -265,7 +265,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u1-l3.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u1-l4",
@@ -342,7 +342,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u1-l4.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u1-l5",
@@ -425,7 +425,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u1-l5.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u1-l6",
@@ -507,7 +507,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u1-l6.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         }
       ]
     },
@@ -593,7 +593,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u2-l1.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u2-l2",
@@ -677,7 +677,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u2-l2.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u2-l3",
@@ -752,7 +752,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u2-l3.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u2-l4",
@@ -827,7 +827,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u2-l4.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u2-l5",
@@ -916,7 +916,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u2-l5.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u2-l6",
@@ -1009,7 +1009,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u2-l6.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         }
       ]
     },
@@ -1094,7 +1094,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u3-l1.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u3-l2",
@@ -1181,7 +1181,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u3-l2.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u3-l3",
@@ -1257,7 +1257,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u3-l3.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u3-l4",
@@ -1340,7 +1340,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u3-l4.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u3-l5",
@@ -1427,7 +1427,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u3-l5.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         },
         {
           "id": "u3-l6",
@@ -1509,7 +1509,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u3-l6.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         }
       ]
     },
@@ -1766,7 +1766,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u4-l3.mp3",
-          "themeBg": "bg_12_sahara_oasis"
+          "themeBg": "bg_16_music_garden"
         },
         {
           "id": "u4-l4",
@@ -1836,7 +1836,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u4-l4.mp3",
-          "themeBg": "bg_12_sahara_oasis"
+          "themeBg": "bg_16_music_garden"
         },
         {
           "id": "u4-l5",
@@ -2245,7 +2245,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u5-l3.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u5-l4",
@@ -2321,7 +2321,7 @@
             }
           ],
           "audioFile": "./audio/history_geo/u5-l4.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_02_algerian_village"
         },
         {
           "id": "u5-l5",

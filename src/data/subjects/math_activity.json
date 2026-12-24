@@ -328,7 +328,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u1-l3.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u1-l4",
@@ -420,7 +420,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u1-l4.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u1-l5",
@@ -874,7 +874,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u1-l9.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u1-l10",
@@ -1217,7 +1217,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u2-l12.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l13",
@@ -1662,7 +1662,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u2-l16.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l17",
@@ -2027,7 +2027,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u2-l19.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l20",
@@ -2247,7 +2247,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u2-l21.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l22",
@@ -2455,7 +2455,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u2-l23.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l24",
@@ -2548,7 +2548,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u2-l24.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l25",
@@ -2664,7 +2664,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u2-l25.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         }
       ]
     },
@@ -2864,7 +2864,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u3-l27.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l28",
@@ -3236,7 +3236,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u3-l31.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l32",
@@ -3346,7 +3346,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u3-l32.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l33",
@@ -3727,7 +3727,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u3-l36.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l37",
@@ -4208,7 +4208,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u3-l41.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l42",
@@ -4610,7 +4610,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u4-l45.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l46",
@@ -4900,7 +4900,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u4-l48.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l49",
@@ -5103,7 +5103,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u4-l50.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l51",
@@ -5190,7 +5190,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u4-l51.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l52",
@@ -5486,7 +5486,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u4-l54.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l55",
@@ -5875,7 +5875,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u4-l58.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l59",
@@ -6060,7 +6060,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u4-l60.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         }
       ]
     },
@@ -6435,7 +6435,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u5-l64.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l65",
@@ -6529,7 +6529,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u5-l65.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l66",
@@ -6796,7 +6796,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u5-l68.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l69",
@@ -6889,7 +6889,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u5-l69.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l70",
@@ -7243,7 +7243,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u5-l73.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l74",
@@ -7330,7 +7330,7 @@
             }
           ],
           "audioFile": "./audio/math_activity/u5-l74.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l75",

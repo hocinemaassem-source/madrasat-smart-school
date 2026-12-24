@@ -4,25 +4,37 @@
  * Every asset defines clean fallback candidates so no broken image icon can ever appear.
  */
 
-// Currently generated & bundled lesson backgrounds (verified inside public/assets/lessons/bgs/)
+// Currently generated & bundled lesson backgrounds (17/18 verified inside public/assets/lessons/bgs/)
 export const AVAILABLE_LESSON_BGS = [
   './assets/lessons/bgs/bg_01_nature_meadow.webp',
+  './assets/lessons/bgs/bg_02_algerian_village.webp',
   './assets/lessons/bgs/bg_03_mosque_arabesque.webp',
+  './assets/lessons/bgs/bg_04_school_courtyard.webp',
   './assets/lessons/bgs/bg_05_science_lab.webp',
+  './assets/lessons/bgs/bg_06_water_stream.webp',
+  './assets/lessons/bgs/bg_07_history_ruins.webp',
+  './assets/lessons/bgs/bg_08_four_seasons.webp',
+  './assets/lessons/bgs/bg_09_family_home.webp',
   './assets/lessons/bgs/bg_10_math_world.webp',
+  './assets/lessons/bgs/bg_11_health_nutrition.webp',
   './assets/lessons/bgs/bg_12_sahara_oasis.webp',
+  './assets/lessons/bgs/bg_14_safe_street.webp',
   './assets/lessons/bgs/bg_15_cozy_library.webp',
+  './assets/lessons/bgs/bg_16_music_garden.webp',
+  './assets/lessons/bgs/bg_17_ramadan_night.webp',
+  './assets/lessons/bgs/bg_18_morning_orchard.webp',
 ];
 
-// Full 18-theme background catalog with guaranteed fallback to one of the 6 existing WebP files
+// Full 18-theme background catalog matched to actual generated filenames.
+// Any missing file (e.g. bg_13) cleanly falls back to an existing verified WebP.
 export const LESSON_BG_CATALOG = {
   bg_01_nature_meadow: {
     src: './assets/lessons/bgs/bg_01_nature_meadow.webp',
     fallback: './assets/lessons/bgs/bg_01_nature_meadow.webp',
     effect: 'nature',
   },
-  bg_02_autumn_forest: {
-    src: './assets/lessons/bgs/bg_02_autumn_forest.webp',
+  bg_02_algerian_village: {
+    src: './assets/lessons/bgs/bg_02_algerian_village.webp',
     fallback: './assets/lessons/bgs/bg_01_nature_meadow.webp',
     effect: 'nature',
   },
@@ -31,34 +43,34 @@ export const LESSON_BG_CATALOG = {
     fallback: './assets/lessons/bgs/bg_03_mosque_arabesque.webp',
     effect: 'stars',
   },
-  bg_04_ramadan_night: {
-    src: './assets/lessons/bgs/bg_04_ramadan_night.webp',
-    fallback: './assets/lessons/bgs/bg_03_mosque_arabesque.webp',
-    effect: 'stars',
+  bg_04_school_courtyard: {
+    src: './assets/lessons/bgs/bg_04_school_courtyard.webp',
+    fallback: './assets/lessons/bgs/bg_15_cozy_library.webp',
+    effect: 'math',
   },
   bg_05_science_lab: {
     src: './assets/lessons/bgs/bg_05_science_lab.webp',
     fallback: './assets/lessons/bgs/bg_05_science_lab.webp',
     effect: 'water',
   },
-  bg_06_water_river: {
-    src: './assets/lessons/bgs/bg_06_water_river.webp',
+  bg_06_water_stream: {
+    src: './assets/lessons/bgs/bg_06_water_stream.webp',
     fallback: './assets/lessons/bgs/bg_05_science_lab.webp',
     effect: 'water',
   },
-  bg_07_rainy_garden: {
-    src: './assets/lessons/bgs/bg_07_rainy_garden.webp',
+  bg_07_history_ruins: {
+    src: './assets/lessons/bgs/bg_07_history_ruins.webp',
+    fallback: './assets/lessons/bgs/bg_12_sahara_oasis.webp',
+    effect: 'stars',
+  },
+  bg_08_four_seasons: {
+    src: './assets/lessons/bgs/bg_08_four_seasons.webp',
     fallback: './assets/lessons/bgs/bg_01_nature_meadow.webp',
     effect: 'nature',
   },
-  bg_08_sunny_farm: {
-    src: './assets/lessons/bgs/bg_08_sunny_farm.webp',
-    fallback: './assets/lessons/bgs/bg_01_nature_meadow.webp',
-    effect: 'nature',
-  },
-  bg_09_starry_ethics: {
-    src: './assets/lessons/bgs/bg_09_starry_ethics.webp',
-    fallback: './assets/lessons/bgs/bg_03_mosque_arabesque.webp',
+  bg_09_family_home: {
+    src: './assets/lessons/bgs/bg_09_family_home.webp',
+    fallback: './assets/lessons/bgs/bg_15_cozy_library.webp',
     effect: 'stars',
   },
   bg_10_math_world: {
@@ -66,10 +78,10 @@ export const LESSON_BG_CATALOG = {
     fallback: './assets/lessons/bgs/bg_10_math_world.webp',
     effect: 'math',
   },
-  bg_11_geometry_plaza: {
-    src: './assets/lessons/bgs/bg_11_geometry_plaza.webp',
-    fallback: './assets/lessons/bgs/bg_10_math_world.webp',
-    effect: 'math',
+  bg_11_health_nutrition: {
+    src: './assets/lessons/bgs/bg_11_health_nutrition.webp',
+    fallback: './assets/lessons/bgs/bg_05_science_lab.webp',
+    effect: 'nature',
   },
   bg_12_sahara_oasis: {
     src: './assets/lessons/bgs/bg_12_sahara_oasis.webp',
@@ -78,37 +90,37 @@ export const LESSON_BG_CATALOG = {
   },
   bg_13_algeria_casbah: {
     src: './assets/lessons/bgs/bg_13_algeria_casbah.webp',
-    fallback: './assets/lessons/bgs/bg_12_sahara_oasis.webp',
+    fallback: './assets/lessons/bgs/bg_07_history_ruins.webp',
     effect: 'stars',
   },
-  bg_14_mediterranean_sea: {
-    src: './assets/lessons/bgs/bg_14_mediterranean_sea.webp',
-    fallback: './assets/lessons/bgs/bg_12_sahara_oasis.webp',
-    effect: 'water',
+  bg_14_safe_street: {
+    src: './assets/lessons/bgs/bg_14_safe_street.webp',
+    fallback: './assets/lessons/bgs/bg_15_cozy_library.webp',
+    effect: 'math',
   },
   bg_15_cozy_library: {
     src: './assets/lessons/bgs/bg_15_cozy_library.webp',
     fallback: './assets/lessons/bgs/bg_15_cozy_library.webp',
     effect: 'stars',
   },
-  bg_16_bright_classroom: {
-    src: './assets/lessons/bgs/bg_16_bright_classroom.webp',
-    fallback: './assets/lessons/bgs/bg_15_cozy_library.webp',
-    effect: 'math',
+  bg_16_music_garden: {
+    src: './assets/lessons/bgs/bg_16_music_garden.webp',
+    fallback: './assets/lessons/bgs/bg_01_nature_meadow.webp',
+    effect: 'nature',
   },
-  bg_17_city_safety: {
-    src: './assets/lessons/bgs/bg_17_city_safety.webp',
-    fallback: './assets/lessons/bgs/bg_15_cozy_library.webp',
-    effect: 'math',
+  bg_17_ramadan_night: {
+    src: './assets/lessons/bgs/bg_17_ramadan_night.webp',
+    fallback: './assets/lessons/bgs/bg_03_mosque_arabesque.webp',
+    effect: 'stars',
   },
-  bg_18_english_town: {
-    src: './assets/lessons/bgs/bg_18_english_town.webp',
-    fallback: './assets/lessons/bgs/bg_15_cozy_library.webp',
+  bg_18_morning_orchard: {
+    src: './assets/lessons/bgs/bg_18_morning_orchard.webp',
+    fallback: './assets/lessons/bgs/bg_01_nature_meadow.webp',
     effect: 'nature',
   },
 };
 
-// Identity assets with primary generated files in public/assets/identity/ and clean fallbacks
+// Identity assets (all 7 generated files verified in public/assets/identity/) with clean fallbacks
 export const IDENTITY_ASSETS = {
   teacherUmmAbdelrahman: {
     src: './assets/identity/teacher_umm_abdelrahman.webp',
@@ -173,15 +185,15 @@ export function resolveProfileIdentity(profile) {
 
 const DEFAULT_BG_BY_SUBJECT = {
   arabic: 'bg_15_cozy_library',
-  activity: 'bg_15_cozy_library',
+  activity: 'bg_04_school_courtyard',
   math: 'bg_10_math_world',
   math_activity: 'bg_10_math_world',
   islamic: 'bg_03_mosque_arabesque',
-  civic: 'bg_17_city_safety',
+  civic: 'bg_14_safe_street',
   science: 'bg_05_science_lab',
   history_geo: 'bg_12_sahara_oasis',
-  english: 'bg_18_english_town',
-  music_art: 'bg_01_nature_meadow',
+  english: 'bg_04_school_courtyard',
+  music_art: 'bg_16_music_garden',
 };
 
 /**
@@ -196,45 +208,67 @@ export function pickThemeBgKey(lesson, subjectId = '') {
 
   // Water / Sea / Rain
   if (/الماء|بحر|بحار|مطر|نهر|ساحل|قطرة|غيم|water|sea|river|rain/.test(haystack)) {
-    return /بحر|بحار|ساحل|sea/.test(haystack) ? 'bg_14_mediterranean_sea' : 'bg_06_water_river';
+    return 'bg_06_water_stream';
   }
-  // Islamic / Quran / Ramadan / Mosque
-  if (/قرآن|سورة|رمضان|صلاة|وضوء|مسجد|الرسول|إسلام|أركان|آية|عيد/.test(haystack)) {
-    return /رمضان|عيد/.test(haystack) ? 'bg_04_ramadan_night' : 'bg_03_mosque_arabesque';
+  // Ramadan / Eid / Night Islamic themes
+  if (/رمضان|عيد|هلال|ليلة|فانوس/.test(haystack)) {
+    return 'bg_17_ramadan_night';
   }
-  // Nature / Plants / Animals / Seasons
-  if (/طبيعة|نبات|شجر|حيوان|ربيع|خريف|فصل|غابة|مزرعة|زهرة|بيئة|طير|فواكه|برتقال|pet|animal|plant/.test(haystack)) {
-    if (/خريف/.test(haystack)) return 'bg_02_autumn_forest';
-    if (/مزرعة|فواكه|برتقال/.test(haystack)) return 'bg_08_sunny_farm';
+  // Islamic / Quran / Mosque / Prayer
+  if (/قرآن|سورة|صلاة|وضوء|مسجد|الرسول|إسلام|أركان|آية/.test(haystack)) {
+    return 'bg_03_mosque_arabesque';
+  }
+  // Four Seasons
+  if (/فصل|ربيع|خريف|شتاء|صيف|season/.test(haystack)) {
+    return 'bg_08_four_seasons';
+  }
+  // Orchard / Fruits / Farm
+  if (/بستان|مزرعة|فواكه|برتقال|فاكه|خضار|صباح/.test(haystack)) {
+    return 'bg_18_morning_orchard';
+  }
+  // Health / Nutrition / Hygiene
+  if (/صحة|غذاء|طعام|نظافة|أكل|تغذية|أسنان|جسم|نبض|قلب|رياضة/.test(haystack)) {
+    return 'bg_11_health_nutrition';
+  }
+  // Nature / Plants / Animals
+  if (/طبيعة|نبات|شجر|حيوان|غابة|زهرة|بيئة|طير|pet|animal|plant/.test(haystack)) {
     return 'bg_01_nature_meadow';
   }
-  // Ethics / Family / Respect
-  if (/أخلاق|والدين|تعاون|احترام|صدق|أمانة|مساعدة|طفولة|أبوة|حديث/.test(haystack)) {
-    return 'bg_09_starry_ethics';
+  // Family / Ethics / Home / Respect
+  if (/عائلة|أسرة|بيت|أخلاق|والدين|تعاون|احترام|صدق|أمانة|مساعدة|طفولة|أبوة|حديث/.test(haystack)) {
+    return 'bg_09_family_home';
   }
-  // Geometry / Measurement / Clock
-  if (/هندسة|مثلث|مربع|دائرة|زوايا|قياس|محيط|مساحة|ساعة|زمن|طول|وزن/.test(haystack)) {
-    return 'bg_11_geometry_plaza';
+  // Music / Art / Theater
+  if (/موسيقى|نشيد|مسرح|غناء|رسم|فنون|فن/.test(haystack)) {
+    return 'bg_16_music_garden';
   }
-  // Math default
+  // Algerian Village / Countryside
+  if (/قرية|ريف|تراث|حرف|سوق|دكان|تاجر/.test(haystack)) {
+    return 'bg_02_algerian_village';
+  }
+  // History / Ruins / Heritage
+  if (/آثار|تاريخ|قصبة|قديم|ثورة|شهيد|أبطال|نضال/.test(haystack)) {
+    return 'bg_07_history_ruins';
+  }
+  // Geography / Sahara / Algeria
+  if (/صحراء|واحة|جزائر|جغرافيا|خريطة|وطن/.test(haystack)) {
+    return 'bg_12_sahara_oasis';
+  }
+  // Civic / Street Safety / Traffic
+  if (subjectId === 'civic' || /مرور|سلامة|قانون|بلدية|شارع|طريق/.test(haystack)) {
+    return 'bg_14_safe_street';
+  }
+  // Math
   if (subjectId === 'math' || subjectId === 'math_activity') {
     return 'bg_10_math_world';
   }
   // Science
-  if (subjectId === 'science' || /كهرباء|تجربة|مادة|طاقة|جسم|صحة|غذاء/.test(haystack)) {
+  if (subjectId === 'science' || /كهرباء|تجربة|مادة|طاقة|مختبر/.test(haystack)) {
     return 'bg_05_science_lab';
   }
-  // History & Geography
-  if (subjectId === 'history_geo' || /صحراء|واحة|جزائر|تاريخ|جغرافيا|خريطة|وطن|شهيد/.test(haystack)) {
-    return /قصبة|تاريخ|آثار/.test(haystack) ? 'bg_13_algeria_casbah' : 'bg_12_sahara_oasis';
-  }
-  // Civic / Safety
-  if (subjectId === 'civic' || /مرور|سلامة|قانون|بلدية|نظافة|شارع/.test(haystack)) {
-    return 'bg_17_city_safety';
-  }
-  // English
-  if (subjectId === 'english') {
-    return 'bg_18_english_town';
+  // School / Courtyard / English
+  if (subjectId === 'english' || /مدرسة|قسم|ساحة|تلميذ|معلم|school/.test(haystack)) {
+    return 'bg_04_school_courtyard';
   }
   // Reading / Writing / Library
   if (/قراءة|كتاب|مكتبة|إملاء|تعبير|حرف|قصة/.test(haystack)) {
@@ -265,8 +299,9 @@ export function resolveLessonThemeBg(lesson, buildingOrSubject) {
 }
 
 /**
- * Resolve 3 sequential WebP chant scenes from public/assets/chants/<id>_scene_{1,2,3}.webp
- * with smart fallback onto the 6 existing lesson theme backgrounds.
+ * Resolve 3 sequential WebP chant scenes from public/assets/chants/<id>_scene{1,2,3}.webp
+ * (NO underscore before the scene number — matches actual generated filenames).
+ * Gracefully falls back onto the 17 verified lesson theme backgrounds if a scene is missing.
  */
 export function resolveChantScenes(chant) {
   const id = chant?.id || 'default';
@@ -288,7 +323,7 @@ export function resolveChantScenes(chant) {
   return {
     effect: theme.effect,
     scenes: [1, 2, 3].map((n, i) => ({
-      src: `./assets/chants/${id}_scene_${n}.webp`,
+      src: `./assets/chants/${id}_scene${n}.webp`,
       fallbackSrc: fallbackPool[i],
     })),
   };

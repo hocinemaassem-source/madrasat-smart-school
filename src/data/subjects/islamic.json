@@ -273,7 +273,7 @@
             }
           ],
           "audioFile": "./audio/islamic/u1-l3.mp3",
-          "themeBg": "bg_09_starry_ethics"
+          "themeBg": "bg_09_family_home"
         },
         {
           "id": "u1-l4",
@@ -502,7 +502,7 @@
             }
           ],
           "audioFile": "./audio/islamic/u1-l6.mp3",
-          "themeBg": "bg_09_starry_ethics"
+          "themeBg": "bg_09_family_home"
         },
         {
           "id": "u1-l7",
@@ -741,7 +741,7 @@
             }
           ],
           "audioFile": "./audio/islamic/u1-l9.mp3",
-          "themeBg": "bg_09_starry_ethics"
+          "themeBg": "bg_09_family_home"
         },
         {
           "id": "u1-l10",
@@ -888,7 +888,7 @@
             }
           ],
           "audioFile": "./audio/islamic/u1-l11.mp3",
-          "themeBg": "bg_09_starry_ethics"
+          "themeBg": "bg_09_family_home"
         },
         {
           "id": "u1-l12",
@@ -1297,7 +1297,7 @@
             }
           ],
           "audioFile": "./audio/islamic/u2-l3.mp3",
-          "themeBg": "bg_09_starry_ethics"
+          "themeBg": "bg_09_family_home"
         },
         {
           "id": "u2-l4",
@@ -1985,7 +1985,7 @@
             }
           ],
           "audioFile": "./audio/islamic/u3-l2.mp3",
-          "themeBg": "bg_09_starry_ethics"
+          "themeBg": "bg_09_family_home"
         },
         {
           "id": "u3-l3",
@@ -2300,7 +2300,7 @@
             }
           ],
           "audioFile": "./audio/islamic/u3-l6.mp3",
-          "themeBg": "bg_04_ramadan_night"
+          "themeBg": "bg_17_ramadan_night"
         },
         {
           "id": "u3-l7",

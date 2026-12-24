@@ -5163,7 +5163,7 @@
             }
           ],
           "audioFile": "./audio/arabic/u6-l1.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_16_music_garden"
         },
         {
           "id": "u6-l2",
@@ -7750,7 +7750,7 @@
             }
           ],
           "audioFile": "./audio/arabic/u8-l7.mp3",
-          "themeBg": "bg_13_algeria_casbah"
+          "themeBg": "bg_07_history_ruins"
         }
       ]
     }

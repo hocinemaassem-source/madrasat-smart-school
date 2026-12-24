@@ -106,7 +106,7 @@
             }
           ],
           "audioFile": "./audio/civic/u1-l1.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_11_health_nutrition"
         },
         {
           "id": "u1-l2",
@@ -188,7 +188,7 @@
             }
           ],
           "audioFile": "./audio/civic/u1-l2.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_11_health_nutrition"
         },
         {
           "id": "u1-l3",
@@ -258,7 +258,7 @@
             }
           ],
           "audioFile": "./audio/civic/u1-l3.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         },
         {
           "id": "u1-l4",
@@ -333,7 +333,7 @@
             }
           ],
           "audioFile": "./audio/civic/u1-l4.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         },
         {
           "id": "u1-l5",
@@ -408,7 +408,7 @@
             }
           ],
           "audioFile": "./audio/civic/u1-l5.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         },
         {
           "id": "u1-l6",
@@ -478,7 +478,7 @@
             }
           ],
           "audioFile": "./audio/civic/u1-l6.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         },
         {
           "id": "u1-l7",
@@ -559,7 +559,7 @@
             }
           ],
           "audioFile": "./audio/civic/u1-l7.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         }
       ]
     },
@@ -825,7 +825,7 @@
             }
           ],
           "audioFile": "./audio/civic/u2-l3.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         },
         {
           "id": "u2-l4",
@@ -901,7 +901,7 @@
             }
           ],
           "audioFile": "./audio/civic/u2-l4.mp3",
-          "themeBg": "bg_09_starry_ethics"
+          "themeBg": "bg_09_family_home"
         },
         {
           "id": "u2-l5",
@@ -977,7 +977,7 @@
             }
           ],
           "audioFile": "./audio/civic/u2-l5.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         },
         {
           "id": "u2-l6",
@@ -1064,7 +1064,7 @@
             }
           ],
           "audioFile": "./audio/civic/u2-l6.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         }
       ]
     },
@@ -1143,7 +1143,7 @@
             }
           ],
           "audioFile": "./audio/civic/u3-l1.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         },
         {
           "id": "u3-l2",
@@ -1219,7 +1219,7 @@
             }
           ],
           "audioFile": "./audio/civic/u3-l2.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         },
         {
           "id": "u3-l3",
@@ -1305,7 +1305,7 @@
             }
           ],
           "audioFile": "./audio/civic/u3-l3.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         },
         {
           "id": "u3-l4",
@@ -1381,7 +1381,7 @@
             }
           ],
           "audioFile": "./audio/civic/u3-l4.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         },
         {
           "id": "u3-l5",
@@ -1457,7 +1457,7 @@
             }
           ],
           "audioFile": "./audio/civic/u3-l5.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         },
         {
           "id": "u3-l6",
@@ -1555,7 +1555,7 @@
             }
           ],
           "audioFile": "./audio/civic/u3-l6.mp3",
-          "themeBg": "bg_17_city_safety"
+          "themeBg": "bg_14_safe_street"
         }
       ]
     }

@@ -152,7 +152,7 @@
           ],
           "audioFile": "./audio/english/u1-l1.mp3",
           "audioEnFile": "./audio/english/u1-l1-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_02_algerian_village"
         },
         {
           "id": "u1-l2",
@@ -272,7 +272,7 @@
           ],
           "audioFile": "./audio/english/u1-l2.mp3",
           "audioEnFile": "./audio/english/u1-l2-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u1-l3",
@@ -393,7 +393,7 @@
           ],
           "audioFile": "./audio/english/u1-l3.mp3",
           "audioEnFile": "./audio/english/u1-l3-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_04_school_courtyard"
         }
       ]
     },
@@ -564,7 +564,7 @@
           ],
           "audioFile": "./audio/english/u2-l1.mp3",
           "audioEnFile": "./audio/english/u2-l1-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u2-l2",
@@ -714,7 +714,7 @@
           ],
           "audioFile": "./audio/english/u2-l2.mp3",
           "audioEnFile": "./audio/english/u2-l2-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u2-l3",
@@ -853,7 +853,7 @@
           ],
           "audioFile": "./audio/english/u2-l3.mp3",
           "audioEnFile": "./audio/english/u2-l3-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_04_school_courtyard"
         }
       ]
     },
@@ -1012,7 +1012,7 @@
           ],
           "audioFile": "./audio/english/u3-l1.mp3",
           "audioEnFile": "./audio/english/u3-l1-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u3-l2",
@@ -1162,7 +1162,7 @@
           ],
           "audioFile": "./audio/english/u3-l2.mp3",
           "audioEnFile": "./audio/english/u3-l2-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u3-l3",
@@ -1318,7 +1318,7 @@
           ],
           "audioFile": "./audio/english/u3-l3.mp3",
           "audioEnFile": "./audio/english/u3-l3-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_04_school_courtyard"
         }
       ]
     },
@@ -1489,7 +1489,7 @@
           ],
           "audioFile": "./audio/english/u4-l1.mp3",
           "audioEnFile": "./audio/english/u4-l1-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u4-l2",
@@ -1640,7 +1640,7 @@
           ],
           "audioFile": "./audio/english/u4-l2.mp3",
           "audioEnFile": "./audio/english/u4-l2-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u4-l3",
@@ -1784,7 +1784,7 @@
           ],
           "audioFile": "./audio/english/u4-l3.mp3",
           "audioEnFile": "./audio/english/u4-l3-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_04_school_courtyard"
         }
       ]
     },
@@ -2386,7 +2386,7 @@
           ],
           "audioFile": "./audio/english/u6-l1.mp3",
           "audioEnFile": "./audio/english/u6-l1-en.mp3",
-          "themeBg": "bg_04_ramadan_night"
+          "themeBg": "bg_17_ramadan_night"
         },
         {
           "id": "u6-l2",
@@ -2537,7 +2537,7 @@
           ],
           "audioFile": "./audio/english/u6-l2.mp3",
           "audioEnFile": "./audio/english/u6-l2-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u6-l3",
@@ -2681,7 +2681,7 @@
           ],
           "audioFile": "./audio/english/u6-l3.mp3",
           "audioEnFile": "./audio/english/u6-l3-en.mp3",
-          "themeBg": "bg_18_english_town"
+          "themeBg": "bg_04_school_courtyard"
         }
       ]
     }

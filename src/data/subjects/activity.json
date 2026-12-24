@@ -122,7 +122,7 @@
             }
           ],
           "audioFile": "./audio/activity/u1-l1.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u1-l2",
@@ -230,7 +230,7 @@
             }
           ],
           "audioFile": "./audio/activity/u1-l2.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u1-l3",
@@ -327,7 +327,7 @@
             }
           ],
           "audioFile": "./audio/activity/u1-l3.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_04_school_courtyard"
         }
       ]
     },
@@ -426,7 +426,7 @@
             }
           ],
           "audioFile": "./audio/activity/u2-l1.mp3",
-          "themeBg": "bg_04_ramadan_night"
+          "themeBg": "bg_17_ramadan_night"
         },
         {
           "id": "u2-l2",
@@ -516,7 +516,7 @@
             }
           ],
           "audioFile": "./audio/activity/u2-l2.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u2-l3",
@@ -617,7 +617,7 @@
             }
           ],
           "audioFile": "./audio/activity/u2-l3.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_02_algerian_village"
         }
       ]
     },
@@ -1195,7 +1195,7 @@
             }
           ],
           "audioFile": "./audio/activity/u4-l3.mp3",
-          "themeBg": "bg_14_mediterranean_sea"
+          "themeBg": "bg_06_water_stream"
         }
       ]
     },
@@ -1305,7 +1305,7 @@
             }
           ],
           "audioFile": "./audio/activity/u5-l1.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_11_health_nutrition"
         },
         {
           "id": "u5-l2",
@@ -1406,7 +1406,7 @@
             }
           ],
           "audioFile": "./audio/activity/u5-l2.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_11_health_nutrition"
         },
         {
           "id": "u5-l3",
@@ -1501,7 +1501,7 @@
             }
           ],
           "audioFile": "./audio/activity/u5-l3.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_11_health_nutrition"
         }
       ]
     },
@@ -1608,7 +1608,7 @@
             }
           ],
           "audioFile": "./audio/activity/u6-l1.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_16_music_garden"
         },
         {
           "id": "u6-l2",
@@ -1699,7 +1699,7 @@
             }
           ],
           "audioFile": "./audio/activity/u6-l2.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_16_music_garden"
         },
         {
           "id": "u6-l3",
@@ -1800,7 +1800,7 @@
             }
           ],
           "audioFile": "./audio/activity/u6-l3.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_04_school_courtyard"
         }
       ]
     },
@@ -1910,7 +1910,7 @@
             }
           ],
           "audioFile": "./audio/activity/u7-l1.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u7-l2",
@@ -2000,7 +2000,7 @@
             }
           ],
           "audioFile": "./audio/activity/u7-l2.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u7-l3",
@@ -2090,7 +2090,7 @@
             }
           ],
           "audioFile": "./audio/activity/u7-l3.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_04_school_courtyard"
         }
       ]
     },
@@ -2189,7 +2189,7 @@
             }
           ],
           "audioFile": "./audio/activity/u8-l1.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_04_school_courtyard"
         },
         {
           "id": "u8-l2",
@@ -2279,7 +2279,7 @@
             }
           ],
           "audioFile": "./audio/activity/u8-l2.mp3",
-          "themeBg": "bg_15_cozy_library"
+          "themeBg": "bg_04_school_courtyard"
         }
       ]
     }

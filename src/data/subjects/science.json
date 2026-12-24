@@ -111,7 +111,7 @@
             }
           ],
           "audioFile": "./audio/science/u1-l1.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_11_health_nutrition"
         },
         {
           "id": "u1-l2",
@@ -193,7 +193,7 @@
             }
           ],
           "audioFile": "./audio/science/u1-l2.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_11_health_nutrition"
         },
         {
           "id": "u1-l3",
@@ -282,7 +282,7 @@
             }
           ],
           "audioFile": "./audio/science/u1-l3.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_11_health_nutrition"
         },
         {
           "id": "u1-l4",
@@ -372,7 +372,7 @@
             }
           ],
           "audioFile": "./audio/science/u1-l4.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_11_health_nutrition"
         },
         {
           "id": "u1-l5",
@@ -454,7 +454,7 @@
             }
           ],
           "audioFile": "./audio/science/u1-l5.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_11_health_nutrition"
         }
       ]
     },
@@ -745,7 +745,7 @@
             }
           ],
           "audioFile": "./audio/science/u2-l3.mp3",
-          "themeBg": "bg_01_nature_meadow"
+          "themeBg": "bg_11_health_nutrition"
         },
         {
           "id": "u2-l4",
@@ -832,7 +832,7 @@
             }
           ],
           "audioFile": "./audio/science/u2-l4.mp3",
-          "themeBg": "bg_01_nature_meadow"
+          "themeBg": "bg_11_health_nutrition"
         },
         {
           "id": "u2-l5",
@@ -1007,7 +1007,7 @@
             }
           ],
           "audioFile": "./audio/science/u2-l6.mp3",
-          "themeBg": "bg_01_nature_meadow"
+          "themeBg": "bg_11_health_nutrition"
         },
         {
           "id": "u2-l7",
@@ -1271,7 +1271,7 @@
             }
           ],
           "audioFile": "./audio/science/u2-l9.mp3",
-          "themeBg": "bg_06_water_river"
+          "themeBg": "bg_06_water_stream"
         },
         {
           "id": "u2-l10",
@@ -1354,7 +1354,7 @@
             }
           ],
           "audioFile": "./audio/science/u2-l10.mp3",
-          "themeBg": "bg_06_water_river"
+          "themeBg": "bg_06_water_stream"
         },
         {
           "id": "u2-l11",
@@ -1513,7 +1513,7 @@
             }
           ],
           "audioFile": "./audio/science/u2-l12.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_11_health_nutrition"
         },
         {
           "id": "u2-l13",
@@ -1595,7 +1595,7 @@
             }
           ],
           "audioFile": "./audio/science/u2-l13.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_05_science_lab"
         }
       ]
     },
@@ -2203,7 +2203,7 @@
             }
           ],
           "audioFile": "./audio/science/u4-l2.mp3",
-          "themeBg": "bg_06_water_river"
+          "themeBg": "bg_06_water_stream"
         },
         {
           "id": "u4-l3",
@@ -2375,7 +2375,7 @@
             }
           ],
           "audioFile": "./audio/science/u4-l4.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_18_morning_orchard"
         },
         {
           "id": "u4-l5",
@@ -2475,7 +2475,7 @@
             }
           ],
           "audioFile": "./audio/science/u4-l5.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_18_morning_orchard"
         },
         {
           "id": "u4-l6",
@@ -2558,7 +2558,7 @@
             }
           ],
           "audioFile": "./audio/science/u4-l6.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u4-l7",
@@ -2641,7 +2641,7 @@
             }
           ],
           "audioFile": "./audio/science/u4-l7.mp3",
-          "themeBg": "bg_11_geometry_plaza"
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u4-l8",
@@ -2723,7 +2723,7 @@
             }
           ],
           "audioFile": "./audio/science/u4-l8.mp3",
-          "themeBg": "bg_05_science_lab"
+          "themeBg": "bg_18_morning_orchard"
         }
       ]
     }
