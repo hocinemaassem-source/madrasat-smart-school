@@ -15,11 +15,11 @@ export default function PackDownloadScreen({ packId = 'g3', onReady, onBack }) {
     phase: 'checking',
     percent: 0,
     downloadedBytes: 0,
-    totalBytes: Math.round((cfg?.estimatedMb || 280.5) * 1024 * 1024),
+    totalBytes: Math.round((cfg?.estimatedMb || 60) * 1024 * 1024),
     filesDone: 0,
     totalFiles: (cfg?.audioCount || 1248) + (cfg?.pdfCount || 8),
     paused: false,
-    message: 'جاري تجهيز قرية السنة الثالثة ابتدائي والتحقق من الكتب والصوتيات...',
+    message: 'جاري تجهيز قرية السنة الثالثة ابتدائي والتحقق من المواد الـ 8 والصوتيات...',
   });
   const [error, setError] = useState(null);
 
@@ -41,14 +41,21 @@ export default function PackDownloadScreen({ packId = 'g3', onReady, onBack }) {
       const res = await packManager.downloadPack(packId, (p) => setProgress(p));
       if (res?.status === 'installed') {
         voiceGuide.playSfx('fanfare');
-        setTimeout(() => onReady(), 450);
+        setTimeout(() => onReady(), res.partial ? 900 : 450);
       }
     } catch (err) {
       setError(
         err?.message ||
-          'تعذّر التحقق من ملفات الكتب والصوتيات المحلية. يرجى التأكد من التثبيت أو إعادة المحاولة.'
+          'تعذّر التحقق من بعض الملفات الخارجية. يمكنك الدخول مباشرة والمذاكرة بالمحتوى المتوفر أوفلاين.'
       );
     }
+  };
+
+  const handleSkipOffline = async () => {
+    voiceGuide.playSfx('tap');
+    packManager.cancelDownload();
+    await packManager.markOfflineCoreReady(packId, null, progress.filesDone || 0);
+    onReady();
   };
 
   const togglePause = () => {
@@ -113,7 +120,7 @@ export default function PackDownloadScreen({ packId = 'g3', onReady, onBack }) {
             </span>
             <span className="inline-flex items-center gap-1 text-teal-700">
               <ShieldCheck className="h-4 w-4" />
-              <span>فحص فعلي للكتب الـ 9 والصوتيات</span>
+              <span>فحص فعلي للمواد الـ 8 والصوتيات</span>
             </span>
           </div>
         </div>
@@ -130,33 +137,51 @@ export default function PackDownloadScreen({ packId = 'g3', onReady, onBack }) {
         {/* Controls */}
         <div className="mt-5 flex flex-wrap gap-3">
           {progress.phase !== 'complete' && !error && (
-            <button
-              type="button"
-              onClick={togglePause}
-              className="glossy-btn-3d touch-target flex flex-1 items-center justify-center gap-2 rounded-2xl bg-amber-500 px-5 py-3.5 text-base font-black text-white"
-            >
-              {progress.paused ? (
-                <>
-                  <Play className="h-5 w-5" />
-                  <span>استئناف</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="h-5 w-5" />
-                  <span>إيقاف مؤقت</span>
-                </>
-              )}
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={togglePause}
+                className="glossy-btn-3d touch-target flex flex-1 items-center justify-center gap-2 rounded-2xl bg-amber-500 px-4 py-3.5 text-sm font-black text-white"
+              >
+                {progress.paused ? (
+                  <>
+                    <Play className="h-5 w-5" />
+                    <span>استئناف</span>
+                  </>
+                ) : (
+                  <>
+                    <Pause className="h-5 w-5" />
+                    <span>إيقاف مؤقت</span>
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handleSkipOffline}
+                className="glossy-btn-3d touch-target flex flex-1 items-center justify-center gap-2 rounded-2xl bg-teal-600 px-4 py-3.5 text-sm font-black text-white"
+              >
+                <span>دخول مباشر (أوفلاين)</span>
+              </button>
+            </>
           )}
 
           {error && (
-            <button
-              type="button"
-              onClick={startVerificationOrDownload}
-              className="glossy-btn-3d touch-target flex-1 rounded-2xl bg-teal-600 px-5 py-3.5 text-base font-black text-white"
-            >
-              إعادة التحقق والتحميل ↻
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={startVerificationOrDownload}
+                className="glossy-btn-3d touch-target flex-1 rounded-2xl bg-amber-500 px-4 py-3.5 text-sm font-black text-white"
+              >
+                إعادة المحاولة ↻
+              </button>
+              <button
+                type="button"
+                onClick={handleSkipOffline}
+                className="glossy-btn-3d touch-target flex-1 rounded-2xl bg-teal-600 px-4 py-3.5 text-sm font-black text-white"
+              >
+                دخول مباشر (أوفلاين)
+              </button>
+            </>
           )}
 
           {progress.phase === 'complete' && (

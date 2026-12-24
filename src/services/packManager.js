@@ -16,14 +16,14 @@ const DEFAULT_PACK_CONFIGS = {
     packId: 'g3',
     gradeCode: 'G3',
     title: 'قرية السنة الثالثة ابتدائي',
-    version: '3.2.0',
+    version: '4.2.1',
     bundled: true,
     manifestUrl:
       'https://github.com/hocinemaassem-source/madrasat-smart-school/releases/download/pack-g3-v3.2.0/manifest.json',
     localManifestUrl: './assets/pack-g3-manifest.json',
-    estimatedMb: 295.5,
+    estimatedMb: 60.0,
     audioCount: 1267,
-    pdfCount: 9,
+    pdfCount: 8,
   },
 };
 
@@ -150,6 +150,12 @@ class PackManager {
         this._probeBundledFile('audio/arabic/u1-l1.mp3'),
       ]);
       if (pdfProbe.ok && audioProbe.ok) return true;
+    }
+
+    // 3. Offline-core mode: user already proceeded with bundled interactive lessons,
+    // images, chants, and local audio (without external PDF pack).
+    if (record?.status === 'installed' && record.checksum?.startsWith('offline-core-ready')) {
+      return true;
     }
 
     return false;
@@ -297,9 +303,24 @@ class PackManager {
     } catch (_) {}
 
     if (!manifest || !Array.isArray(manifest.files) || manifest.files.length === 0) {
-      throw new Error(
-        `بعض ملفات الكتب أو الصوتيات غير متوفرة محلياً (${missingBundled.slice(0, 3).join('، ')})، وتعذّر الوصول إلى خادم التحميل. يرجى التحقق من الاتصال بالإنترنت أو رابط الخادم في بوابة الولي.`
-      );
+      const record = await this.markOfflineCoreReady(packId, localMeta, verifiedCount);
+      emit({
+        phase: 'complete',
+        percent: 100,
+        downloadedBytes: verifiedBytes || totalPackBytes,
+        totalBytes: verifiedBytes || totalPackBytes,
+        filesDone: verifiedCount,
+        totalFiles: verifyEntries.length,
+        message:
+          'الدروس التفاعلية، الصور، الأناشيد، والصوتيات المحلية جاهزة أوفلاين ✓ (بعض ملفات الكتب PDF غير مدمجة في هذه النسخة، يمكنك الدخول مباشرة).',
+      });
+      return {
+        status: 'installed',
+        partial: true,
+        missingBundled,
+        verifiedCount,
+        record,
+      };
     }
 
     const files = manifest.files;
@@ -413,8 +434,26 @@ class PackManager {
     }
   }
 
+  async markOfflineCoreReady(packId = 'g3', localMeta = null, verifiedCount = 0) {
+    const cfg = this.getPackConfig(packId) || DEFAULT_PACK_CONFIGS.g3;
+    const totalBytes = Math.round((cfg.estimatedMb || 60) * 1024 * 1024);
+    const record = {
+      pack_id: packId,
+      grade_code: cfg.gradeCode,
+      version: cfg.version,
+      total_bytes: totalBytes,
+      downloaded_bytes: totalBytes,
+      file_count: verifiedCount || localMeta?.audioCount || 17,
+      checksum: `offline-core-ready-${verifiedCount}`,
+      status: 'installed',
+      installed_at: new Date().toISOString(),
+    };
+    await db.saveInstalledPack(record);
+    return record;
+  }
+
   /**
-   * Real integrity check verifying all 8 PDF books and subject audio files on disk.
+   * Real integrity check verifying all 8 active subject books and audio files on disk.
    */
   async verifyPackIntegrity(packId = 'g3') {
     const missing = [];
@@ -438,11 +477,11 @@ class PackManager {
 
     if (missing.length === 0) {
       const localMeta = await this._fetchLocalManifest(packId);
-      const totalBytes = localMeta?.totalBytes || Math.round(280.5 * 1024 * 1024);
+      const totalBytes = localMeta?.totalBytes || Math.round(60 * 1024 * 1024);
       const record = {
         pack_id: packId,
         grade_code: packId.toUpperCase(),
-        version: localMeta?.version || '3.1.0',
+        version: localMeta?.version || '4.2.1',
         total_bytes: totalBytes,
         downloaded_bytes: totalBytes,
         file_count: localMeta?.totalFiles || 1256,
@@ -456,14 +495,14 @@ class PackManager {
         valid: true,
         fileCount: record.file_count,
         totalMb: (totalBytes / 1024 / 1024).toFixed(1),
-        message: `تم التحقق الفعلي بنجاح: جميع الكتب التسعة (PDF) والملفات الصوتية (1,267 MP3) سليمة ومخزّنة محلياً بدون إنترنت ✓`,
+        message: `تم التحقق الفعلي بنجاح: جميع ملفات المواد الـ 8 والصوتيات سليمة ومخزّنة محلياً بدون إنترنت ✓`,
       };
     }
 
     return {
       valid: false,
       missing,
-      message: `تنبيه: يوجد ${missing.length} ملف مفقود (${missing.slice(0, 3).join('، ')}). يرجى إعادة التحقق أو التحميل.`,
+      message: `تم العثور على ${verified} ملف جاهز محلياً، ويوجد ${missing.length} ملف خارجي غير مدمج (${missing.slice(0, 3).join('، ')}). التطبيق يعمل بالدروس والصور والأناشيد المتوفرة أوفلاين.`,
     };
   }
 
