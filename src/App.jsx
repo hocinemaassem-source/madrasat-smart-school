@@ -8,9 +8,20 @@ import { offlineStore } from './db/offlineStore';
 import { packManager } from './services/packManager';
 import { voiceGuide } from './services/voiceGuide';
 import { exitLock } from './services/exitLock';
-import { checkRemoteControl, getPersistedLockState } from './services/remoteControl';
+import {
+  checkRemoteControl,
+  dismissBroadcastMessage,
+  dismissOptionalUpdate,
+  getPersistedLockState,
+  openUpdateUrl,
+} from './services/remoteControl';
+import {
+  isRegistrationDone,
+  syncPendingRegistration,
+} from './services/registrationService';
 import { hydrateStorage } from './utils/storage';
 
+import FirstTimeRegistrationScreen from './screens/FirstTimeRegistrationScreen';
 import ProfileSelectionScreen from './screens/ProfileSelectionScreen';
 import GradesHubScreen from './screens/GradesHubScreen';
 import PackDownloadScreen from './screens/PackDownloadScreen';
@@ -69,6 +80,9 @@ function SchoolAppShell() {
   const [remoteLock, setRemoteLock] = useState(() => getPersistedLockState());
   const [recheckingRemote, setRecheckingRemote] = useState(false);
   const [recheckNote, setRecheckNote] = useState('');
+  const [broadcastMessage, setBroadcastMessage] = useState('');
+  const [optionalUpdateVersion, setOptionalUpdateVersion] = useState(null);
+  const [registrationDone, setRegistrationDone] = useState(true);
 
   // Screen Router State
   // 'profiles' | 'grades_hub' | 'pack_download' | 'g3_courtyard' | 'subject_map' | 'lesson_room' | 'voice_coach' | 'smart_review' | 'pdf_library' | 'parent_portal'
@@ -99,12 +113,24 @@ function SchoolAppShell() {
     }
     try {
       const result = await checkRemoteControl();
-      setRemoteLock({ locked: result.locked, config: result.config });
+      setRemoteLock({
+        locked: result.locked,
+        lockReason: result.lockReason,
+        config: result.config,
+      });
+      if (!result.locked && !result.offline) {
+        setBroadcastMessage(result.broadcastMessage || '');
+        setOptionalUpdateVersion(result.optionalUpdateVersion || null);
+      }
       if (manual) {
         if (result.offline && result.locked) {
           setRecheckNote('لا يوجد اتصال بالإنترنت حالياً — يرجى الاتصال للتحقق من التحديث.');
         } else if (result.locked) {
-          setRecheckNote('التحديث لا يزال مطلوباً، يرجى تحميل النسخة الجديدة أولاً.');
+          setRecheckNote(
+            result.lockReason === 'maintenance'
+              ? 'التطبيق لا يزال في صيانة مؤقتة، يرجى المحاولة لاحقاً.'
+              : 'التحديث لا يزال مطلوباً، يرجى تحميل النسخة الجديدة أولاً.'
+          );
         } else {
           setRecheckNote('');
         }
@@ -148,11 +174,16 @@ function SchoolAppShell() {
       .then(([list]) => {
         if (!mounted) return;
         setProfiles(list);
+        setRegistrationDone(isRegistrationDone());
         setReady(true);
+        void syncPendingRegistration();
       })
       .catch((err) => {
         console.error('Database init error:', err);
-        if (mounted) setReady(true);
+        if (mounted) {
+          setRegistrationDone(isRegistrationDone());
+          setReady(true);
+        }
       });
 
     runRemoteControlCheck(false);
@@ -161,17 +192,28 @@ function SchoolAppShell() {
     };
   }, [runRemoteControlCheck]);
 
-  // Re-check remote control whenever app resumes
+  // Re-check remote control & retry pending registration whenever app resumes or comes back online
   useEffect(() => {
     const onVisChange = () => {
-      if (document.visibilityState === 'visible') runRemoteControlCheck(false);
+      if (document.visibilityState === 'visible') {
+        runRemoteControlCheck(false);
+        void syncPendingRegistration();
+      }
+    };
+    const onOnline = () => {
+      runRemoteControlCheck(false);
+      void syncPendingRegistration();
     };
     document.addEventListener('visibilitychange', onVisChange);
+    window.addEventListener('online', onOnline);
 
     let appStateHandle = null;
     if (Capacitor.isNativePlatform()) {
       CapApp.addListener('appStateChange', ({ isActive }) => {
-        if (isActive) runRemoteControlCheck(false);
+        if (isActive) {
+          runRemoteControlCheck(false);
+          void syncPendingRegistration();
+        }
       }).then((listener) => {
         appStateHandle = listener;
       });
@@ -179,6 +221,7 @@ function SchoolAppShell() {
 
     return () => {
       document.removeEventListener('visibilitychange', onVisChange);
+      window.removeEventListener('online', onOnline);
       if (appStateHandle) appStateHandle.remove();
     };
   }, [runRemoteControlCheck]);
@@ -356,11 +399,76 @@ function SchoolAppShell() {
     );
   }
 
+  if (!registrationDone && !remoteLock.locked) {
+    return (
+      <FirstTimeRegistrationScreen
+        existingProfiles={profiles}
+        onCreateChildProfile={handleCreateProfile}
+        onComplete={async () => {
+          setRegistrationDone(true);
+          await refreshProfileData(null);
+        }}
+      />
+    );
+  }
+
   return (
     <div
       dir="rtl"
-      className={`min-h-dvh ${autismMode ? 'bg-[#FAF6F0]' : 'bg-[#F8FAFC] dark:bg-[#0F172A]'}`}
+      className={`min-h-dvh overflow-x-hidden ${autismMode ? 'bg-[#FAF6F0]' : 'bg-[#F8FAFC] dark:bg-[#0F172A]'}`}
     >
+      {/* Dismissible Admin Broadcast Message */}
+      {broadcastMessage && !remoteLock.locked && (
+        <div
+          role="status"
+          data-testid="broadcast-message-banner"
+          className="relative z-40 mx-auto flex w-full max-w-2xl items-start justify-between gap-2 bg-amber-50 px-3.5 py-2.5 text-xs font-extrabold text-amber-950 shadow-sm ring-1 ring-amber-200 dark:bg-amber-950/80 dark:text-amber-100 dark:ring-amber-800"
+        >
+          <p className="min-w-0 flex-1 leading-relaxed">📢 {broadcastMessage}</p>
+          <button
+            type="button"
+            aria-label="إغلاق الرسالة"
+            onClick={() => {
+              dismissBroadcastMessage(broadcastMessage);
+              setBroadcastMessage('');
+            }}
+            className="shrink-0 rounded-lg bg-amber-200/70 px-2 py-1 text-[11px] font-black text-amber-900 hover:bg-amber-300 dark:bg-amber-800 dark:text-amber-100"
+          >
+            إغلاق ✕
+          </button>
+        </div>
+      )}
+
+      {/* Optional Update Notice (non-blocking) */}
+      {optionalUpdateVersion && !remoteLock.locked && (
+        <div
+          data-testid="optional-update-banner"
+          className="relative z-40 mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-2 bg-teal-600 px-3.5 py-2 text-xs font-black text-white shadow-sm"
+        >
+          <span>✨ يتوفر تحديث جديد (v{optionalUpdateVersion})</span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => openUpdateUrl(remoteLock.config?.updateUrl)}
+              className="rounded-lg bg-white px-2.5 py-1 text-[11px] font-black text-teal-800"
+            >
+              تحميل
+            </button>
+            <button
+              type="button"
+              aria-label="إغلاق إشعار التحديث"
+              onClick={() => {
+                dismissOptionalUpdate(optionalUpdateVersion);
+                setOptionalUpdateVersion(null);
+              }}
+              className="rounded-lg bg-white/20 px-2 py-1 text-[11px] font-black text-white"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+
       {screen === 'profiles' && (
         <ProfileSelectionScreen
           profiles={profiles}
@@ -581,6 +689,7 @@ function SchoolAppShell() {
       {remoteLock.locked && (
         <ForceUpdateLockScreen
           config={remoteLock.config}
+          lockReason={remoteLock.lockReason}
           rechecking={recheckingRemote}
           recheckNote={recheckNote}
           onRecheck={() => runRemoteControlCheck(true)}

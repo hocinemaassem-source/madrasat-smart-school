@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, Delete, Lock, ShieldCheck } from 'lucide-react';
 import { db } from '../../services/db';
 import { voiceGuide } from '../../services/voiceGuide';
+import { getRegisteredEmail } from '../../services/registrationService';
 import { getItemSync, setItemSync } from '../../utils/storage';
 
 export const PARENT_PIN_STORAGE_KEY = 'madrasat_parent_pin_v4';
@@ -33,6 +34,8 @@ export default function ParentPinGate({ onUnlocked, onBack, title = 'فضاء ا
   const [entered, setEntered] = useState('');
   const [error, setError] = useState('');
   const [shaking, setShaking] = useState(false);
+  const [showEmailHint, setShowEmailHint] = useState(false);
+  const registeredEmail = getRegisteredEmail();
 
   useEffect(() => {
     db.getSetting('parent_space_pin', null)
@@ -190,6 +193,26 @@ export default function ParentPinGate({ onUnlocked, onBack, title = 'فضاء ا
             <Delete className="h-5 w-5" />
           </button>
         </div>
+
+        {registeredEmail && (
+          <div className="mt-4">
+            <button
+              type="button"
+              onClick={() => setShowEmailHint((v) => !v)}
+              className="text-[11px] font-black text-blue-700 underline decoration-dotted dark:text-blue-300"
+            >
+              نسيت رمز الـ PIN؟
+            </button>
+            {showEmailHint && (
+              <p className="mt-1.5 rounded-xl bg-blue-50 px-3 py-2 text-[11px] font-bold text-blue-900 dark:bg-blue-950/60 dark:text-blue-200">
+                الإيميل المسجل لاسترجاع الرمز عند التواصل مع الإدارة:{' '}
+                <span dir="ltr" className="font-black">
+                  {registeredEmail}
+                </span>
+              </p>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

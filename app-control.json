@@ -1,8 +1,11 @@
 {
   "minVersion": "3.4.0",
-  "latestVersion": "4.2.1",
+  "latestVersion": "4.3.3",
   "forceLock": false,
+  "maintenanceMode": false,
+  "maintenanceMessage": "التطبيق في صيانة مؤقتة، سنعود للعمل قريباً إن شاء الله.",
   "title": "تحديث جديد متوفر",
   "message": "يرجى تحميل وتثبيت التحديث الجديد لمواصلة استخدام تطبيق مدرسة أم عبد الرحمان.",
+  "broadcastMessage": "",
   "updateUrl": "https://github.com/hocinemaassem-source/madrasat-smart-school/releases/latest"
 }
