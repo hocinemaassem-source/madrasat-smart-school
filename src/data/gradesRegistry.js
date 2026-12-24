@@ -183,7 +183,7 @@ export const GRADES_REGISTRY = [
 export const G3_COURTYARD_AVATAR_START = { x: 50, y: 88 };
 
 // 8 Active Grade 3 Subject Buildings precisely aligned with public/assets/art/g3-courtyard-bg.jpg
-// (NO Civic Education — preserves all 8 active Grade 3 books + French + Voice Reading Coach)
+// (NO French, NO Physical Education, NO Blind Mode — preserves all active Grade 3 books + Voice Reading Coach)
 export const G3_SUBJECT_BUILDINGS = [
   {
     id: 'arabic',

@@ -69,12 +69,12 @@ function buildLessonActivities(lesson, book) {
       explanation: `أحسنت! «${target.en}» معناها «${target.ar}».`,
     };
   } else {
-    const sampleText = lesson.audioEnText || lesson.audioFrText || points[0] || lesson.title;
+    const sampleText = lesson.audioEnText || points[0] || lesson.title;
     practiceQuestion = {
       type: 'voice_reading',
       question: '🎤 اقرأ هذه الجملة من الدرس بصوت واضح:',
       text: sampleText,
-      lang: lesson.audioLang || (book?.language === 'en' ? 'en-US' : book?.language === 'fr' ? 'fr-FR' : 'ar-SA'),
+      lang: lesson.audioLang || (book?.language === 'en' ? 'en-US' : 'ar-SA'),
       explanation: 'قراءة رائعة ومتميزة يا بطل!',
     };
   }
@@ -545,7 +545,7 @@ export default function LessonRoomScreen({
               </p>
             )}
 
-            {/* Extra English / French pronunciation audio button */}
+            {/* Extra English pronunciation audio button */}
             {slides[slideIdx].extraText && (
               <div className="mt-4 rounded-2xl bg-indigo-50 p-4 ring-1 ring-indigo-200">
                 <div className="mb-2 flex items-center justify-between gap-2">
@@ -610,7 +610,7 @@ export default function LessonRoomScreen({
               </div>
             )}
 
-            {/* Bilingual (English / French) Audio Cards */}
+            {/* English Audio Cards */}
             {slides[slideIdx].bilingual?.length > 0 && (
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {slides[slideIdx].bilingual.map((b, i) => (
