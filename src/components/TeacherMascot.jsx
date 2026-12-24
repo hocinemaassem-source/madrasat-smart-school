@@ -1,5 +1,7 @@
 import React from 'react';
 import { ART_ASSETS } from '../data/gradesRegistry';
+import SafeImage from './SafeImage';
+import { IDENTITY_ASSETS } from '../utils/visualEngine';
 
 /**
  * Virtual Pixar-style Teacher Avatar with 3 emotional states:
@@ -15,9 +17,15 @@ export default function TeacherMascot({
   onTap = null,
 }) {
   const srcMap = {
-    explaining: ART_ASSETS.teacherExplaining,
+    explaining: IDENTITY_ASSETS.teacherUmmAbdelrahman.src,
     encouraging: ART_ASSETS.teacherEncouraging,
     cheering: ART_ASSETS.teacherCheering,
+  };
+
+  const fallbackMap = {
+    explaining: IDENTITY_ASSETS.teacherUmmAbdelrahman.fallbacks,
+    encouraging: [ART_ASSETS.teacherExplaining],
+    cheering: [ART_ASSETS.teacherExplaining],
   };
 
   const sizeMap = {
@@ -38,14 +46,15 @@ export default function TeacherMascot({
         type="button"
         onClick={onTap || undefined}
         disabled={!onTap}
-        aria-label="المعلّم الافتراضي"
+        aria-label="المعلمة أم عبد الرحمان"
         className="relative shrink-0 focus:outline-none"
       >
-        <img
+        <SafeImage
           src={srcMap[mood] || srcMap.explaining}
-          alt="المعلّم الافتراضي"
+          fallbackSources={fallbackMap[mood] || fallbackMap.explaining}
+          alt="المعلمة أم عبد الرحمان"
           draggable={false}
-          className={`${sizeMap[size] || sizeMap.md} animate-float-slow object-contain drop-shadow-[0_10px_16px_rgba(15,23,42,0.22)]`}
+          className={`${sizeMap[size] || sizeMap.md} animate-float-slow rounded-full object-contain drop-shadow-[0_10px_16px_rgba(15,23,42,0.22)]`}
         />
         {isSpeaking && (
           <span

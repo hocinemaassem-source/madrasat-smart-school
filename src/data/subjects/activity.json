@@ -121,7 +121,8 @@
               "explanation": "صَحِيحٌ! الإِيثَارُ هُوَ تَفْضِيلُ الغَيْرِ عَلَى النَّفْسِ."
             }
           ],
-          "audioFile": "./audio/activity/u1-l1.mp3"
+          "audioFile": "./audio/activity/u1-l1.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u1-l2",
@@ -228,7 +229,8 @@
               "explanation": "صَحِيحٌ! كِلَاهُمَا يَدُلُّ عَلَى حَدَثٍ وَقَعَ فِي الزَّمَنِ المَاضِي."
             }
           ],
-          "audioFile": "./audio/activity/u1-l2.mp3"
+          "audioFile": "./audio/activity/u1-l2.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u1-l3",
@@ -324,7 +326,8 @@
               "explanation": "صَحِيحٌ! وَهِيَ حُرُوفٌ تَرْبِطُ بَيْنَ الكَلِمَاتِ فِي الجُمْلَةِ."
             }
           ],
-          "audioFile": "./audio/activity/u1-l3.mp3"
+          "audioFile": "./audio/activity/u1-l3.mp3",
+          "themeBg": "bg_15_cozy_library"
         }
       ]
     },
@@ -422,7 +425,8 @@
               "explanation": "صَحِيحٌ! يَنْتَهِي بِوَاوٍ وَنُونٍ عَلَى مُفْرَدِهِ."
             }
           ],
-          "audioFile": "./audio/activity/u2-l1.mp3"
+          "audioFile": "./audio/activity/u2-l1.mp3",
+          "themeBg": "bg_04_ramadan_night"
         },
         {
           "id": "u2-l2",
@@ -511,7 +515,8 @@
               "explanation": "صَحِيحٌ! وَهِيَ ظُرُوفُ مَكَانٍ."
             }
           ],
-          "audioFile": "./audio/activity/u2-l2.mp3"
+          "audioFile": "./audio/activity/u2-l2.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u2-l3",
@@ -611,7 +616,8 @@
               "explanation": "صَحِيحٌ! مِثْلَ: الكِبَارُ هُمُ الَّذِينَ يَجِبُ عَلَيْهِمُ الصِّيَامُ."
             }
           ],
-          "audioFile": "./audio/activity/u2-l3.mp3"
+          "audioFile": "./audio/activity/u2-l3.mp3",
+          "themeBg": "bg_15_cozy_library"
         }
       ]
     },
@@ -709,7 +715,8 @@
               "explanation": "صَحِيحٌ! مِثْلَ: حَضَرَ جَمِيعُ المَدْعُوِّينَ إِلَّا عَمِّي."
             }
           ],
-          "audioFile": "./audio/activity/u3-l1.mp3"
+          "audioFile": "./audio/activity/u3-l1.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u3-l2",
@@ -798,7 +805,8 @@
               "explanation": "صَحِيحٌ! وَلُقِّبَ بِالبَطَلِ الصَّغِيرِ لِتَضْحِيَاتِهِ العَظِيمَةِ."
             }
           ],
-          "audioFile": "./audio/activity/u3-l2.mp3"
+          "audioFile": "./audio/activity/u3-l2.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u3-l3",
@@ -888,7 +896,8 @@
               "explanation": "صَحِيحٌ! وَالبَحْرُ المُتَوَسِّطُ شَمَالاً وَالصَّحْرَاءُ جَنُوباً."
             }
           ],
-          "audioFile": "./audio/activity/u3-l3.mp3"
+          "audioFile": "./audio/activity/u3-l3.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         }
       ]
     },
@@ -986,7 +995,8 @@
               "explanation": "صَحِيحٌ! وَهِيَ لَا تُلَوِّثُ البِيئَةَ."
             }
           ],
-          "audioFile": "./audio/activity/u4-l1.mp3"
+          "audioFile": "./audio/activity/u4-l1.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u4-l2",
@@ -1083,7 +1093,8 @@
               "explanation": "صَحِيحٌ! كُلُّ الأَفْعَالِ تَنْتَهِي بِتَاءٍ مَفْتُوحَةٍ."
             }
           ],
-          "audioFile": "./audio/activity/u4-l2.mp3"
+          "audioFile": "./audio/activity/u4-l2.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u4-l3",
@@ -1183,7 +1194,8 @@
               "explanation": "صَحِيحٌ! مِثْلَ: أَنْتُمْ أَشْخَاصٌ مُتَعَاوِنُونَ."
             }
           ],
-          "audioFile": "./audio/activity/u4-l3.mp3"
+          "audioFile": "./audio/activity/u4-l3.mp3",
+          "themeBg": "bg_14_mediterranean_sea"
         }
       ]
     },
@@ -1292,7 +1304,8 @@
               "explanation": "صَحِيحٌ! مِثْلَ: رُبَّمَا تَسْقُطُ الأَمْطَارُ."
             }
           ],
-          "audioFile": "./audio/activity/u5-l1.mp3"
+          "audioFile": "./audio/activity/u5-l1.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u5-l2",
@@ -1392,7 +1405,8 @@
               "explanation": "صَحِيحٌ! التَّلْقِيحُ وِقَايَةٌ أَسَاسِيَّةٌ لِلْأَطْفَالِ."
             }
           ],
-          "audioFile": "./audio/activity/u5-l2.mp3"
+          "audioFile": "./audio/activity/u5-l2.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u5-l3",
@@ -1486,7 +1500,8 @@
               "explanation": "صَحِيحٌ! مِثْلَ: لَيْتَ المَرِيضَ يُشْفَى بِسُرْعَةٍ."
             }
           ],
-          "audioFile": "./audio/activity/u5-l3.mp3"
+          "audioFile": "./audio/activity/u5-l3.mp3",
+          "themeBg": "bg_05_science_lab"
         }
       ]
     },
@@ -1592,7 +1607,8 @@
               "explanation": "صَحِيحٌ! وَهُوَ تُرَاثٌ ثَقَافِيٌّ جَزَائِرِيٌّ مُصَنَّفٌ عَالَمِيّاً."
             }
           ],
-          "audioFile": "./audio/activity/u6-l1.mp3"
+          "audioFile": "./audio/activity/u6-l1.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u6-l2",
@@ -1682,7 +1698,8 @@
               "explanation": "صَحِيحٌ! لأَنَّهُ يَجْمَعُ بَيْنَ الأَدَبِ وَالتَّمْثِيلِ وَالدِّيكُورِ وَالمُوسِيقَى."
             }
           ],
-          "audioFile": "./audio/activity/u6-l2.mp3"
+          "audioFile": "./audio/activity/u6-l2.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u6-l3",
@@ -1782,7 +1799,8 @@
               "explanation": "صَحِيحٌ! «هَاتَانِ» اسْمُ إِشَارَةٍ لِلْمُثَنَّى المُؤَنَّثِ."
             }
           ],
-          "audioFile": "./audio/activity/u6-l3.mp3"
+          "audioFile": "./audio/activity/u6-l3.mp3",
+          "themeBg": "bg_15_cozy_library"
         }
       ]
     },
@@ -1891,7 +1909,8 @@
               "explanation": "صَحِيحٌ! وَفِي «أُسْرَةٌ» أَوَّلَهَا، وَفِي «هَوَاءٌ» آخِرَهَا."
             }
           ],
-          "audioFile": "./audio/activity/u7-l1.mp3"
+          "audioFile": "./audio/activity/u7-l1.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u7-l2",
@@ -1980,7 +1999,8 @@
               "explanation": "صَحِيحٌ! وَعَكْسُهَا «تَتَمَدَّدُ وَتَكْبُرُ»."
             }
           ],
-          "audioFile": "./audio/activity/u7-l2.mp3"
+          "audioFile": "./audio/activity/u7-l2.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u7-l3",
@@ -2069,7 +2089,8 @@
               "explanation": "صَحِيحٌ! لِذَلِكَ اعْتَمَدَ عَلَيْهِ البَحَّارَةُ وَالمُسَافِرُونَ قَدِيماً."
             }
           ],
-          "audioFile": "./audio/activity/u7-l3.mp3"
+          "audioFile": "./audio/activity/u7-l3.mp3",
+          "themeBg": "bg_15_cozy_library"
         }
       ]
     },
@@ -2167,7 +2188,8 @@
               "explanation": "صَحِيحٌ! تَبْدَأُ بِـ «مَا أَفْعَلَ» وَتَنْتَهِي بِعَلَامَةِ التَّعَجُّبِ (!)."
             }
           ],
-          "audioFile": "./audio/activity/u8-l1.mp3"
+          "audioFile": "./audio/activity/u8-l1.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u8-l2",
@@ -2256,7 +2278,8 @@
               "explanation": "صَحِيحٌ! الكَبْشُ ذَكَرُ الغَنَمِ وَالنَّعْجَةُ أُنْثَاهُ."
             }
           ],
-          "audioFile": "./audio/activity/u8-l2.mp3"
+          "audioFile": "./audio/activity/u8-l2.mp3",
+          "themeBg": "bg_15_cozy_library"
         }
       ]
     }

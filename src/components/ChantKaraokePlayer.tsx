@@ -2,6 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Music, Pause, Play, RotateCcw, Volume2, AlertCircle } from 'lucide-react';
 import chantsData from '../data/chants_timestamps.json';
 import { voiceGuide } from '../services/voiceGuide';
+import { useAccessibility } from './accessibility/AccessibilityContext';
+import SafeImage from './SafeImage';
+import { resolveChantScenes } from '../utils/visualEngine';
 
 export interface ChantLine {
   start: number | null;
@@ -31,6 +34,19 @@ const SUBJECT_LABELS: Record<string, { label: string; pill: string }> = {
   music_art: { label: 'الموسيقى', pill: 'from-fuchsia-500 to-purple-600' },
 };
 
+const SPEED_OPTIONS = [
+  { value: 0.85, label: '0.85x' },
+  { value: 1.0, label: '1.0x' },
+];
+
+const FLOATING_NOTES = [
+  { symbol: '♪', left: '12%', bottom: '10%', delay: '0s', dur: '4.4s' },
+  { symbol: '♫', left: '28%', bottom: '16%', delay: '1.1s', dur: '4.8s' },
+  { symbol: '♩', left: '48%', bottom: '8%', delay: '2.0s', dur: '4.2s' },
+  { symbol: '♪', left: '66%', bottom: '14%', delay: '0.7s', dur: '5.0s' },
+  { symbol: '♫', left: '84%', bottom: '12%', delay: '1.7s', dur: '4.6s' },
+];
+
 function formatTime(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';
   const m = Math.floor(sec / 60);
@@ -39,16 +55,20 @@ function formatTime(sec: number): string {
 }
 
 /**
- * Synchronized Karaoke Player (3D Candy UI, 360px safe, zero horizontal overflow)
- * - Syncs lyric highlighting with audio.currentTime against src/data/chants_timestamps.json
- * - Falls back to even distribution across audio.duration when exact timestamps are null
- * - Shows a friendly offline message if the MP3 hasn't been uploaded yet
+ * Cinematic Karaoke Player (3D Pixar Scenes + 3D Candy UI, 360px RTL safe)
+ * - Displays 3 sequential WebP scenes from ./assets/chants/ with smart fallback to theme backgrounds
+ * - Smooth crossfade + GPU Ken Burns + gentle music notes (paused on visibilitychange)
+ * - Syncs lyric highlighting with audio.currentTime from src/data/chants_timestamps.json
+ *   with automatic audio.duration fallback
+ * - Clear 3D controls with 0.85x and 1.0x playback speeds wired to central voiceGuide
+ * - Disables motion/effects/backgrounds automatically in Autism Calm Mode (#FAF6F0)
  */
 export default function ChantKaraokePlayer({
   initialSubject = 'all',
   initialChantId,
   onBack,
 }: ChantKaraokePlayerProps) {
+  const { autismMode } = useAccessibility();
   const chants = chantsData as ChantItem[];
   const [subjectFilter, setSubjectFilter] = useState<string>(initialSubject);
   const [selectedId, setSelectedId] = useState<string>(() => {
@@ -60,7 +80,31 @@ export default function ChantKaraokePlayer({
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [playbackRate, setPlaybackRate] = useState<number>(1.0);
   const [audioMissing, setAudioMissing] = useState(false);
+  const [sceneIdx, setSceneIdx] = useState(0);
+  const [pageHidden, setPageHidden] = useState(
+    typeof document !== 'undefined' ? document.visibilityState !== 'visible' : false
+  );
+
+  // Pause visuals & animations when tab/app goes to background
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      setPageHidden(document.visibilityState !== 'visible');
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (audioRef.current) {
+        try {
+          audioRef.current.pause();
+        } catch {
+          // ignore
+        }
+      }
+      voiceGuide.stop();
+    };
+  }, []);
 
   const filteredChants = useMemo(() => {
     if (subjectFilter === 'all') return chants;
@@ -74,6 +118,18 @@ export default function ChantKaraokePlayer({
       chants[0]
     );
   }, [filteredChants, selectedId, chants]);
+
+  const chantVisuals = useMemo(() => resolveChantScenes(activeChant), [activeChant]);
+
+  // Crossfade between 3 scenes every 6.5s when active (disabled in Autism Mode or hidden tab)
+  useEffect(() => {
+    setSceneIdx(0);
+    if (autismMode || pageHidden) return;
+    const timer = window.setInterval(() => {
+      setSceneIdx((prev) => (prev + 1) % 3);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [activeChant?.id, autismMode, pageHidden]);
 
   // Resolve relative ./audio/chants/... for Vite/Capacitor offline bundles
   const resolvedAudioSrc = useMemo(() => {
@@ -115,8 +171,21 @@ export default function ChantKaraokePlayer({
     );
   }, [computedLines, currentTime, isPlaying]);
 
+  // Apply playbackRate (0.85x / 1.0x) to HTMLAudioElement
+  useEffect(() => {
+    const el = audioRef.current;
+    if (el) {
+      try {
+        el.playbackRate = playbackRate;
+      } catch {
+        // ignore
+      }
+    }
+  }, [playbackRate, resolvedAudioSrc]);
+
   // Reset audio state when switching chants
   useEffect(() => {
+    voiceGuide.stop();
     setIsPlaying(false);
     setCurrentTime(0);
     setDuration(0);
@@ -125,6 +194,7 @@ export default function ChantKaraokePlayer({
     if (el) {
       el.pause();
       el.currentTime = 0;
+      el.playbackRate = playbackRate;
       el.load();
     }
   }, [resolvedAudioSrc]);
@@ -137,7 +207,9 @@ export default function ChantKaraokePlayer({
       setIsPlaying(false);
     } else {
       try {
+        // Prevent any audio overlap with central AudioManager (voiceGuide)
         voiceGuide.stop();
+        el.playbackRate = playbackRate;
         await el.play();
         setIsPlaying(true);
       } catch {
@@ -157,16 +229,26 @@ export default function ChantKaraokePlayer({
   const handleSeekToLine = (startSec: number) => {
     const el = audioRef.current;
     if (!el || audioMissing) return;
+    voiceGuide.stop();
     el.currentTime = startSec;
     setCurrentTime(startSec);
     if (!isPlaying) {
+      el.playbackRate = playbackRate;
       void el.play().then(() => setIsPlaying(true)).catch(() => {});
     }
   };
 
   const handleSpeakLine = (text: string) => {
+    if (audioRef.current && isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    }
     const isEnglish = activeChant?.subject === 'english';
-    voiceGuide.speakText(text, { lang: isEnglish ? 'en-US' : 'ar-SA' });
+    voiceGuide.speakText(text, {
+      lang: isEnglish ? 'en-US' : 'ar-SA',
+      rate: playbackRate,
+      userInitiated: true,
+    });
   };
 
   const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
@@ -175,11 +257,21 @@ export default function ChantKaraokePlayer({
     <div
       dir="rtl"
       data-testid="chant-karaoke-player"
-      className="min-h-dvh w-full max-w-full overflow-x-hidden bg-gradient-to-b from-fuchsia-50 via-[#FFFDF7] to-amber-50 px-3 pb-24 pt-4 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950"
+      className={`min-h-dvh w-full max-w-full overflow-x-hidden px-3 pb-24 pt-4 ${
+        autismMode
+          ? 'bg-[#FAF6F0] text-slate-800'
+          : 'bg-gradient-to-b from-fuchsia-50 via-[#FFF9F0] to-amber-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950'
+      }`}
     >
       <div className="mx-auto w-full max-w-2xl">
         {/* Top Header */}
-        <header className="candy-card-3d mb-4 flex items-center justify-between gap-2 rounded-3xl border-2 border-white/90 bg-white/95 p-3 dark:border-slate-700 dark:bg-slate-800">
+        <header
+          className={`mb-4 flex items-center justify-between gap-2 rounded-3xl p-3 ${
+            autismMode
+              ? 'border border-[#E6E0D4] bg-white shadow-sm'
+              : 'candy-card-3d border-2 border-white/90 bg-white/95 dark:border-slate-700 dark:bg-slate-800'
+          }`}
+        >
           {onBack ? (
             <button
               type="button"
@@ -224,7 +316,9 @@ export default function ChantKaraokePlayer({
                 onClick={() => setSubjectFilter(key)}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-black transition ${
                   active
-                    ? `bg-gradient-to-l ${info.pill} text-white shadow-md`
+                    ? autismMode
+                      ? 'bg-[#2F5D50] text-white'
+                      : `bg-gradient-to-l ${info.pill} text-white shadow-md`
                     : 'bg-white text-slate-700 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700'
                 }`}
               >
@@ -243,7 +337,9 @@ export default function ChantKaraokePlayer({
                 key={c.id}
                 type="button"
                 onClick={() => setSelectedId(c.id)}
-                className={`candy-card-3d shrink-0 rounded-2xl border-2 px-3 py-2 text-xs font-black transition ${
+                className={`shrink-0 rounded-2xl border-2 px-3 py-2 text-xs font-black transition ${
+                  autismMode ? '' : 'candy-card-3d'
+                } ${
                   selected
                     ? 'border-amber-400 bg-gradient-to-b from-amber-100 to-amber-50 text-slate-900'
                     : 'border-white bg-white/90 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
@@ -257,15 +353,93 @@ export default function ChantKaraokePlayer({
 
         {/* Main Karaoke Card */}
         {activeChant && (
-          <section className="candy-card-3d rounded-3xl border-2 border-white/95 bg-white/95 p-4 dark:border-slate-700 dark:bg-slate-800">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="break-words font-display text-lg font-black text-slate-900 dark:text-white">
-                {activeChant.title}
-              </h2>
-              <span className="shrink-0 rounded-full bg-purple-100 px-2.5 py-0.5 text-[11px] font-black text-purple-800 dark:bg-purple-900/60 dark:text-purple-200">
-                {SUBJECT_LABELS[activeChant.subject]?.label || activeChant.subject}
-              </span>
-            </div>
+          <section
+            className={`rounded-3xl p-3.5 sm:p-4 ${
+              autismMode
+                ? 'border border-[#E6E0D4] bg-white shadow-sm'
+                : 'candy-card-3d border-2 border-white/95 bg-white/95 dark:border-slate-700 dark:bg-slate-800'
+            }`}
+          >
+            {/* Cinematic 3-Scene Crossfade Stage */}
+            {!autismMode ? (
+              <div
+                className={`relative mb-4 aspect-[16/9] w-full overflow-hidden rounded-2xl border-2 border-amber-200/80 bg-[#FFF9F0] shadow-md ${
+                  pageHidden ? 'motion-paused' : ''
+                }`}
+              >
+                {chantVisuals.scenes.map((scene, idx) => (
+                  <div
+                    key={`${activeChant.id}-scene-${idx}`}
+                    aria-hidden={idx !== sceneIdx}
+                    className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                      idx === sceneIdx ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    <SafeImage
+                      src={scene.src}
+                      fallbackSrc={scene.fallbackSrc}
+                      alt={activeChant.title}
+                      className="motion-bg-layer ken-burns-active h-full w-full object-cover object-center"
+                    />
+                  </div>
+                ))}
+
+                {/* Gradient overlay for readability */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-900/15 to-transparent"
+                />
+
+                {/* Soft Floating Musical Notes */}
+                <div aria-hidden="true" className="ambient-effect-layer pointer-events-none absolute inset-0 overflow-hidden">
+                  {FLOATING_NOTES.map((note, idx) => (
+                    <span
+                      key={`note-${idx}`}
+                      className="chant-note-float absolute select-none text-lg font-black text-amber-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
+                      style={{
+                        left: note.left,
+                        bottom: note.bottom,
+                        animationDelay: note.delay,
+                        animationDuration: note.dur,
+                      }}
+                    >
+                      {note.symbol}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Scene indicator dots */}
+                <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-slate-900/45 px-2 py-1 backdrop-blur-sm">
+                  {[0, 1, 2].map((dot) => (
+                    <span
+                      key={dot}
+                      className={`h-2 w-2 rounded-full transition-all ${
+                        dot === sceneIdx ? 'w-4 bg-amber-300' : 'bg-white/60'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                {/* 3D Gold Title Sticker */}
+                <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-end justify-between gap-2">
+                  <h2 className="lesson-title-gold-3d max-w-full break-words rounded-2xl px-3 py-1.5 font-display text-sm font-black sm:text-lg">
+                    {activeChant.title}
+                  </h2>
+                  <span className="shrink-0 rounded-full border border-white/80 bg-white/90 px-2.5 py-0.5 text-[11px] font-black text-purple-800 shadow">
+                    {SUBJECT_LABELS[activeChant.subject]?.label || activeChant.subject}
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <div className="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-[#E6E0D4] bg-[#FAF6F0] p-3">
+                <h2 className="break-words font-display text-base font-black text-slate-800 sm:text-lg">
+                  {activeChant.title}
+                </h2>
+                <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-black text-[#2F5D50] ring-1 ring-[#DCE4DE]">
+                  {SUBJECT_LABELS[activeChant.subject]?.label || activeChant.subject}
+                </span>
+              </div>
+            )}
 
             {/* Hidden Audio Element */}
             <audio
@@ -274,6 +448,7 @@ export default function ChantKaraokePlayer({
               preload="metadata"
               onLoadedMetadata={(e) => {
                 setDuration(e.currentTarget.duration || 0);
+                e.currentTarget.playbackRate = playbackRate;
                 setAudioMissing(false);
               }}
               onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
@@ -297,9 +472,9 @@ export default function ChantKaraokePlayer({
               </div>
             )}
 
-            {/* Playback Controls */}
-            <div className="mb-4 rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200/80 dark:bg-slate-900/60 dark:ring-slate-700">
-              <div className="mb-2 flex items-center justify-between gap-2">
+            {/* 3D Playback Controls with 0.85x / 1.0x Speed Selector */}
+            <div className="mb-4 rounded-2xl bg-[#FFF9F0] p-3 ring-1 ring-amber-200/80 dark:bg-slate-900/60 dark:ring-slate-700">
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -320,19 +495,40 @@ export default function ChantKaraokePlayer({
                     disabled={audioMissing}
                     onClick={handleRestart}
                     aria-label="إعادة من البداية"
-                    className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-slate-700 shadow-sm ring-1 ring-slate-200 active:scale-95 disabled:opacity-40 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700"
+                    className="glossy-btn-3d flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-slate-700 ring-1 ring-slate-200 active:scale-95 disabled:opacity-40 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700"
                   >
                     <RotateCcw className="h-4 w-4" />
                   </button>
                 </div>
 
-                <span className="text-xs font-black tabular-nums text-slate-600 dark:text-slate-300">
-                  {formatTime(currentTime)} / {formatTime(duration)}
-                </span>
+                {/* Speed 0.85x / 1.0x */}
+                <div className="flex items-center gap-1.5">
+                  {SPEED_OPTIONS.map((opt) => {
+                    const active = playbackRate === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setPlaybackRate(opt.value)}
+                        aria-label={`سرعة التشغيل ${opt.label}`}
+                        className={`rounded-xl px-2.5 py-1.5 text-xs font-black transition active:scale-95 ${
+                          active
+                            ? 'bg-amber-500 text-white shadow-sm'
+                            : 'bg-white text-slate-700 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                  <span className="mr-1 text-xs font-black tabular-nums text-slate-600 dark:text-slate-300">
+                    {formatTime(currentTime)} / {formatTime(duration)}
+                  </span>
+                </div>
               </div>
 
               {/* Progress Bar */}
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-amber-100 dark:bg-slate-700">
                 <div
                   className="h-full rounded-full bg-gradient-to-l from-amber-400 via-fuchsia-500 to-purple-600 transition-all duration-150"
                   style={{ width: `${progressPct}%` }}

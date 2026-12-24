@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, Heart, MessageCircle, Puzzle, Sparkles, Volume2 } from 'lucide-react';
 import { AUTISM_ASSETS } from '../data/gradesRegistry';
 import { voiceGuide } from '../services/voiceGuide';
+import SafeImage from '../components/SafeImage';
 
 const PECS_CARDS = [
   { id: 'pecs_food', label: 'طعام', phrase: 'أريد أن آكل الطعام', image: './assets/autism/cards/pecs_food.webp', emoji: '🍎', bg: 'bg-[#FFF3E6] border-[#F2D5B8]' },
@@ -77,10 +78,10 @@ export default function AutismSupportScreen({ onBack }) {
   const [matchFeedback, setMatchFeedback] = useState('');
 
   const mainTabs = [
-    { id: 'pecs', title: 'التواصل بالصور', image: AUTISM_ASSETS.pecs, icon: MessageCircle, bg: 'bg-[#EAF5FB]' },
-    { id: 'routine', title: 'الروتين اليومي', image: AUTISM_ASSETS.routine, icon: CheckCircle2, bg: 'bg-[#EEF7F1]' },
-    { id: 'emotions', title: 'المشاعر والتعبير', image: AUTISM_ASSETS.emotions, icon: Heart, bg: 'bg-[#FDF1F5]' },
-    { id: 'focus', title: 'التركيز والمطابقة', image: AUTISM_ASSETS.focus, icon: Puzzle, bg: 'bg-[#F4F0FA]' },
+    { id: 'pecs', title: 'التواصل بالصور', image: AUTISM_ASSETS.pecs, fallback: AUTISM_ASSETS.pecsFallback, icon: MessageCircle, bg: 'bg-[#EAF5FB]' },
+    { id: 'routine', title: 'الروتين اليومي', image: AUTISM_ASSETS.routine, fallback: AUTISM_ASSETS.routineFallback, icon: CheckCircle2, bg: 'bg-[#EEF7F1]' },
+    { id: 'emotions', title: 'المشاعر والتعبير', image: AUTISM_ASSETS.emotions, fallback: AUTISM_ASSETS.emotionsFallback, icon: Heart, bg: 'bg-[#FDF1F5]' },
+    { id: 'focus', title: 'التركيز والمطابقة', image: AUTISM_ASSETS.focus, fallback: AUTISM_ASSETS.focusFallback, icon: Puzzle, bg: 'bg-[#F4F0FA]' },
   ];
 
   const speakCalm = (text) => {
@@ -116,7 +117,7 @@ export default function AutismSupportScreen({ onBack }) {
     <div
       dir="rtl"
       data-testid="autism-support-screen"
-      className="min-h-dvh w-full max-w-full overflow-x-hidden bg-[#FDFBF7] px-3 pb-10 pt-4 text-slate-800"
+      className="min-h-dvh w-full max-w-full overflow-x-hidden bg-[#FAF6F0] px-3 pb-10 pt-4 text-slate-800"
     >
       <div className="mx-auto w-full max-w-2xl">
         {/* Top Calm Header */}
@@ -134,8 +135,9 @@ export default function AutismSupportScreen({ onBack }) {
           </button>
 
           <div className="flex min-w-0 items-center gap-2">
-            <img
+            <SafeImage
               src={AUTISM_ASSETS.cover}
+              fallbackSrc={AUTISM_ASSETS.coverFallback}
               alt="وضع دعم التوحّد"
               className="h-10 w-10 shrink-0 rounded-xl object-cover"
             />
@@ -168,8 +170,9 @@ export default function AutismSupportScreen({ onBack }) {
                     : 'border-[#EAE4D8] bg-white hover:bg-[#FAF7F0]'
                 }`}
               >
-                <img
+                <SafeImage
                   src={tab.image}
+                  fallbackSrc={tab.fallback}
                   alt={tab.title}
                   className="h-12 w-12 rounded-2xl object-cover"
                 />

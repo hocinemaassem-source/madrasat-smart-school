@@ -4,6 +4,7 @@ import { getItemSync, removeItemSync, setItemSync } from '../../utils/storage';
 
 const DARK_KEY = 'madrasat_dark_mode';
 const EYE_REST_KEY = 'madrasat_eye_rest_enabled';
+const AUTISM_KEY = 'madrasat_autism_mode';
 const EYE_REST_INTERVAL_SEC = 20 * 60; // 20 minutes
 
 const AccessibilityContext = createContext(null);
@@ -12,6 +13,11 @@ export function AccessibilityProvider({ children }) {
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window === 'undefined') return false;
     return getItemSync(DARK_KEY) === '1';
+  });
+
+  const [autismMode, setAutismMode] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return getItemSync(AUTISM_KEY) === '1';
   });
 
   const [eyeRestEnabled, setEyeRestEnabled] = useState(() => {
@@ -41,6 +47,13 @@ export function AccessibilityProvider({ children }) {
     document.documentElement.classList.toggle('dark', darkMode);
     setItemSync(DARK_KEY, darkMode ? '1' : '0');
   }, [darkMode]);
+
+  // Sync HTML class & persistent storage for Autism Calm Mode
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.classList.toggle('autism-calm-mode', autismMode);
+    setItemSync(AUTISM_KEY, autismMode ? '1' : '0');
+  }, [autismMode]);
 
   // Sync Eye-Rest Timer preference & countdown
   useEffect(() => {
@@ -74,6 +87,11 @@ export function AccessibilityProvider({ children }) {
   const toggleDarkMode = useCallback(() => {
     voiceGuide.playSfx('tap');
     setDarkMode((d) => !d);
+  }, []);
+
+  const toggleAutismMode = useCallback(() => {
+    voiceGuide.playSfx('tap');
+    setAutismMode((prev) => !prev);
   }, []);
 
   const toggleEyeRest = useCallback(() => {
@@ -111,6 +129,9 @@ export function AccessibilityProvider({ children }) {
         darkMode,
         setDarkMode,
         toggleDarkMode,
+        autismMode,
+        setAutismMode,
+        toggleAutismMode,
         eyeRestEnabled,
         setEyeRestEnabled,
         toggleEyeRest,
@@ -133,11 +154,14 @@ export function useAccessibility() {
   if (!ctx) {
     return {
       darkMode: false,
+      autismMode: false,
       eyeRestEnabled: false,
       eyeRestSecondsLeft: EYE_REST_INTERVAL_SEC,
       showEyeRestModal: false,
       showVoiceChangerModal: false,
       toggleDarkMode: () => {},
+      setAutismMode: () => {},
+      toggleAutismMode: () => {},
       toggleEyeRest: () => {},
       triggerEyeRestNow: () => {},
       dismissEyeRest: () => {},

@@ -1,4 +1,5 @@
 import React from 'react';
+import SafeImage from './SafeImage';
 import { Lock, Puzzle, Sparkles } from 'lucide-react';
 import {
   AUTISM_ASSETS,
@@ -205,8 +206,9 @@ export default function CandyDashboardPanel({
             }}
             className="candy-card-3d flex w-full items-center gap-3 rounded-3xl border-2 border-teal-200 bg-gradient-to-l from-[#F3FBF8] via-white to-[#EEF6FA] p-3 text-right dark:border-teal-800 dark:from-slate-800 dark:to-slate-900"
           >
-            <img
+            <SafeImage
               src={AUTISM_ASSETS.cover}
+              fallbackSrc={AUTISM_ASSETS.coverFallback}
               alt="وضع دعم التوحّد"
               className="h-16 w-16 shrink-0 rounded-2xl object-cover shadow-sm"
             />

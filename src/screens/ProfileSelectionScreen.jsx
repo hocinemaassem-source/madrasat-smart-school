@@ -4,6 +4,9 @@ import { Lock, Plus, Sparkles, Star, X } from 'lucide-react';
 import { ART_ASSETS, BACKGROUND_ASSETS, MASCOT_ASSETS } from '../data/gradesRegistry';
 import { voiceGuide } from '../services/voiceGuide';
 import AccessibilityQuickBar from '../components/accessibility/AccessibilityQuickBar';
+import { useAccessibility } from '../components/accessibility/AccessibilityContext';
+import SafeImage from '../components/SafeImage';
+import { resolveProfileIdentity } from '../utils/visualEngine';
 
 /**
  * Screen 1: Profile Selection (اختيار التلميذ)
@@ -54,15 +57,25 @@ export default function ProfileSelectionScreen({
     }
   };
 
+  const { autismMode } = useAccessibility();
+
   return (
-    <div className="relative flex min-h-dvh w-full max-w-full flex-col items-center justify-between overflow-x-hidden bg-gradient-to-b from-blue-50 via-[#F8FAFC] to-emerald-50 px-4 py-5 dark:from-[#0F172A] dark:via-[#0F172A] dark:to-slate-900">
+    <div
+      className={`relative flex min-h-dvh w-full max-w-full flex-col items-center justify-between overflow-x-hidden px-4 py-5 ${
+        autismMode
+          ? 'bg-[#FAF6F0]'
+          : 'bg-gradient-to-b from-blue-50 via-[#F8FAFC] to-emerald-50 dark:from-[#0F172A] dark:via-[#0F172A] dark:to-slate-900'
+      }`}
+    >
       {/* Soft Pixar background campus backdrop */}
-      <img
-        src={BACKGROUND_ASSETS.homeBg}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 blur-[1px] dark:opacity-10"
-      />
+      {!autismMode && (
+        <SafeImage
+          src={BACKGROUND_ASSETS.homeBg}
+          alt=""
+          ariaHidden={true}
+          className="motion-bg-layer pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 blur-[1px] dark:opacity-10"
+        />
+      )}
 
       {/* Top Bar: Accessibility Controls + Parent Space Button */}
       <div className="relative z-20 flex w-full max-w-2xl flex-wrap items-center justify-between gap-2">
@@ -106,10 +119,11 @@ export default function ProfileSelectionScreen({
 
         {/* Teacher Greeting Bubble */}
         <div className="mb-6 flex items-center justify-center gap-3">
-          <img
+          <SafeImage
             src={MASCOT_ASSETS.starTeacher}
+            fallbackSources={[MASCOT_ASSETS.starTeacherFallback, ART_ASSETS.teacherExplaining]}
             alt="المعلمة أم عبد الرحمان"
-            className="h-24 w-24 shrink-0 animate-float-gentle object-contain drop-shadow-xl sm:h-28 sm:w-28"
+            className="h-24 w-24 shrink-0 animate-float-gentle rounded-full object-contain drop-shadow-xl sm:h-28 sm:w-28"
           />
           <div className="rounded-3xl bg-white/95 px-4 py-3 text-right shadow-card ring-2 ring-blue-200 dark:bg-slate-800 dark:ring-slate-700">
             <p className="text-sm font-extrabold text-blue-800 dark:text-blue-300 sm:text-base">
@@ -123,31 +137,35 @@ export default function ProfileSelectionScreen({
 
         {/* Circular Profile Cards Grid */}
         <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
-          {profiles.map((profile, idx) => (
-            <motion.button
-              key={profile.id}
-              type="button"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: idx * 0.08 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => handleTapProfile(profile)}
-              className="group flex flex-col items-center rounded-[2rem] bg-white/95 p-4 shadow-glossy ring-4 ring-white/90 transition hover:-translate-y-1 hover:ring-amber-300"
-            >
-              <div className="relative mb-3 flex h-32 w-32 items-center justify-center overflow-hidden rounded-full bg-gradient-to-b from-sky-100 via-amber-50 to-emerald-100 shadow-inner ring-4 ring-amber-400 transition group-hover:scale-105 sm:h-36 sm:w-36">
-                <img
-                  src={profile.avatar || ART_ASSETS.avatarBoy}
-                  alt={profile.name}
-                  className="h-full w-full object-contain pt-2"
-                />
-              </div>
-              <span className="font-display text-xl font-black text-slate-800">{profile.name}</span>
-              <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-900">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
-                <span>{profile.stars || 0} نجمة</span>
-              </span>
-            </motion.button>
-          ))}
+          {profiles.map((profile, idx) => {
+            const identity = resolveProfileIdentity(profile);
+            return (
+              <motion.button
+                key={profile.id}
+                type="button"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: idx * 0.08 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => handleTapProfile(profile)}
+                className="group flex flex-col items-center rounded-[2rem] bg-white/95 p-4 shadow-glossy ring-4 ring-white/90 transition hover:-translate-y-1 hover:ring-amber-300"
+              >
+                <div className="relative mb-3 flex h-32 w-32 items-center justify-center overflow-hidden rounded-full bg-gradient-to-b from-sky-100 via-amber-50 to-emerald-100 shadow-inner ring-4 ring-amber-400 transition group-hover:scale-105 sm:h-36 sm:w-36">
+                  <SafeImage
+                    src={identity.src}
+                    fallbackSources={identity.fallbacks}
+                    alt={profile.name}
+                    className="h-full w-full object-contain pt-1"
+                  />
+                </div>
+                <span className="font-display text-xl font-black text-slate-800">{profile.name}</span>
+                <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-900">
+                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
+                  <span>{profile.stars || 0} نجمة</span>
+                </span>
+              </motion.button>
+            );
+          })}
 
           {/* Add New Student Button */}
           <motion.button

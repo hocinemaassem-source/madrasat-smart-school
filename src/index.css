@@ -168,3 +168,155 @@
 .animate-float-gentle {
   animation: floatGentle 3.6s ease-in-out infinite;
 }
+
+/* =========================================================
+ * Phase 3: 3D Pixar Visual & Motion Engine (GPU-accelerated)
+ * ========================================================= */
+
+@keyframes kenBurnsSoft {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.ken-burns-active {
+  will-change: transform;
+  animation: kenBurnsSoft 18s ease-in-out infinite;
+}
+
+.motion-paused,
+.motion-paused * {
+  animation-play-state: paused !important;
+}
+
+@keyframes particleFall {
+  0% {
+    transform: translate3d(0, -16px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(24px, 220px, 0) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+@keyframes particleTwinkle {
+  0%,
+  100% {
+    transform: scale(0.75) translate3d(0, 0, 0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.2) translate3d(0, -6px, 0);
+    opacity: 0.95;
+  }
+}
+
+@keyframes particleRipple {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes particleFloatShape {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(8px, -16px, 0) rotate(18deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes noteFloatUp {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-12px, -90px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.particle-nature {
+  will-change: transform, opacity;
+  animation: particleFall 7s linear infinite;
+}
+
+.particle-star {
+  will-change: transform, opacity;
+  animation: particleTwinkle 3.2s ease-in-out infinite;
+}
+
+.particle-ripple {
+  will-change: transform, opacity;
+  animation: particleRipple 4.4s ease-out infinite;
+}
+
+.particle-math {
+  will-change: transform, opacity;
+  animation: particleFloatShape 5.6s ease-in-out infinite;
+}
+
+.chant-note-float {
+  will-change: transform, opacity;
+  animation: noteFloatUp 4.5s ease-out infinite;
+}
+
+.lesson-title-gold-3d {
+  color: #78350f;
+  background: linear-gradient(180deg, #fffdf4 0%, #fef3c7 52%, #fde68a 100%);
+  border: 2px solid #ffffff;
+  box-shadow:
+    0 5px 0 #d97706,
+    0 10px 22px rgba(120, 53, 15, 0.25),
+    inset 0 2px 1px rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Mandatory Autism Calm Mode override across all screens */
+html.autism-calm-mode,
+html.autism-calm-mode body,
+html.autism-calm-mode .lesson-theme-root {
+  background: #FAF6F0 !important;
+  background-image: none !important;
+}
+
+html.autism-calm-mode .ken-burns-active,
+html.autism-calm-mode .animate-float-gentle,
+html.autism-calm-mode .animate-float-slow,
+html.autism-calm-mode .unlocked-gold-pulse,
+html.autism-calm-mode .avatar-walking-hop,
+html.autism-calm-mode .avatar-idle-breathe {
+  animation: none !important;
+  transform: none !important;
+}
+
+html.autism-calm-mode .motion-bg-layer,
+html.autism-calm-mode .ambient-effect-layer {
+  display: none !important;
+}
+

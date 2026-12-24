@@ -5,6 +5,10 @@ import Stage2ConceptCards from './Stage2ConceptCards';
 import Stage3TieredQuiz from './Stage3TieredQuiz';
 import Stage4SummaryCertificate from './Stage4SummaryCertificate';
 import AccessibilityQuickBar from '../accessibility/AccessibilityQuickBar';
+import { useAccessibility } from '../accessibility/AccessibilityContext';
+import LessonHeaderCard from '../LessonHeaderCard';
+import SafeImage from '../SafeImage';
+import { resolveLessonThemeBg } from '../../utils/visualEngine';
 import { offlineStore } from '../../db/offlineStore';
 import { voiceGuide } from '../../services/voiceGuide';
 
@@ -91,15 +95,49 @@ export default function FourStageLessonEngine({
     }
   };
 
+  const { autismMode } = useAccessibility();
+  const lessonTheme = useMemo(
+    () => resolveLessonThemeBg(lesson, building || book),
+    [lesson, building, book]
+  );
+
   const progressPercent = (stage / STAGES.length) * 100;
 
   return (
     <div
       dir="rtl"
-      className="min-h-dvh bg-[#F8FAFC] pb-12 text-slate-900 dark:bg-[#0F172A] dark:text-slate-100"
+      className={`lesson-theme-root relative min-h-dvh w-full max-w-full overflow-x-hidden pb-12 text-slate-900 dark:text-slate-100 ${
+        autismMode ? 'bg-[#FAF6F0]' : 'bg-[#FFF9F0] dark:bg-[#0F172A]'
+      }`}
     >
+      {/* Full-bleed Lesson themeBg with Creamy #FFF9F0 88% Readability Overlay */}
+      {!autismMode && (
+        <div
+          aria-hidden="true"
+          className="motion-bg-layer pointer-events-none fixed inset-0 z-0 overflow-hidden"
+        >
+          <SafeImage
+            src={lessonTheme.src}
+            fallbackSrc={lessonTheme.fallbackSrc}
+            alt=""
+            ariaHidden={true}
+            className="h-full w-full object-cover object-center"
+          />
+          <div
+            className="absolute inset-0 dark:bg-slate-950/88"
+            style={{ backgroundColor: 'rgba(255, 249, 240, 0.88)' }}
+          />
+        </div>
+      )}
+
       {/* Sticky Top Header + 4-Stage Stepper */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 px-3 pb-3 pt-3 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
+      <header
+        className={`sticky top-0 z-30 border-b px-3 pb-3 pt-3 ${
+          autismMode
+            ? 'border-[#E6E0D4] bg-[#FAF6F0]'
+            : 'border-amber-200/70 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95'
+        }`}
+      >
         <div className="mx-auto max-w-2xl">
           <div className="flex items-center justify-between gap-2">
             <button
@@ -189,7 +227,18 @@ export default function FourStageLessonEngine({
       </header>
 
       {/* Active Stage Content */}
-      <main className="mx-auto max-w-2xl px-4 pt-5">
+      <main className="relative z-10 mx-auto max-w-2xl px-3 pt-4 sm:px-4 sm:pt-5">
+        {/* 3D Golden Title + Animated Ken Burns Lesson Scene */}
+        <LessonHeaderCard
+          title={lesson?.title}
+          subtitle={`${building?.title || book?.title || ''}${lesson?.page ? ` • صفحة ${lesson.page}` : ''}`}
+          imageSrc={lessonTheme.src}
+          fallbackSrc={lessonTheme.fallbackSrc}
+          effect={lessonTheme.effect}
+          badgeText={building?.title || book?.title}
+          className="mb-4"
+        />
+
         {stage === 1 && (
           <Stage1AudioSync
             lesson={lesson}

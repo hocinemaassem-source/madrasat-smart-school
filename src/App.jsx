@@ -57,6 +57,8 @@ function SchoolAppShell() {
   const [muted, setMuted] = useState(false);
 
   const {
+    autismMode,
+    setAutismMode,
     showEyeRestModal,
     dismissEyeRest,
     showVoiceChangerModal,
@@ -355,7 +357,10 @@ function SchoolAppShell() {
   }
 
   return (
-    <div dir="rtl" className="min-h-dvh bg-[#F8FAFC] dark:bg-[#0F172A]">
+    <div
+      dir="rtl"
+      className={`min-h-dvh ${autismMode ? 'bg-[#FAF6F0]' : 'bg-[#F8FAFC] dark:bg-[#0F172A]'}`}
+    >
       {screen === 'profiles' && (
         <ProfileSelectionScreen
           profiles={profiles}
@@ -434,7 +439,10 @@ function SchoolAppShell() {
       {screen === 'autism_gate' && (
         <ParentPinGate
           title="وضع دعم التوحّد — دخول الأولياء"
-          onUnlocked={() => setScreen('autism_mode')}
+          onUnlocked={() => {
+            setAutismMode(true);
+            setScreen('autism_mode');
+          }}
           onBack={() => setScreen('g3_courtyard')}
         />
       )}

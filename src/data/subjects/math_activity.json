@@ -140,7 +140,8 @@
               "explanation": "صَحيحٌ! 50 + 20 + 20 + 5 = 95 دج."
             }
           ],
-          "audioFile": "./audio/math_activity/u1-l1.mp3"
+          "audioFile": "./audio/math_activity/u1-l1.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u1-l2",
@@ -250,7 +251,8 @@
               "explanation": "صَحيحٌ! 20 + 37 = 57."
             }
           ],
-          "audioFile": "./audio/math_activity/u1-l2.mp3"
+          "audioFile": "./audio/math_activity/u1-l2.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u1-l3",
@@ -325,7 +327,8 @@
               "explanation": "مُمْتازٌ! هٰذا خِداعٌ بَصَرِيٌّ، وَالمِسْطَرَةُ وَالمِدْوَرُ يُثْبِتانِ تَساوِيَها."
             }
           ],
-          "audioFile": "./audio/math_activity/u1-l3.mp3"
+          "audioFile": "./audio/math_activity/u1-l3.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u1-l4",
@@ -416,7 +419,8 @@
               "explanation": "أَحْسَنْتَ! يُوجَدُ 10 مَسالِكَ مُخْتَلِفَةٍ."
             }
           ],
-          "audioFile": "./audio/math_activity/u1-l4.mp3"
+          "audioFile": "./audio/math_activity/u1-l4.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u1-l5",
@@ -515,7 +519,8 @@
               "explanation": "رائِعٌ! 9 + 2 + 9 + 3 = 23 مَرَّةً."
             }
           ],
-          "audioFile": "./audio/math_activity/u1-l5.mp3"
+          "audioFile": "./audio/math_activity/u1-l5.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u1-l6",
@@ -608,7 +613,8 @@
               "explanation": "صَحيحٌ! 318 + 10 = 328."
             }
           ],
-          "audioFile": "./audio/math_activity/u1-l6.mp3"
+          "audioFile": "./audio/math_activity/u1-l6.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u1-l7",
@@ -705,7 +711,8 @@
               "explanation": "صَحيحٌ! هٰذا هُوَ التَّفْكيكُ النَّموذَجِيُّ لِلْعَدَدِ 124."
             }
           ],
-          "audioFile": "./audio/math_activity/u1-l7.mp3"
+          "audioFile": "./audio/math_activity/u1-l7.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u1-l8",
@@ -791,7 +798,8 @@
               "explanation": "أَحْسَنْتَ! 127 + 13 = 140."
             }
           ],
-          "audioFile": "./audio/math_activity/u1-l8.mp3"
+          "audioFile": "./audio/math_activity/u1-l8.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u1-l9",
@@ -865,7 +873,8 @@
               "explanation": "صَحيحٌ! هٰذا ما رَأَيْناهُ في التَّمْرينِ الأَوَّلِ."
             }
           ],
-          "audioFile": "./audio/math_activity/u1-l9.mp3"
+          "audioFile": "./audio/math_activity/u1-l9.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u1-l10",
@@ -962,7 +971,8 @@
               "explanation": "صَحيحٌ! يَنْقُصُهُ 10 دَنانيرَ لِشِراءِ اللُّعْبَةِ."
             }
           ],
-          "audioFile": "./audio/math_activity/u1-l10.mp3"
+          "audioFile": "./audio/math_activity/u1-l10.mp3",
+          "themeBg": "bg_10_math_world"
         }
       ]
     },
@@ -1079,7 +1089,8 @@
               "explanation": "صَحيحٌ! عَمودُ الشَّهْرِ 5 يَصِلُ إِلى التَّدْريجَةِ 6 وَهُوَ الأَطْوَلُ."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l11.mp3"
+          "audioFile": "./audio/math_activity/u2-l11.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l12",
@@ -1205,7 +1216,8 @@
               "explanation": "صَحيحٌ! لِأَنَّ 2L = 200cL، وَ 205cL أَكْبَرُ مِنْ 200cL."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l12.mp3"
+          "audioFile": "./audio/math_activity/u2-l12.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u2-l13",
@@ -1325,7 +1337,8 @@
               "explanation": "صَحيحٌ! 5+5=10، وَ5+4+1=10، وَ5+4+1=10، فَالنّاتِجُ 1000."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l13.mp3"
+          "audioFile": "./audio/math_activity/u2-l13.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l14",
@@ -1434,7 +1447,8 @@
               "explanation": "صَحيحٌ! 100 هُوَ أَوَّلُ عَدَدٍ مِنْ ثَلاثَةِ أَرْقامٍ وَيَأْتي مُباشَرَةً بَعْدَ 99."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l14.mp3"
+          "audioFile": "./audio/math_activity/u2-l14.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l15",
@@ -1554,7 +1568,8 @@
               "explanation": "صَحيحٌ! 800 + 50 = 850، وَ 850 + 50 = 900، وَ 900 + 50 = 950."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l15.mp3"
+          "audioFile": "./audio/math_activity/u2-l15.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l16",
@@ -1646,7 +1661,8 @@
               "explanation": "صَحيحٌ! هٰذا هُوَ تَعْريفُ النُّقَطِ الَّتي في اسْتِقامِيَّةٍ."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l16.mp3"
+          "audioFile": "./audio/math_activity/u2-l16.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u2-l17",
@@ -1761,7 +1777,8 @@
               "explanation": "خَطَأٌ! المِئاتُ 900 وَالعَشَراتُ 30 وَالوَحَداتُ 1، فالعَدَدُ هُوَ 931 وَلَيْسَ 319."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l17.mp3"
+          "audioFile": "./audio/math_activity/u2-l17.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l18",
@@ -1882,7 +1899,8 @@
               "explanation": "صَحيحٌ! 169 − 38 = 131."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l18.mp3"
+          "audioFile": "./audio/math_activity/u2-l18.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l19",
@@ -2008,7 +2026,8 @@
               "explanation": "صَحيحٌ! لِأَنَّ 3m 140cm = 440cm، بَيْنَما 4m 32cm = 432cm."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l19.mp3"
+          "audioFile": "./audio/math_activity/u2-l19.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u2-l20",
@@ -2134,7 +2153,8 @@
               "explanation": "صَحيحٌ! 0 + 0 = 0."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l20.mp3"
+          "audioFile": "./audio/math_activity/u2-l20.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l21",
@@ -2226,7 +2246,8 @@
               "explanation": "صَحيحٌ! قِطْعَةٌ مائِلَةٌ، ثُمَّ عَمودِيَّةٌ، ثُمَّ مائِلَةٌ، ثُمَّ أُفُقِيَّةٌ."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l21.mp3"
+          "audioFile": "./audio/math_activity/u2-l21.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u2-l22",
@@ -2318,7 +2339,8 @@
               "explanation": "صَحيحٌ! 560 + 190 = 750."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l22.mp3"
+          "audioFile": "./audio/math_activity/u2-l22.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u2-l23",
@@ -2432,7 +2454,8 @@
               "explanation": "أَحْسَنْتَ! تَقْديرُكَ لِلْكُتَلِ دَقيقٌ جِدًّا."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l23.mp3"
+          "audioFile": "./audio/math_activity/u2-l23.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u2-l24",
@@ -2524,7 +2547,8 @@
               "explanation": "صَحيحٌ! كُلُّ رُؤوسِ المُرَبَّعِ زَوايا قائِمَةٌ وَتَقاطُعُ قُطْرَيْهِ يُشَكِّلُ أَرْبَعَ زَوايا قائِمَةٍ."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l24.mp3"
+          "audioFile": "./audio/math_activity/u2-l24.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u2-l25",
@@ -2639,7 +2663,8 @@
               "explanation": "صَحيحٌ! 500 + 200 + 100 = 800g مَعَ 1kg."
             }
           ],
-          "audioFile": "./audio/math_activity/u2-l25.mp3"
+          "audioFile": "./audio/math_activity/u2-l25.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         }
       ]
     },
@@ -2745,7 +2770,8 @@
               "explanation": "صَحيحٌ! 8 آلافٍ، 0 مِئاتٍ، 1 عَشَرَةٍ، 0 وَحَداتٍ."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l26.mp3"
+          "audioFile": "./audio/math_activity/u3-l26.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l27",
@@ -2837,7 +2863,8 @@
               "explanation": "صَحيحٌ! هٰذِهِ هِيَ خاصِّيَّةُ التَّوازي."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l27.mp3"
+          "audioFile": "./audio/math_activity/u3-l27.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u3-l28",
@@ -2929,7 +2956,8 @@
               "explanation": "خَطَأٌ! التَّفْكيكُ الصَّحيحُ لِـ 6901 هُوَ 6000 + 900 + 1."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l28.mp3"
+          "audioFile": "./audio/math_activity/u3-l28.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l29",
@@ -3021,7 +3049,8 @@
               "explanation": "صَحيحٌ! 4266 هُوَ أَكْبَرُ عَدَدِ نِقاطٍ بَيْنَ جَميعِ الفِرَقِ السِّتَّةِ."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l29.mp3"
+          "audioFile": "./audio/math_activity/u3-l29.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l30",
@@ -3113,7 +3142,8 @@
               "explanation": "خَطَأٌ! لِأَنَّ العَدَدَ الرّابِعَ كُتِبَ 6100 بَدَلَ 6000 فَاخْتَلَّ الفَرْقُ الثّابِتُ."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l30.mp3"
+          "audioFile": "./audio/math_activity/u3-l30.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l31",
@@ -3205,7 +3235,8 @@
               "explanation": "صَحيحٌ! الطَّيُّ هُوَ أَفْضَلُ طَريقَةٍ عَمَلِيَّةٍ لِلتَّحَقُّقِ مِنْ مِحْوَرِ التَّناظُرِ."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l31.mp3"
+          "audioFile": "./audio/math_activity/u3-l31.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u3-l32",
@@ -3314,7 +3345,8 @@
               "explanation": "مُمْتازٌ! أَتْقَنْتَ التَّحْويلَ بَيْنَ الكيلومِتْرِ وَالمِتْرِ."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l32.mp3"
+          "audioFile": "./audio/math_activity/u3-l32.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u3-l33",
@@ -3416,7 +3448,8 @@
               "explanation": "أَحْسَنْتَ! حَسَبْتَ الأَنْصافَ بِدِقَّةٍ تامَّةٍ."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l33.mp3"
+          "audioFile": "./audio/math_activity/u3-l33.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l34",
@@ -3502,7 +3535,8 @@
               "explanation": "صَحيحٌ! 3 + 5 = 8، وَ 9 + 8 = 17."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l34.mp3"
+          "audioFile": "./audio/math_activity/u3-l34.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l35",
@@ -3605,7 +3639,8 @@
               "explanation": "مُمْتازٌ! أَتْقَنْتَ الطَّرْحَ بِالإِضافَةِ."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l35.mp3"
+          "audioFile": "./audio/math_activity/u3-l35.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l36",
@@ -3691,7 +3726,8 @@
               "explanation": "صَحيحٌ! التَّناظُرُ يَحْفَظُ جَميعَ الأَطْوالِ وَالأَشْكالِ."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l36.mp3"
+          "audioFile": "./audio/math_activity/u3-l36.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u3-l37",
@@ -3777,7 +3813,8 @@
               "explanation": "خَطَأٌ! العَدَدُ 3 تَكَرَّرَ 4 مَرّاتٍ فَهُوَ يُساوي 4 × 3 = 12 وَلَيْسَ 3 × 3 = 9."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l37.mp3"
+          "audioFile": "./audio/math_activity/u3-l37.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l38",
@@ -3880,7 +3917,8 @@
               "explanation": "رائِعٌ! حِسابُكَ الذِّهْنِيُّ سَريعٌ وَمُتْقَنٌ."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l38.mp3"
+          "audioFile": "./audio/math_activity/u3-l38.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l39",
@@ -3972,7 +4010,8 @@
               "explanation": "صَحيحٌ! 15 + 15 + 15 + 15 + 15 = 75 g."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l39.mp3"
+          "audioFile": "./audio/math_activity/u3-l39.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l40",
@@ -4075,7 +4114,8 @@
               "explanation": "أَحْسَنْتَ! تَحْفَظُ جَدْوَلَيِ الضَّرْبِ في 2 وَ 3 بِامْتِيازٍ."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l40.mp3"
+          "audioFile": "./audio/math_activity/u3-l40.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l41",
@@ -4167,7 +4207,8 @@
               "explanation": "صَحيحٌ! لِأَنَّ 4275 g أَكْبَرُ مِنْ 3745 g."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l41.mp3"
+          "audioFile": "./audio/math_activity/u3-l41.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u3-l42",
@@ -4270,7 +4311,8 @@
               "explanation": "رائِعٌ! أَتْقَنْتَ جَدْوَلَ الضَّرْبِ لِلْعَدَدِ 8."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l42.mp3"
+          "audioFile": "./audio/math_activity/u3-l42.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l43",
@@ -4356,7 +4398,8 @@
               "explanation": "صَحيحٌ! حَليمٌ وَسَليمٌ قَطَعا 800 m لِكُلٍّ مِنْهُما."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l43.mp3"
+          "audioFile": "./audio/math_activity/u3-l43.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u3-l44",
@@ -4459,7 +4502,8 @@
               "explanation": "مُمْتازٌ! أَتْقَنْتَ الضَّرْبَ في 10 وَ 100 وَ 1000."
             }
           ],
-          "audioFile": "./audio/math_activity/u3-l44.mp3"
+          "audioFile": "./audio/math_activity/u3-l44.mp3",
+          "themeBg": "bg_10_math_world"
         }
       ]
     },
@@ -4565,7 +4609,8 @@
               "explanation": "صَحيحٌ! لَها نَفْسُ عَدَدِ الوُجوهِ وَالرُّؤوسِ وَالأَحْرُفِ كَالمُكَعَّبِ."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l45.mp3"
+          "audioFile": "./audio/math_activity/u4-l45.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u4-l46",
@@ -4651,7 +4696,8 @@
               "explanation": "صَحيحٌ! 72 + 72 = 144."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l46.mp3"
+          "audioFile": "./audio/math_activity/u4-l46.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l47",
@@ -4737,7 +4783,8 @@
               "explanation": "صَحيحٌ! 2400 × 2 = 4800 DA."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l47.mp3"
+          "audioFile": "./audio/math_activity/u4-l47.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l48",
@@ -4852,7 +4899,8 @@
               "explanation": "رائِعٌ! أَتْقَنْتَ التَّحْويلَ بَيْنَ اللِّتْرِ وَالسَّنْتيلِتْرِ."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l48.mp3"
+          "audioFile": "./audio/math_activity/u4-l48.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u4-l49",
@@ -4961,7 +5009,8 @@
               "explanation": "أَحْسَنْتَ! تَتَحَكَّمُ في تَفْكيكاتِ العَدَدِ 10 000 بِبَراعَةٍ."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l49.mp3"
+          "audioFile": "./audio/math_activity/u4-l49.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l50",
@@ -5053,7 +5102,8 @@
               "explanation": "صَحيحٌ! لِأَنَّ كُلَّ وَجْهٍ مِنْ وُجوهِهِ مُسْتَطيلٌ كُلُّ ضِلْعَيْنِ مُتَقابِلَيْنِ فيهِ مُتَقايِسانِ."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l50.mp3"
+          "audioFile": "./audio/math_activity/u4-l50.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u4-l51",
@@ -5139,7 +5189,8 @@
               "explanation": "صَحيحٌ! الوَجْهانِ المُتَقابِلانِ مُتَوازِيانِ مِثْلَ السَّقْفِ وَالأَرْضِيَّةِ."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l51.mp3"
+          "audioFile": "./audio/math_activity/u4-l51.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u4-l52",
@@ -5231,7 +5282,8 @@
               "explanation": "صَحيحٌ! 5 في مَرْتَبَةِ وَحَداتِ الآلافِ، وَيَضُمُّ العَدَدُ 85 أَلْفاً كامِلاً."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l52.mp3"
+          "audioFile": "./audio/math_activity/u4-l52.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l53",
@@ -5340,7 +5392,8 @@
               "explanation": "مُمْتازٌ! أَتْقَنْتَ تَفْكيكَ الأَعْدادِ حَتّى 99 999."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l53.mp3"
+          "audioFile": "./audio/math_activity/u4-l53.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l54",
@@ -5432,7 +5485,8 @@
               "explanation": "القُطْرُ هُوَ ضِعْفُ نِصْفِ القُطْرِ: 4 × 2 = 8 cm."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l54.mp3"
+          "audioFile": "./audio/math_activity/u4-l54.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u4-l55",
@@ -5524,7 +5578,8 @@
               "explanation": "6 kg = 6000 g، وَ 6000 + 750 = 6750 g."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l55.mp3"
+          "audioFile": "./audio/math_activity/u4-l55.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l56",
@@ -5616,7 +5671,8 @@
               "explanation": "خَطَأٌ! 40 000 أَكْبَرُ مِنْ 39 999 بِـ 1."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l56.mp3"
+          "audioFile": "./audio/math_activity/u4-l56.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l57",
@@ -5708,7 +5764,8 @@
               "explanation": "صَحيحٌ! 30 000 - 6000 = 24 000."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l57.mp3"
+          "audioFile": "./audio/math_activity/u4-l57.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l58",
@@ -5817,7 +5874,8 @@
               "explanation": "أَحْسَنْتَ! نَضْرِبُ رَقْمَ السّاعَةِ في 5 لِنَجِدَ الدَّقائِقَ."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l58.mp3"
+          "audioFile": "./audio/math_activity/u4-l58.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u4-l59",
@@ -5903,7 +5961,8 @@
               "explanation": "صَحيحٌ! 40 000 × 2 = 80 000."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l59.mp3"
+          "audioFile": "./audio/math_activity/u4-l59.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u4-l60",
@@ -6000,7 +6059,8 @@
               "explanation": "مُمْتازٌ! تَعَرَّفْتَ عَلى أَسْماءِ المُضَلَّعاتِ حَسَبَ أَضْلاعِها."
             }
           ],
-          "audioFile": "./audio/math_activity/u4-l60.mp3"
+          "audioFile": "./audio/math_activity/u4-l60.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         }
       ]
     },
@@ -6101,7 +6161,8 @@
               "explanation": "صَحيحٌ! 32 × 2 = 64، وَبِإِضافَةِ الصِّفْرَيْنِ يَكونُ 6400."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l61.mp3"
+          "audioFile": "./audio/math_activity/u5-l61.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l62",
@@ -6187,7 +6248,8 @@
               "explanation": "صَحيحٌ! 7 × 15 = 105 دَنانيرَ."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l62.mp3"
+          "audioFile": "./audio/math_activity/u5-l62.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l63",
@@ -6285,7 +6347,8 @@
               "explanation": "صَحيحٌ! 10 × 12 = 120 L، وَالباقي 125 - 120 = 5 L."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l63.mp3"
+          "audioFile": "./audio/math_activity/u5-l63.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l64",
@@ -6371,7 +6434,8 @@
               "explanation": "في الشَّكْلِ (3) فَقَطْ يَشْتَرِكُ المُثَلَّثانِ في ضِلْعٍ وَيَشْتَرِكُ كُلٌّ مِنْهُما مَعَ المُرَبَّعِ في ضِلْعٍ."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l64.mp3"
+          "audioFile": "./audio/math_activity/u5-l64.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u5-l65",
@@ -6464,7 +6528,8 @@
               "explanation": "4 × 2 = 8 تَرْبيعاتٍ."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l65.mp3"
+          "audioFile": "./audio/math_activity/u5-l65.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u5-l66",
@@ -6550,7 +6615,8 @@
               "explanation": "صَحيحٌ! 17 × 32 = 544 نَخْلَةً."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l66.mp3"
+          "audioFile": "./audio/math_activity/u5-l66.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l67",
@@ -6636,7 +6702,8 @@
               "explanation": "صَحيحٌ! 165 + 220 + 180 + 50 = 615 ديناراً."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l67.mp3"
+          "audioFile": "./audio/math_activity/u5-l67.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l68",
@@ -6728,7 +6795,8 @@
               "explanation": "صَحيحٌ! 3 طَرَفِيَّةٌ + 1 أَوْسَطُ + 3 كَبيرَةٌ = 7 مُثَلَّثاتٍ."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l68.mp3"
+          "audioFile": "./audio/math_activity/u5-l68.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u5-l69",
@@ -6820,7 +6888,8 @@
               "explanation": "خَطَأٌ! شَهْرُ جُوانَ يَتَكَوَّنُ مِنْ 30 يَوْماً فَقَطْ."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l69.mp3"
+          "audioFile": "./audio/math_activity/u5-l69.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u5-l70",
@@ -6906,7 +6975,8 @@
               "explanation": "صَحيحٌ! 30 000 × 4 = 120 000 دج."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l70.mp3"
+          "audioFile": "./audio/math_activity/u5-l70.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l71",
@@ -6992,7 +7062,8 @@
               "explanation": "21 × 3 = 63."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l71.mp3"
+          "audioFile": "./audio/math_activity/u5-l71.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l72",
@@ -7084,7 +7155,8 @@
               "explanation": "صَحيحٌ! 5 × 6 = 30 وَالعَدَدُ 6 أَكْبَرُ مِنْ 3."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l72.mp3"
+          "audioFile": "./audio/math_activity/u5-l72.mp3",
+          "themeBg": "bg_10_math_world"
         },
         {
           "id": "u5-l73",
@@ -7170,7 +7242,8 @@
               "explanation": "يَتَشَكَّلُ مُسْتَطيلٌ زَواياهُ الأَرْبَعُ قائِمَةٌ."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l73.mp3"
+          "audioFile": "./audio/math_activity/u5-l73.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u5-l74",
@@ -7256,7 +7329,8 @@
               "explanation": "الكوسُ هُوَ الأَداةُ الَّتي تَضْمَنُ رَسْمَ الزّاوِيَةِ القائِمَةِ بِدِقَّةٍ."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l74.mp3"
+          "audioFile": "./audio/math_activity/u5-l74.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u5-l75",
@@ -7342,7 +7416,8 @@
               "explanation": "صَحيحٌ! 1000 + 2500 + 600 = 4100، وَ 4100 - 800 = 3300 دينارٍ."
             }
           ],
-          "audioFile": "./audio/math_activity/u5-l75.mp3"
+          "audioFile": "./audio/math_activity/u5-l75.mp3",
+          "themeBg": "bg_10_math_world"
         }
       ]
     }

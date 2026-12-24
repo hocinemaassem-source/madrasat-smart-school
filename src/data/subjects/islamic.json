@@ -111,7 +111,8 @@
               "explanation": "أَحْسَنْتَ! مَيَّزْتَ بَيْنَ أَرْكانِ الإِسْلامِ وَالإِيمانِ."
             }
           ],
-          "audioFile": "./audio/islamic/u1-l1.mp3"
+          "audioFile": "./audio/islamic/u1-l1.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u1-l2",
@@ -188,7 +189,8 @@
               "explanation": "قِراءَةُ القُرْآنِ وَالصَّلاةُ وَالدُّعاءُ مِنْ أَعْظَمِ الطّاعاتِ."
             }
           ],
-          "audioFile": "./audio/islamic/u1-l2.mp3"
+          "audioFile": "./audio/islamic/u1-l2.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u1-l3",
@@ -270,7 +272,8 @@
               "explanation": "نَسْتَعيذُ بِاللهِ مِنَ الشَّيْطانِ الرَّجيمِ قَبْلَ القِراءَةِ."
             }
           ],
-          "audioFile": "./audio/islamic/u1-l3.mp3"
+          "audioFile": "./audio/islamic/u1-l3.mp3",
+          "themeBg": "bg_09_starry_ethics"
         },
         {
           "id": "u1-l4",
@@ -344,7 +347,8 @@
               "explanation": "صَحيحٌ! «ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعيمِ»."
             }
           ],
-          "audioFile": "./audio/islamic/u1-l4.mp3"
+          "audioFile": "./audio/islamic/u1-l4.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u1-l5",
@@ -420,7 +424,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u1-l5.mp3"
+          "audioFile": "./audio/islamic/u1-l5.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u1-l6",
@@ -496,7 +501,8 @@
               "explanation": "صَحيحٌ! لِأَنَّهُ يُدْخِلُ الفَرْحَةَ عَلى قَلْبَيْهِما."
             }
           ],
-          "audioFile": "./audio/islamic/u1-l6.mp3"
+          "audioFile": "./audio/islamic/u1-l6.mp3",
+          "themeBg": "bg_09_starry_ethics"
         },
         {
           "id": "u1-l7",
@@ -574,7 +580,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u1-l7.mp3"
+          "audioFile": "./audio/islamic/u1-l7.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u1-l8",
@@ -656,7 +663,8 @@
               "explanation": "نَخْتِمُ بِغَسْلِ الرِّجْلَيْنِ إِلى الكَعْبَيْنِ."
             }
           ],
-          "audioFile": "./audio/islamic/u1-l8.mp3"
+          "audioFile": "./audio/islamic/u1-l8.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u1-l9",
@@ -732,7 +740,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u1-l9.mp3"
+          "audioFile": "./audio/islamic/u1-l9.mp3",
+          "themeBg": "bg_09_starry_ethics"
         },
         {
           "id": "u1-l10",
@@ -806,7 +815,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u1-l10.mp3"
+          "audioFile": "./audio/islamic/u1-l10.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u1-l11",
@@ -877,7 +887,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u1-l11.mp3"
+          "audioFile": "./audio/islamic/u1-l11.mp3",
+          "themeBg": "bg_09_starry_ethics"
         },
         {
           "id": "u1-l12",
@@ -961,7 +972,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u1-l12.mp3"
+          "audioFile": "./audio/islamic/u1-l12.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u1-l13",
@@ -1036,7 +1048,8 @@
               "explanation": "خَطَأٌ! الوُضوءُ شَرْطٌ لِصِحَّةِ الصَّلاةِ وَلَيْسَ مِنْ أَرْكانِ الإِيمانِ."
             }
           ],
-          "audioFile": "./audio/islamic/u1-l13.mp3"
+          "audioFile": "./audio/islamic/u1-l13.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         }
       ]
     },
@@ -1129,7 +1142,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u2-l1.mp3"
+          "audioFile": "./audio/islamic/u2-l1.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u2-l2",
@@ -1206,7 +1220,8 @@
               "explanation": "رَعى الغَنَمَ في طُفولَتِهِ."
             }
           ],
-          "audioFile": "./audio/islamic/u2-l2.mp3"
+          "audioFile": "./audio/islamic/u2-l2.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u2-l3",
@@ -1281,7 +1296,8 @@
               "explanation": "صَحيحٌ! وَهُوَ نَصُّ الحَديثِ الشَّريفِ."
             }
           ],
-          "audioFile": "./audio/islamic/u2-l3.mp3"
+          "audioFile": "./audio/islamic/u2-l3.mp3",
+          "themeBg": "bg_09_starry_ethics"
         },
         {
           "id": "u2-l4",
@@ -1351,7 +1367,8 @@
               "explanation": "جِبْريلُ عَلَيْهِ السَّلامُ هُوَ أَمينُ الوَحْيِ."
             }
           ],
-          "audioFile": "./audio/islamic/u2-l4.mp3"
+          "audioFile": "./audio/islamic/u2-l4.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u2-l5",
@@ -1428,7 +1445,8 @@
               "explanation": "مُمْتازٌ! هَذِهِ أَفْضَلُ ثَلاثَةِ مَساجِدَ في الإِسْلامِ."
             }
           ],
-          "audioFile": "./audio/islamic/u2-l5.mp3"
+          "audioFile": "./audio/islamic/u2-l5.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u2-l6",
@@ -1492,7 +1510,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u2-l6.mp3"
+          "audioFile": "./audio/islamic/u2-l6.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u2-l7",
@@ -1576,7 +1595,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u2-l7.mp3"
+          "audioFile": "./audio/islamic/u2-l7.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u2-l8",
@@ -1646,7 +1666,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u2-l8.mp3"
+          "audioFile": "./audio/islamic/u2-l8.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u2-l9",
@@ -1730,7 +1751,8 @@
               "explanation": "عَدَدُ آياتِها 8 آياتٍ."
             }
           ],
-          "audioFile": "./audio/islamic/u2-l9.mp3"
+          "audioFile": "./audio/islamic/u2-l9.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u2-l10",
@@ -1806,7 +1828,8 @@
               "explanation": "خَطَأٌ! وَقْتُها هُوَ وَقْتُ صَلاةِ الظُّهْرِ."
             }
           ],
-          "audioFile": "./audio/islamic/u2-l10.mp3"
+          "audioFile": "./audio/islamic/u2-l10.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         }
       ]
     },
@@ -1889,7 +1912,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u3-l1.mp3"
+          "audioFile": "./audio/islamic/u3-l1.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u3-l2",
@@ -1960,7 +1984,8 @@
               "explanation": "خَطَأٌ! الأَشْجارُ تَحْمي الأَرْضَ مِنَ التَّلَوُّثِ وَالجَفافِ وَتُلَطِّفُ الجَوَّ."
             }
           ],
-          "audioFile": "./audio/islamic/u3-l2.mp3"
+          "audioFile": "./audio/islamic/u3-l2.mp3",
+          "themeBg": "bg_09_starry_ethics"
         },
         {
           "id": "u3-l3",
@@ -2034,7 +2059,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u3-l3.mp3"
+          "audioFile": "./audio/islamic/u3-l3.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u3-l4",
@@ -2122,7 +2148,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u3-l4.mp3"
+          "audioFile": "./audio/islamic/u3-l4.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u3-l5",
@@ -2194,7 +2221,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u3-l5.mp3"
+          "audioFile": "./audio/islamic/u3-l5.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u3-l6",
@@ -2271,7 +2299,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u3-l6.mp3"
+          "audioFile": "./audio/islamic/u3-l6.mp3",
+          "themeBg": "bg_04_ramadan_night"
         },
         {
           "id": "u3-l7",
@@ -2348,7 +2377,8 @@
               "explanation": "خَطَأٌ! رَفَضَ الرُّكوبَ وَعَقَّ أَباهُ فَغَرِقَ مَعَ الكافِرينَ."
             }
           ],
-          "audioFile": "./audio/islamic/u3-l7.mp3"
+          "audioFile": "./audio/islamic/u3-l7.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         },
         {
           "id": "u3-l8",
@@ -2424,7 +2454,8 @@
               "explanation": "صَحيحٌ!"
             }
           ],
-          "audioFile": "./audio/islamic/u3-l8.mp3"
+          "audioFile": "./audio/islamic/u3-l8.mp3",
+          "themeBg": "bg_03_mosque_arabesque"
         }
       ]
     }

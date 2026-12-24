@@ -110,7 +110,8 @@
               "explanation": "خَطَأٌ! الوَجْبَةُ المُتَنَوِّعَةُ تَحْتَاجُ إِلَى غِذَاءٍ وَاحِدٍ عَلَى الأَقَلِّ مِنْ كُلِّ مَجْمُوعَةٍ مِنَ المَجْمُوعَاتِ السِّتِّ."
             }
           ],
-          "audioFile": "./audio/science/u1-l1.mp3"
+          "audioFile": "./audio/science/u1-l1.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u1-l2",
@@ -191,7 +192,8 @@
               "explanation": "صَحِيحٌ! الكُسْكُسِيُّ وَجْبَةٌ تَقْلِيدِيَّةٌ مُتَنَوِّعَةٌ تَجْمَعُ أَغْلَبَ المَجْمُوعَاتِ الغِذَائِيَّةِ."
             }
           ],
-          "audioFile": "./audio/science/u1-l2.mp3"
+          "audioFile": "./audio/science/u1-l2.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u1-l3",
@@ -279,7 +281,8 @@
               "explanation": "صَحِيحٌ! 40 × 2 = 80 دَقَّةً فِي الدَّقِيقَةِ."
             }
           ],
-          "audioFile": "./audio/science/u1-l3.mp3"
+          "audioFile": "./audio/science/u1-l3.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u1-l4",
@@ -368,7 +371,8 @@
               "explanation": "صَحِيحٌ! لأَنَّ السِّبَاحَةَ تَتَطَلَّبُ جُهْداً عَضَلِيّاً كَبِيراً."
             }
           ],
-          "audioFile": "./audio/science/u1-l4.mp3"
+          "audioFile": "./audio/science/u1-l4.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u1-l5",
@@ -449,7 +453,8 @@
               "explanation": "الغِذَاءُ المُتَنَوِّعُ وَالرِّيَاضَةُ المُنْتَظِمَةُ هُمَا الحَلُّ الصِّحِّيُّ لِلْبَدَانَةِ."
             }
           ],
-          "audioFile": "./audio/science/u1-l5.mp3"
+          "audioFile": "./audio/science/u1-l5.mp3",
+          "themeBg": "bg_05_science_lab"
         }
       ]
     },
@@ -553,7 +558,8 @@
               "explanation": "صَحِيحٌ! الضِّفْدَعُ بَرْمَائِيٌّ يَقْفِزُ فِي البَرِّ وَيَسْبَحُ فِي المَاءِ."
             }
           ],
-          "audioFile": "./audio/science/u2-l1.mp3"
+          "audioFile": "./audio/science/u2-l1.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u2-l2",
@@ -646,7 +652,8 @@
               "explanation": "خَطَأٌ! الحِصَانُ مِنْ ذَوَاتِ الحَوَافِرِ لأَنَّهُ يَرْتَكِزُ عَلَى حَوَافِرِ أَقْدَامِهِ."
             }
           ],
-          "audioFile": "./audio/science/u2-l2.mp3"
+          "audioFile": "./audio/science/u2-l2.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u2-l3",
@@ -737,7 +744,8 @@
               "explanation": "خَطَأٌ! الدُّبُّ مِنْ آكِلَاتِ كُلِّ شَيْءٍ لأَنَّهُ يَأْكُلُ النَّبَاتَاتِ وَالفَوَاكِهَ وَكَذَلِكَ الأَسْمَاكَ وَالحَشَرَاتِ."
             }
           ],
-          "audioFile": "./audio/science/u2-l3.mp3"
+          "audioFile": "./audio/science/u2-l3.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u2-l4",
@@ -823,7 +831,8 @@
               "explanation": "صَحِيحٌ! نِظَامُ أَسْنَانِ القِطِّ مُكَيَّفٌ مَعَ نِظَامِهِ الغِذَائِيِّ اللَّاحِمِ."
             }
           ],
-          "audioFile": "./audio/science/u2-l4.mp3"
+          "audioFile": "./audio/science/u2-l4.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u2-l5",
@@ -914,7 +923,8 @@
               "explanation": "صَحِيحٌ! لِكَيْ لَا تَخْتَنِقَ الأَسْمَاكُ."
             }
           ],
-          "audioFile": "./audio/science/u2-l5.mp3"
+          "audioFile": "./audio/science/u2-l5.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u2-l6",
@@ -996,7 +1006,8 @@
               "explanation": "صَحِيحٌ! كُلُّ هَذِهِ العَنَاصِرِ ضَرُورِيَّةٌ لِنُمُوِّ النَّبَاتِ الأَخْضَرِ."
             }
           ],
-          "audioFile": "./audio/science/u2-l6.mp3"
+          "audioFile": "./audio/science/u2-l6.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u2-l7",
@@ -1077,7 +1088,8 @@
               "explanation": "خَطَأٌ! العَكْسُ هُوَ الصَّحِيحُ: البَرَاعِمُ الزَّهْرِيَّةُ تَتَفَتَّحُ إِلَى أَزْهَارٍ ثُمَّ تَتَحَوَّلُ الأَزْهَارُ إِلَى ثِمَارٍ."
             }
           ],
-          "audioFile": "./audio/science/u2-l7.mp3"
+          "audioFile": "./audio/science/u2-l7.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u2-l8",
@@ -1170,7 +1182,8 @@
               "explanation": "خَطَأٌ! يُمْكِنُهَا التَّكَاثُرُ أَيْضاً بِالدَّرَنَاتِ وَالأَبْصَالِ وَالفَسَائِلِ."
             }
           ],
-          "audioFile": "./audio/science/u2-l8.mp3"
+          "audioFile": "./audio/science/u2-l8.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u2-l9",
@@ -1257,7 +1270,8 @@
               "explanation": "صَحِيحٌ! هَذِهِ هِيَ مَكَوِّنَاتُ شَبَكَةِ تَوْزِيعِ المَاءِ الشَّرُوبِ."
             }
           ],
-          "audioFile": "./audio/science/u2-l9.mp3"
+          "audioFile": "./audio/science/u2-l9.mp3",
+          "themeBg": "bg_06_water_river"
         },
         {
           "id": "u2-l10",
@@ -1339,7 +1353,8 @@
               "explanation": "صَحِيحٌ! المَاءُ ثَرْوَةٌ ثَمِينَةٌ يَجِبُ الحِفَاظُ عَلَيْهَا."
             }
           ],
-          "audioFile": "./audio/science/u2-l10.mp3"
+          "audioFile": "./audio/science/u2-l10.mp3",
+          "themeBg": "bg_06_water_river"
         },
         {
           "id": "u2-l11",
@@ -1421,7 +1436,8 @@
               "explanation": "صَحِيحٌ! يُخَلِّفُ الإِنْسَانُ نُفَايَاتٍ صُلْبَةً وَسَائِلَةً."
             }
           ],
-          "audioFile": "./audio/science/u2-l11.mp3"
+          "audioFile": "./audio/science/u2-l11.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u2-l12",
@@ -1496,7 +1512,8 @@
               "explanation": "صَحِيحٌ! النَّظَافَةُ مَسْؤُولِيَّةُ الجَمِيعِ."
             }
           ],
-          "audioFile": "./audio/science/u2-l12.mp3"
+          "audioFile": "./audio/science/u2-l12.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u2-l13",
@@ -1577,7 +1594,8 @@
               "explanation": "كُلُّ حَيَوَانٍ يَحْتَاجُ نَظَافَةً وَتَهْوِيَةً وَغِذَاءً يُنَاسِبُ نِظَامَهُ الغِذَائِيَّ."
             }
           ],
-          "audioFile": "./audio/science/u2-l13.mp3"
+          "audioFile": "./audio/science/u2-l13.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         }
       ]
     },
@@ -1668,7 +1686,8 @@
               "explanation": "خَطَأٌ! النِّصْفُ المُوَاجِهُ لِلشَّمْسِ يَكُونُ فِيهِ النَّهَارُ، وَالنِّصْفُ الآخَرُ يَكُونُ فِيهِ اللَّيْلُ."
             }
           ],
-          "audioFile": "./audio/science/u3-l1.mp3"
+          "audioFile": "./audio/science/u3-l1.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u3-l2",
@@ -1750,7 +1769,8 @@
               "explanation": "صَحِيحٌ! يَكُونُ الظِّلُّ طَوِيلاً صَبَاحاً وَمَسَاءً، وَقَصِيراً عِنْدَ الزَّوَالِ."
             }
           ],
-          "audioFile": "./audio/science/u3-l2.mp3"
+          "audioFile": "./audio/science/u3-l2.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u3-l3",
@@ -1844,7 +1864,8 @@
               "explanation": "صَحِيحٌ! لَا يَزِيدُ الشَّهْرُ الهِجْرِيُّ عَنْ 30 يَوْماً وَلَا يَقِلُّ عَنْ 29 يَوْماً."
             }
           ],
-          "audioFile": "./audio/science/u3-l3.mp3"
+          "audioFile": "./audio/science/u3-l3.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u3-l4",
@@ -1930,7 +1951,8 @@
               "explanation": "صَحِيحٌ! الأَحَدُ وَالِاثْنَيْنِ وَسَائِرُ أَيَّامِ الأُسْبُوعِ هِيَ نَفْسُهَا فِي الرُّزْنَامَتَيْنِ."
             }
           ],
-          "audioFile": "./audio/science/u3-l4.mp3"
+          "audioFile": "./audio/science/u3-l4.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u3-l5",
@@ -2011,7 +2033,8 @@
               "explanation": "السَّاعَةُ السَّابِعَةُ مَسَاءً فِي شَهْرِ جَانْفِي تَكُونُ فِي فَتْرَةِ اللَّيْلِ."
             }
           ],
-          "audioFile": "./audio/science/u3-l5.mp3"
+          "audioFile": "./audio/science/u3-l5.mp3",
+          "themeBg": "bg_05_science_lab"
         }
       ]
     },
@@ -2096,7 +2119,8 @@
               "explanation": "صَحِيحٌ! وَدَرَجَةُ حَرَارَةِ الجِسْمِ السَّلِيمِ تَقَارِبُ 37°C."
             }
           ],
-          "audioFile": "./audio/science/u4-l1.mp3"
+          "audioFile": "./audio/science/u4-l1.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u4-l2",
@@ -2178,7 +2202,8 @@
               "explanation": "صَحِيحٌ! كُلُّ دَرَجَةٍ تَحْتَ 0°C تُبْقِي المَاءَ فِي حَالَتِهِ الصُّلْبَةِ."
             }
           ],
-          "audioFile": "./audio/science/u4-l2.mp3"
+          "audioFile": "./audio/science/u4-l2.mp3",
+          "themeBg": "bg_06_water_river"
         },
         {
           "id": "u4-l3",
@@ -2266,7 +2291,8 @@
               "explanation": "صَحِيحٌ! الهَوَاءُ مَوْجُودٌ فِي كُلِّ مَكَانٍ وَيَشْغَلُ كُلَّ الحَجْمِ الَّذِي يُعْطَى لَهُ."
             }
           ],
-          "audioFile": "./audio/science/u4-l3.mp3"
+          "audioFile": "./audio/science/u4-l3.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u4-l4",
@@ -2348,7 +2374,8 @@
               "explanation": "خَطَأٌ! لَا يُضِيءُ المِصْبَاحُ إِذَا كَانَتِ القَاطِعَةُ مَفْتُوحَةً، بَلْ يَجِبُ أَنْ تَكُونَ مُغْلَقَةً."
             }
           ],
-          "audioFile": "./audio/science/u4-l4.mp3"
+          "audioFile": "./audio/science/u4-l4.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u4-l5",
@@ -2447,7 +2474,8 @@
               "explanation": "صَحِيحٌ! لأَنَّ الدَّارَةَ تَصِيرُ مَفْتُوحَةً فَلَا يَمُرُّ التَّيَّارُ."
             }
           ],
-          "audioFile": "./audio/science/u4-l5.mp3"
+          "audioFile": "./audio/science/u4-l5.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u4-l6",
@@ -2529,7 +2557,8 @@
               "explanation": "صَحِيحٌ! 5 مُكَعَّبَاتٍ أَكْبَرُ مِنْ 4 مُكَعَّبَاتٍ."
             }
           ],
-          "audioFile": "./audio/science/u4-l6.mp3"
+          "audioFile": "./audio/science/u4-l6.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u4-l7",
@@ -2611,7 +2640,8 @@
               "explanation": "صَحِيحٌ! 200 − 50 = 150 g."
             }
           ],
-          "audioFile": "./audio/science/u4-l7.mp3"
+          "audioFile": "./audio/science/u4-l7.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u4-l8",
@@ -2692,7 +2722,8 @@
               "explanation": "صَحِيحٌ! مَزِيجُ المَاءِ وَالجَلِيدِ دَرَجَةُ حَرَارَتِهِ 0°C."
             }
           ],
-          "audioFile": "./audio/science/u4-l8.mp3"
+          "audioFile": "./audio/science/u4-l8.mp3",
+          "themeBg": "bg_05_science_lab"
         }
       ]
     }

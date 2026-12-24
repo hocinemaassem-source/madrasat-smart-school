@@ -105,7 +105,8 @@
               "explanation": "خَطَأٌ! الأَغْذِيَةُ المَكْشُوفَةُ فِي الشَّارِعِ أَطْعِمَةٌ مُلَوَّثَةٌ بِالغُبَارِ وَالجَرَاثِيمِ."
             }
           ],
-          "audioFile": "./audio/civic/u1-l1.mp3"
+          "audioFile": "./audio/civic/u1-l1.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u1-l2",
@@ -186,7 +187,8 @@
               "explanation": "خَطَأٌ! يَجِبُ تَجَنُّبُ المَجْهُودِ العَضَلِيِّ مُبَاشَرَةً بَعْدَ الأَكْلِ."
             }
           ],
-          "audioFile": "./audio/civic/u1-l2.mp3"
+          "audioFile": "./audio/civic/u1-l2.mp3",
+          "themeBg": "bg_05_science_lab"
         },
         {
           "id": "u1-l3",
@@ -255,7 +257,8 @@
               "explanation": "صَحِيحٌ! لِذَلِكَ يَجِبُ شِرَاءُ قَدْرِ الحَاجَةِ فَقَطْ."
             }
           ],
-          "audioFile": "./audio/civic/u1-l3.mp3"
+          "audioFile": "./audio/civic/u1-l3.mp3",
+          "themeBg": "bg_17_city_safety"
         },
         {
           "id": "u1-l4",
@@ -329,7 +332,8 @@
               "explanation": "صَحِيحٌ! النَّظَافَةُ تَحْمِينَا مِنَ الجَرَاثِيمِ وَالأَمْرَاضِ."
             }
           ],
-          "audioFile": "./audio/civic/u1-l4.mp3"
+          "audioFile": "./audio/civic/u1-l4.mp3",
+          "themeBg": "bg_17_city_safety"
         },
         {
           "id": "u1-l5",
@@ -403,7 +407,8 @@
               "explanation": "صَحِيحٌ! الطَّعَامُ المَنْزِلِيُّ نَظِيفٌ وَغَنِيٌّ بِالعَنَاصِرِ الغِذَائِيَّةِ المُفِيدَةِ."
             }
           ],
-          "audioFile": "./audio/civic/u1-l5.mp3"
+          "audioFile": "./audio/civic/u1-l5.mp3",
+          "themeBg": "bg_17_city_safety"
         },
         {
           "id": "u1-l6",
@@ -472,7 +477,8 @@
               "explanation": "صَحِيحٌ! حِفَاظاً عَلَى سَلَامَتِنَا مِنَ الصَّعْقِ أَوِ انْفِجَارِ البَطَّارِيَّةِ."
             }
           ],
-          "audioFile": "./audio/civic/u1-l6.mp3"
+          "audioFile": "./audio/civic/u1-l6.mp3",
+          "themeBg": "bg_17_city_safety"
         },
         {
           "id": "u1-l7",
@@ -552,7 +558,8 @@
               "explanation": "خَطَأٌ! نَغْسِلُ أَيْدِيَنَا عِدَّةَ مَرَّاتٍ فِي اليَوْمِ، خَاصَّةً قَبْلَ الأَكْلِ وَبَعْدَهُ وَبَعْدَ اللَّعِبِ."
             }
           ],
-          "audioFile": "./audio/civic/u1-l7.mp3"
+          "audioFile": "./audio/civic/u1-l7.mp3",
+          "themeBg": "bg_17_city_safety"
         }
       ]
     },
@@ -653,7 +660,8 @@
               "explanation": "صَحِيحٌ! هُمَا مِنْ أَشْهَرِ المَعَالِمِ الأَثَرِيَّةِ فِي بِلَادِنَا."
             }
           ],
-          "audioFile": "./audio/civic/u2-l1.mp3"
+          "audioFile": "./audio/civic/u2-l1.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u2-l2",
@@ -739,7 +747,8 @@
               "explanation": "صَحِيحٌ! وَيَخْرُجُونَ إِلَى الحُقُولِ الخَضْرَاءِ لِلِاسْتِمْتَاعِ بِطَبِيعَةِ الرَّبِيعِ."
             }
           ],
-          "audioFile": "./audio/civic/u2-l2.mp3"
+          "audioFile": "./audio/civic/u2-l2.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u2-l3",
@@ -815,7 +824,8 @@
               "explanation": "صَحِيحٌ! إِنَّهُ مَصْدَرُ ثَرَاءٍ وَاعْتِزَازٍ لِكُلِّ جَزَائِرِيٍّ."
             }
           ],
-          "audioFile": "./audio/civic/u2-l3.mp3"
+          "audioFile": "./audio/civic/u2-l3.mp3",
+          "themeBg": "bg_17_city_safety"
         },
         {
           "id": "u2-l4",
@@ -890,7 +900,8 @@
               "explanation": "خَطَأٌ! مُسَاعَدَةُ الأُسْرَةِ فِي الأَعْمَالِ المَنْزِلِيَّةِ وَاجِبٌ عَلَى الذُّكُورِ وَالإِنَاثِ مَعاً."
             }
           ],
-          "audioFile": "./audio/civic/u2-l4.mp3"
+          "audioFile": "./audio/civic/u2-l4.mp3",
+          "themeBg": "bg_09_starry_ethics"
         },
         {
           "id": "u2-l5",
@@ -965,7 +976,8 @@
               "explanation": "خَطَأٌ! بَلْ نَعْتَزُّ بِكُلِّ ثَقَافَاتِ وَطَنِنَا الجَزَائِرِ وَنَحْتَرِمُهَا جَمِيعاً."
             }
           ],
-          "audioFile": "./audio/civic/u2-l5.mp3"
+          "audioFile": "./audio/civic/u2-l5.mp3",
+          "themeBg": "bg_17_city_safety"
         },
         {
           "id": "u2-l6",
@@ -1051,7 +1063,8 @@
               "explanation": "خَطَأٌ! فِيهِ ظُلْمٌ لِاخْتِلَافِ السِّنِّ وَالقُدْرَةِ البَدَنِيَّةِ."
             }
           ],
-          "audioFile": "./audio/civic/u2-l6.mp3"
+          "audioFile": "./audio/civic/u2-l6.mp3",
+          "themeBg": "bg_17_city_safety"
         }
       ]
     },
@@ -1129,7 +1142,8 @@
               "explanation": "خَطَأٌ! هَذِهِ تَصَرُّفَاتٌ مَمْنُوعَةٌ تُشَوِّهُ القِسْمَ وَتُضِرُّ بِالدِّرَاسَةِ."
             }
           ],
-          "audioFile": "./audio/civic/u3-l1.mp3"
+          "audioFile": "./audio/civic/u3-l1.mp3",
+          "themeBg": "bg_17_city_safety"
         },
         {
           "id": "u3-l2",
@@ -1204,7 +1218,8 @@
               "explanation": "صَحِيحٌ! الكَلِمَةُ الطَّيِّبَةُ تَنْشُرُ المَحَبَّةَ وَالِاحْتِرَامَ."
             }
           ],
-          "audioFile": "./audio/civic/u3-l2.mp3"
+          "audioFile": "./audio/civic/u3-l2.mp3",
+          "themeBg": "bg_17_city_safety"
         },
         {
           "id": "u3-l3",
@@ -1289,7 +1304,8 @@
               "explanation": "صَحِيحٌ! التَّفَاوُضُ بَدِيلٌ حَضَارِيٌّ عَنِ الشِّجَارِ وَالعُنْفِ."
             }
           ],
-          "audioFile": "./audio/civic/u3-l3.mp3"
+          "audioFile": "./audio/civic/u3-l3.mp3",
+          "themeBg": "bg_17_city_safety"
         },
         {
           "id": "u3-l4",
@@ -1364,7 +1380,8 @@
               "explanation": "صَحِيحٌ! احْتِرَامُ رَأْيِ الأَغْلَبِيَّةِ مِنْ أَهَمِّ قَوَاعِدِ الدِّيمُقْرَاطِيَّةِ."
             }
           ],
-          "audioFile": "./audio/civic/u3-l4.mp3"
+          "audioFile": "./audio/civic/u3-l4.mp3",
+          "themeBg": "bg_17_city_safety"
         },
         {
           "id": "u3-l5",
@@ -1439,7 +1456,8 @@
               "explanation": "خَطَأٌ! التَّنَقُّلُ أَثْنَاءَ الدَّرْسِ يُسَبِّبُ التَّشْوِيشَ وَيُعَطِّلُ الدَّرْسَ."
             }
           ],
-          "audioFile": "./audio/civic/u3-l5.mp3"
+          "audioFile": "./audio/civic/u3-l5.mp3",
+          "themeBg": "bg_17_city_safety"
         },
         {
           "id": "u3-l6",
@@ -1536,7 +1554,8 @@
               "explanation": "خَطَأٌ! لَا يَحِقُّ التَّصْوِيتُ إِلَّا لِتَلَامِيذِ القِسْمِ الَّذِي يَنْتَمُونَ إِلَيْهِ."
             }
           ],
-          "audioFile": "./audio/civic/u3-l6.mp3"
+          "audioFile": "./audio/civic/u3-l6.mp3",
+          "themeBg": "bg_17_city_safety"
         }
       ]
     }

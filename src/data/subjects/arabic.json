@@ -130,7 +130,8 @@
               "explanation": "نَحْمَدُ اللَّهَ تَعالى بَعْدَ الانتِهاءِ مِنَ الأَكْلِ فَنَقولُ: «الحَمْدُ لِلَّهِ»."
             }
           ],
-          "audioFile": "./audio/arabic/u1-l1.mp3"
+          "audioFile": "./audio/arabic/u1-l1.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u1-l2",
@@ -257,7 +258,8 @@
               "explanation": "تَسَرَّعَ وَسيمٌ وَهُوَ مُحَمَّلٌ بِالعُلَبِ فَتَعَثَّرَ وَسَقَطَ عَلى البَلاطِ."
             }
           ],
-          "audioFile": "./audio/arabic/u1-l2.mp3"
+          "audioFile": "./audio/arabic/u1-l2.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u1-l3",
@@ -363,7 +365,8 @@
               "explanation": "صَحيحٌ! مِثْلُ: أَيْنَ اخْتَفى وَسيمٌ؟"
             }
           ],
-          "audioFile": "./audio/arabic/u1-l3.mp3"
+          "audioFile": "./audio/arabic/u1-l3.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u1-l4",
@@ -478,7 +481,8 @@
               "explanation": "أَحْسَنْتَ! نَرْبِطُ بَيْنَها بِحَرْفِ الواوِ (وَ)."
             }
           ],
-          "audioFile": "./audio/arabic/u1-l4.mp3"
+          "audioFile": "./audio/arabic/u1-l4.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u1-l5",
@@ -605,7 +609,8 @@
               "explanation": "اِلْتِزامُ الإِنْسانِ بِما وَعَدَ بِهِ يُسَمّى الوَفاءَ بِالوَعْدِ."
             }
           ],
-          "audioFile": "./audio/arabic/u1-l5.mp3"
+          "audioFile": "./audio/arabic/u1-l5.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u1-l6",
@@ -711,7 +716,8 @@
               "explanation": "نَقولُ «هٰذِهِ مائِدَةٌ» وَتَنْتَهي بِتاءٍ مَرْبوطَةٍ، فَهِيَ اسْمٌ مُؤَنَّثٌ."
             }
           ],
-          "audioFile": "./audio/arabic/u1-l6.mp3"
+          "audioFile": "./audio/arabic/u1-l6.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u1-l7",
@@ -803,7 +809,8 @@
               "explanation": "أَحْسَنْتَ! تُجيدُ تَوْظيفَ صِيغَةِ الاِسْتِدْراكِ."
             }
           ],
-          "audioFile": "./audio/arabic/u1-l7.mp3"
+          "audioFile": "./audio/arabic/u1-l7.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u1-l8",
@@ -914,7 +921,8 @@
               "explanation": "رائِعٌ! أَتْقَنْتَ أَضْدادَ الدَّرْسِ."
             }
           ],
-          "audioFile": "./audio/arabic/u1-l8.mp3"
+          "audioFile": "./audio/arabic/u1-l8.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u1-l9",
@@ -1020,7 +1028,8 @@
               "explanation": "أَحْسَنْتَ! الصُّورَةُ رَقْمُ 3 هِيَ الدَّعْسوقَةُ."
             }
           ],
-          "audioFile": "./audio/arabic/u1-l9.mp3"
+          "audioFile": "./audio/arabic/u1-l9.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u1-l10",
@@ -1117,7 +1126,8 @@
               "explanation": "أَحْسَنْتَ! حَفِظْتَ شَرْحَ الكَلِماتِ بِإِتْقانٍ."
             }
           ],
-          "audioFile": "./audio/arabic/u1-l10.mp3"
+          "audioFile": "./audio/arabic/u1-l10.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u1-l11",
@@ -1226,7 +1236,8 @@
               "explanation": "مُمْتازٌ! أَنْتَ بَطَلُ الإِدْماجِ!"
             }
           ],
-          "audioFile": "./audio/arabic/u1-l11.mp3"
+          "audioFile": "./audio/arabic/u1-l11.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u1-l12",
@@ -1325,7 +1336,8 @@
               "explanation": "صَحيحٌ! المُطالَعَةُ مِفْتاحُ العِلْمِ وَالتَّفَوُّقِ."
             }
           ],
-          "audioFile": "./audio/arabic/u1-l12.mp3"
+          "audioFile": "./audio/arabic/u1-l12.mp3",
+          "themeBg": "bg_15_cozy_library"
         }
       ]
     },
@@ -1459,7 +1471,8 @@
               "explanation": "صَحيحٌ! التَّسامُحُ وَصِلَةُ الرَّحِمِ مِنْ أَعْظَمِ قِيَمِ العِيدِ."
             }
           ],
-          "audioFile": "./audio/arabic/u2-l1.mp3"
+          "audioFile": "./audio/arabic/u2-l1.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u2-l2",
@@ -1559,7 +1572,8 @@
               "explanation": "مُمْتازٌ! مَيَّزْتَ بِدِقَّةٍ بَيْنَ الأَعْيادِ الوَطَنِيَّةِ وَالدِّينِيَّةِ."
             }
           ],
-          "audioFile": "./audio/arabic/u2-l2.mp3"
+          "audioFile": "./audio/arabic/u2-l2.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u2-l3",
@@ -1669,7 +1683,8 @@
               "explanation": "صَحيحٌ! «بِجانِبِ» مِنْ صِيَغِ وَظُروفِ المَكانِ."
             }
           ],
-          "audioFile": "./audio/arabic/u2-l3.mp3"
+          "audioFile": "./audio/arabic/u2-l3.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u2-l4",
@@ -1772,7 +1787,8 @@
               "explanation": "صَحيحٌ! مِثْلُ: مُؤْمِناتٌ، مَدْعُوّاتٌ، حَفَلاتٌ."
             }
           ],
-          "audioFile": "./audio/arabic/u2-l4.mp3"
+          "audioFile": "./audio/arabic/u2-l4.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u2-l5",
@@ -1884,7 +1900,8 @@
               "explanation": "أَحْسَنْتَ! حَفِظْتَ مُفْرَداتِ القِصَّةِ بِامْتِيازٍ."
             }
           ],
-          "audioFile": "./audio/arabic/u2-l5.mp3"
+          "audioFile": "./audio/arabic/u2-l5.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u2-l6",
@@ -1983,7 +2000,8 @@
               "explanation": "مُمْتازٌ! أوصافٌ دَقيقَةٌ وَجَميلَةٌ."
             }
           ],
-          "audioFile": "./audio/arabic/u2-l6.mp3"
+          "audioFile": "./audio/arabic/u2-l6.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u2-l7",
@@ -2075,7 +2093,8 @@
               "explanation": "أَحْسَنْتَ الحِفْظَ وَالإِنْشادَ!"
             }
           ],
-          "audioFile": "./audio/arabic/u2-l7.mp3"
+          "audioFile": "./audio/arabic/u2-l7.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u2-l8",
@@ -2172,7 +2191,8 @@
               "explanation": "صَحيحٌ! وَهٰذا هُوَ سِرُّ تَفَوُّقِهِ حَتّى أَصْبَحَ طَبيباً."
             }
           ],
-          "audioFile": "./audio/arabic/u2-l8.mp3"
+          "audioFile": "./audio/arabic/u2-l8.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u2-l9",
@@ -2270,7 +2290,8 @@
               "explanation": "صَحيحٌ! البِطاقَةُ القَصيرَةُ الواضِحَةُ وَالمُزَيَّنَةُ أَجْمَلُ وَأَسْهَلُ قِراءَةً."
             }
           ],
-          "audioFile": "./audio/arabic/u2-l9.mp3"
+          "audioFile": "./audio/arabic/u2-l9.mp3",
+          "themeBg": "bg_15_cozy_library"
         }
       ]
     },
@@ -2390,7 +2411,8 @@
               "explanation": "خَطَأٌ! الفَلّاحُ يَحْمِلُ الخَيْرَ وَالبَرَكَةَ إِلى بَيْتِهِ وَإِلى بُيوتِ كُلِّ النّاسِ في الوَطَنِ."
             }
           ],
-          "audioFile": "./audio/arabic/u3-l1.mp3"
+          "audioFile": "./audio/arabic/u3-l1.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u3-l2",
@@ -2499,7 +2521,8 @@
               "explanation": "مُمْتازٌ! عَرَفْتَ أَسْماءَ المِهَنِ بِاللُّغَةِ العَرَبِيَّةِ الفُصْحى."
             }
           ],
-          "audioFile": "./audio/arabic/u3-l2.mp3"
+          "audioFile": "./audio/arabic/u3-l2.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u3-l3",
@@ -2615,7 +2638,8 @@
               "explanation": "أَحْسَنْتَ! أَتْقَنْتَ مُفْرَداتِ النَّصِّ الوَطَنِيِّ."
             }
           ],
-          "audioFile": "./audio/arabic/u3-l3.mp3"
+          "audioFile": "./audio/arabic/u3-l3.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u3-l4",
@@ -2706,7 +2730,8 @@
               "explanation": "صَحيحٌ! البَسالَةُ وَالإِقْدامُ وَالجُرْأَةُ كُلُّها بِمَعْنى الشَّجاعَةِ."
             }
           ],
-          "audioFile": "./audio/arabic/u3-l4.mp3"
+          "audioFile": "./audio/arabic/u3-l4.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u3-l5",
@@ -2817,7 +2842,8 @@
               "explanation": "رائِعٌ! فَهْمُكَ لِمُفْرَداتِ القِصَّةِ مُمْتازٌ."
             }
           ],
-          "audioFile": "./audio/arabic/u3-l5.mp3"
+          "audioFile": "./audio/arabic/u3-l5.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u3-l6",
@@ -2915,7 +2941,8 @@
               "explanation": "صَحيحٌ! مِثْلُ: صَديقٍ، أَمانَةٍ، زُجاجٍ."
             }
           ],
-          "audioFile": "./audio/arabic/u3-l6.mp3"
+          "audioFile": "./audio/arabic/u3-l6.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u3-l7",
@@ -3007,7 +3034,8 @@
               "explanation": "صَحيحٌ! العَلَمُ الوَطَنِيُّ حافِزٌ لِلْهِمَمِ وَالعَزائِمِ."
             }
           ],
-          "audioFile": "./audio/arabic/u3-l7.mp3"
+          "audioFile": "./audio/arabic/u3-l7.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u3-l8",
@@ -3105,7 +3133,8 @@
               "explanation": "صَحيحٌ! وَكذٰلِكَ يَحْمي أَبْناءُ الوَطَنِ بِلادَهُمْ بِاتِّحادِهِمْ وَشَجاعَتِهِمْ."
             }
           ],
-          "audioFile": "./audio/arabic/u3-l8.mp3"
+          "audioFile": "./audio/arabic/u3-l8.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u3-l9",
@@ -3192,7 +3221,8 @@
               "explanation": "صَحيحٌ! هٰذِهِ هِيَ الخُطُواتُ الأَساسِيَّةُ لِكِتابَةِ سيرَةٍ ذاتِيَّةٍ جَيِّدَةٍ."
             }
           ],
-          "audioFile": "./audio/arabic/u3-l9.mp3"
+          "audioFile": "./audio/arabic/u3-l9.mp3",
+          "themeBg": "bg_15_cozy_library"
         }
       ]
     },
@@ -3318,7 +3348,8 @@
               "explanation": "أَحْسَنْتَ! أَتْقَنْتَ مُفْرَداتِ القِصَّةِ بِامْتِيازٍ."
             }
           ],
-          "audioFile": "./audio/arabic/u4-l1.mp3"
+          "audioFile": "./audio/arabic/u4-l1.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u4-l2",
@@ -3420,7 +3451,8 @@
               "explanation": "صَحيحٌ! يَقولُ الطِّفْلانِ: نَحْنُ نَكْتُبُ، وَتَقولُ العائِلَةُ: نَحْنُ سُعَداءُ."
             }
           ],
-          "audioFile": "./audio/arabic/u4-l2.mp3"
+          "audioFile": "./audio/arabic/u4-l2.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u4-l3",
@@ -3532,7 +3564,8 @@
               "explanation": "مُمْتازٌ! حَفِظْتَ مُفْرَداتِ الفُصولِ الأَرْبَعَةِ."
             }
           ],
-          "audioFile": "./audio/arabic/u4-l3.mp3"
+          "audioFile": "./audio/arabic/u4-l3.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u4-l4",
@@ -3631,7 +3664,8 @@
               "explanation": "أَحْسَنْتَ! مَعْرِفَتُكَ بِعالَمِ الطُّيورِ رائِعَةٌ."
             }
           ],
-          "audioFile": "./audio/arabic/u4-l4.mp3"
+          "audioFile": "./audio/arabic/u4-l4.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u4-l5",
@@ -3742,7 +3776,8 @@
               "explanation": "رائِعٌ! فَهْمُكَ لِلْمُفْرَداتِ دَقيقٌ جِدّاً."
             }
           ],
-          "audioFile": "./audio/arabic/u4-l5.mp3"
+          "audioFile": "./audio/arabic/u4-l5.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u4-l6",
@@ -3841,7 +3876,8 @@
               "explanation": "أَحْسَنْتَ! أَتْقَنْتَ ضَمائِرَ المُخاطَبِ كُلَّها."
             }
           ],
-          "audioFile": "./audio/arabic/u4-l6.mp3"
+          "audioFile": "./audio/arabic/u4-l6.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u4-l7",
@@ -3933,7 +3969,8 @@
               "explanation": "أَحْسَنْتَ الحِفْظَ! ذَوْقُكَ الأَدَبِيُّ رَفيعٌ."
             }
           ],
-          "audioFile": "./audio/arabic/u4-l7.mp3"
+          "audioFile": "./audio/arabic/u4-l7.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u4-l8",
@@ -4019,7 +4056,8 @@
               "explanation": "صَحيحٌ! لِأَنَّها تَبْدَأُ بِالفِعْلِ الماضي «رَقَّ»."
             }
           ],
-          "audioFile": "./audio/arabic/u4-l8.mp3"
+          "audioFile": "./audio/arabic/u4-l8.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u4-l9",
@@ -4108,7 +4146,8 @@
               "explanation": "صَحيحٌ! أَوْراقُها الإِبْرِيَّةُ تَجْعَلُها تُقاوِمُ بَرْدَ الشِّتاءِ وَالثُّلوجَ."
             }
           ],
-          "audioFile": "./audio/arabic/u4-l9.mp3"
+          "audioFile": "./audio/arabic/u4-l9.mp3",
+          "themeBg": "bg_15_cozy_library"
         }
       ]
     },
@@ -4229,7 +4268,8 @@
               "explanation": "أَحْسَنْتَ! أَتْقَنْتَ مُفْرَداتِ دَرْسِ كُرَةِ القَدَمِ."
             }
           ],
-          "audioFile": "./audio/arabic/u5-l1.mp3"
+          "audioFile": "./audio/arabic/u5-l1.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u5-l2",
@@ -4328,7 +4368,8 @@
               "explanation": "مُمْتازٌ! رَبَطْتَ كُلَّ رِياضَةٍ بِمَهاراتِها."
             }
           ],
-          "audioFile": "./audio/arabic/u5-l2.mp3"
+          "audioFile": "./audio/arabic/u5-l2.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u5-l3",
@@ -4434,7 +4475,8 @@
               "explanation": "أَحْسَنْتَ! حَفِظْتَ المَعانِيَ الطِّبِّيَّةَ بِدِقَّةٍ."
             }
           ],
-          "audioFile": "./audio/arabic/u5-l3.mp3"
+          "audioFile": "./audio/arabic/u5-l3.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u5-l4",
@@ -4538,7 +4580,8 @@
               "explanation": "مُمْتازٌ! مَعْلوماتُكَ الطِّبِّيَّةُ دَقيقَةٌ."
             }
           ],
-          "audioFile": "./audio/arabic/u5-l4.mp3"
+          "audioFile": "./audio/arabic/u5-l4.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u5-l5",
@@ -4636,7 +4679,8 @@
               "explanation": "صَحيحٌ! كَما حَذَّرَتِ الطَّبيبَةُ الأُمَّ في النَّصِّ."
             }
           ],
-          "audioFile": "./audio/arabic/u5-l5.mp3"
+          "audioFile": "./audio/arabic/u5-l5.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u5-l6",
@@ -4733,7 +4777,8 @@
               "explanation": "صَحيحٌ! وَهِيَ تَقي الجِسْمَ مِنَ الزُّكامِ وَتُقَوّي المَناعَةَ."
             }
           ],
-          "audioFile": "./audio/arabic/u5-l6.mp3"
+          "audioFile": "./audio/arabic/u5-l6.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u5-l7",
@@ -4825,7 +4870,8 @@
               "explanation": "أَحْسَنْتَ! أَتْقَنْتَ مَعانِيَ القَصيدَتَيْنِ."
             }
           ],
-          "audioFile": "./audio/arabic/u5-l7.mp3"
+          "audioFile": "./audio/arabic/u5-l7.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u5-l8",
@@ -4911,7 +4957,8 @@
               "explanation": "صَحيحٌ! الرِّياضَةُ وَالغِذاءُ المُتَوازِنُ يَتَكامَلانِ مَعاً."
             }
           ],
-          "audioFile": "./audio/arabic/u5-l8.mp3"
+          "audioFile": "./audio/arabic/u5-l8.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u5-l9",
@@ -4992,7 +5039,8 @@
               "explanation": "صَحيحٌ! الوِقايَةُ خَيْرٌ مِنَ العِلاجِ."
             }
           ],
-          "audioFile": "./audio/arabic/u5-l9.mp3"
+          "audioFile": "./audio/arabic/u5-l9.mp3",
+          "themeBg": "bg_15_cozy_library"
         }
       ]
     },
@@ -5114,7 +5162,8 @@
               "explanation": "مُمْتازٌ! ثَقافَتُكَ الفَنِّيَّةُ رائِعَةٌ."
             }
           ],
-          "audioFile": "./audio/arabic/u6-l1.mp3"
+          "audioFile": "./audio/arabic/u6-l1.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u6-l2",
@@ -5213,7 +5262,8 @@
               "explanation": "أَحْسَنْتَ! أَتْقَنْتَ تَصْريفَ الأَسْماءِ المَوْصولَةِ."
             }
           ],
-          "audioFile": "./audio/arabic/u6-l2.mp3"
+          "audioFile": "./audio/arabic/u6-l2.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u6-l3",
@@ -5324,7 +5374,8 @@
               "explanation": "أَحْسَنْتَ! أَتْقَنْتَ الأَضْدادَ بِامْتِيازٍ."
             }
           ],
-          "audioFile": "./audio/arabic/u6-l3.mp3"
+          "audioFile": "./audio/arabic/u6-l3.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u6-l4",
@@ -5410,7 +5461,8 @@
               "explanation": "صَحيحٌ! نَنْطِقُ الأَلِفَ وَنَكْتُبُ الكَلِمَتَيْنِ بِدونِها: ذٰلِكَ، لٰكِنَّ."
             }
           ],
-          "audioFile": "./audio/arabic/u6-l4.mp3"
+          "audioFile": "./audio/arabic/u6-l4.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u6-l5",
@@ -5508,7 +5560,8 @@
               "explanation": "صَحيحٌ! التَّعاوُنُ وَالتَّكافُلُ مِنْ أَجْمَلِ عاداتِ مُجْتَمَعِنا الجَزائِرِيِّ."
             }
           ],
-          "audioFile": "./audio/arabic/u6-l5.mp3"
+          "audioFile": "./audio/arabic/u6-l5.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u6-l6",
@@ -5606,7 +5659,8 @@
               "explanation": "صَحيحٌ! نَقولُ: هٰؤُلاءِ أَطْفالٌ، وَهٰؤُلاءِ فَتَياتٌ."
             }
           ],
-          "audioFile": "./audio/arabic/u6-l6.mp3"
+          "audioFile": "./audio/arabic/u6-l6.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u6-l7",
@@ -5697,7 +5751,8 @@
               "explanation": "مُمْتازٌ! حَفِظْتَ أَبْياتَ الشّاعِرَةِ جَميلَة زَنير بِدِقَّةٍ."
             }
           ],
-          "audioFile": "./audio/arabic/u6-l7.mp3"
+          "audioFile": "./audio/arabic/u6-l7.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u6-l8",
@@ -5777,7 +5832,8 @@
               "explanation": "صَحيحٌ! حَتّى يُرِيَها لِأَصْحابِهِ الطُّيورِ."
             }
           ],
-          "audioFile": "./audio/arabic/u6-l8.mp3"
+          "audioFile": "./audio/arabic/u6-l8.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u6-l9",
@@ -5858,7 +5914,8 @@
               "explanation": "صَحيحٌ! إِشاراتُ يَدَيْهِ تُنَظِّمُ الإِيقاعَ وَبَدْءَ العَزْفِ وَالتَّوَقُّفَ."
             }
           ],
-          "audioFile": "./audio/arabic/u6-l9.mp3"
+          "audioFile": "./audio/arabic/u6-l9.mp3",
+          "themeBg": "bg_15_cozy_library"
         }
       ]
     },
@@ -5966,7 +6023,8 @@
               "explanation": "صَحيحٌ! هٰذا أَكْثَرُ ما اسْتَحْسَنَتْهُ الجَدَّةُ في هاتِفِها."
             }
           ],
-          "audioFile": "./audio/arabic/u7-l1.mp3"
+          "audioFile": "./audio/arabic/u7-l1.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u7-l2",
@@ -6065,7 +6123,8 @@
               "explanation": "أَحْسَنْتَ! الصِّفَةُ تُطابِقُ المَوْصوفَ تَماماً."
             }
           ],
-          "audioFile": "./audio/arabic/u7-l2.mp3"
+          "audioFile": "./audio/arabic/u7-l2.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u7-l3",
@@ -6171,7 +6230,8 @@
               "explanation": "صَحيحٌ! بَفَضْلِ العِلْمِ تَحَوَّلَ حُلْمُ الطَّيَرانِ مِنْ أُسْطورَةٍ إِلى حَقيقَةٍ."
             }
           ],
-          "audioFile": "./audio/arabic/u7-l3.mp3"
+          "audioFile": "./audio/arabic/u7-l3.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u7-l4",
@@ -6274,7 +6334,8 @@
               "explanation": "مُمْتازٌ! تَشْبيهاتٌ عَرَبِيَّةٌ بَليغَةٌ."
             }
           ],
-          "audioFile": "./audio/arabic/u7-l4.mp3"
+          "audioFile": "./audio/arabic/u7-l4.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u7-l5",
@@ -6372,7 +6433,8 @@
               "explanation": "صَحيحٌ! لِأَنَّ البَوْصَلَةَ تَعْمَلُ بِالمِغْناطيسِ حَتّى عِنْدَ اخْتِفاءِ الشَّمْسِ وَالنُّجومِ."
             }
           ],
-          "audioFile": "./audio/arabic/u7-l5.mp3"
+          "audioFile": "./audio/arabic/u7-l5.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u7-l6",
@@ -6475,7 +6537,8 @@
               "explanation": "مُمْتازٌ! أَنْتَ خَبيرٌ بِتاريخِ الاِخْتِراعاتِ!"
             }
           ],
-          "audioFile": "./audio/arabic/u7-l6.mp3"
+          "audioFile": "./audio/arabic/u7-l6.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u7-l7",
@@ -6567,7 +6630,8 @@
               "explanation": "صَحيحٌ! كَما خَتَمَ الشّاعِرُ قَصيدَةَ الحاسوبِ."
             }
           ],
-          "audioFile": "./audio/arabic/u7-l7.mp3"
+          "audioFile": "./audio/arabic/u7-l7.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u7-l8",
@@ -6647,7 +6711,8 @@
               "explanation": "صَحيحٌ! المُحاوَلَةُ وَالصَّبْرُ مِفْتاحا كُلِّ اخْتِراعٍ ناجِحٍ."
             }
           ],
-          "audioFile": "./audio/arabic/u7-l8.mp3"
+          "audioFile": "./audio/arabic/u7-l8.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u7-l9",
@@ -6736,7 +6801,8 @@
               "explanation": "صَحيحٌ! الاِخْتِراعاتُ الطِّبِّيَّةُ مِنْ أَعْظَمِ نِعَمِ العِلْمِ عَلى البَشَرِيَّةِ."
             }
           ],
-          "audioFile": "./audio/arabic/u7-l9.mp3"
+          "audioFile": "./audio/arabic/u7-l9.mp3",
+          "themeBg": "bg_15_cozy_library"
         }
       ]
     },
@@ -6892,7 +6958,8 @@
               "explanation": "أَحْسَنْتَ! هٰذِهِ كَلِماتُ النَّصِّ الجَديدَةُ."
             }
           ],
-          "audioFile": "./audio/arabic/u8-l1.mp3"
+          "audioFile": "./audio/arabic/u8-l1.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u8-l2",
@@ -7018,7 +7085,8 @@
               "explanation": "مُمْتازٌ! حَفِظْتَ العَواصِمَ."
             }
           ],
-          "audioFile": "./audio/arabic/u8-l2.mp3"
+          "audioFile": "./audio/arabic/u8-l2.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u8-l3",
@@ -7157,7 +7225,8 @@
               "explanation": "أَحْسَنْتَ! هٰذِهِ أَضْدادٌ مِنْ نَصِّ أوكوث."
             }
           ],
-          "audioFile": "./audio/arabic/u8-l3.mp3"
+          "audioFile": "./audio/arabic/u8-l3.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u8-l4",
@@ -7289,7 +7358,8 @@
               "explanation": "مُمْتازٌ! تَعَرَّفْتَ عَلى حَيَواناتٍ بَرِّيَّةٍ."
             }
           ],
-          "audioFile": "./audio/arabic/u8-l4.mp3"
+          "audioFile": "./audio/arabic/u8-l4.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u8-l5",
@@ -7414,7 +7484,8 @@
               "explanation": "رائِعٌ! أَنْتَ تَحْفَظُ القَصيدَتَيْنِ جَيِّداً."
             }
           ],
-          "audioFile": "./audio/arabic/u8-l5.mp3"
+          "audioFile": "./audio/arabic/u8-l5.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u8-l6",
@@ -7540,7 +7611,8 @@
               "explanation": "مَعَ «أَنْتُما» يَنْتَهي المُضارِعُ بِالأَلِفِ وَالنّونِ: تَسْأَلانِ."
             }
           ],
-          "audioFile": "./audio/arabic/u8-l6.mp3"
+          "audioFile": "./audio/arabic/u8-l6.mp3",
+          "themeBg": "bg_15_cozy_library"
         },
         {
           "id": "u8-l7",
@@ -7677,7 +7749,8 @@
               "explanation": "أَحْسَنْتَ! أَنْتَ رَحّالَةٌ صَغيرٌ!"
             }
           ],
-          "audioFile": "./audio/arabic/u8-l7.mp3"
+          "audioFile": "./audio/arabic/u8-l7.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         }
       ]
     }

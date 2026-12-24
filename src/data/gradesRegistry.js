@@ -19,16 +19,22 @@ export const BACKGROUND_ASSETS = {
 };
 
 export const MASCOT_ASSETS = {
-  starTeacher: './assets/mascots/mascot-star.webp',
+  starTeacher: './assets/identity/teacher_umm_abdelrahman.webp',
+  starTeacherFallback: './assets/mascots/mascot-star.webp',
   classroomTeacher: './assets/mascots/teacher-classroom.webp',
 };
 
 export const AUTISM_ASSETS = {
-  cover: './assets/autism/autism_mode.webp',
-  pecs: './assets/autism/autism_pecs.webp',
-  routine: './assets/autism/autism_routine.webp',
-  emotions: './assets/autism/autism_emotions.webp',
-  focus: './assets/autism/autism_focus.webp',
+  cover: './assets/identity/autism_mode.webp',
+  coverFallback: './assets/autism/autism_mode.webp',
+  pecs: './assets/identity/autism_pecs.webp',
+  pecsFallback: './assets/autism/autism_pecs.webp',
+  routine: './assets/identity/autism_routine.webp',
+  routineFallback: './assets/autism/autism_routine.webp',
+  emotions: './assets/identity/autism_emotions.webp',
+  emotionsFallback: './assets/autism/autism_emotions.webp',
+  focus: './assets/identity/autism_focus.webp',
+  focusFallback: './assets/autism/autism_focus.webp',
 };
 
 export const CANDY_SUBJECT_CARDS = [

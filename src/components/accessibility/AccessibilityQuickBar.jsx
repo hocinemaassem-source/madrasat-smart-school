@@ -1,14 +1,16 @@
 import React from 'react';
-import { Eye, Moon, Sliders, Sun } from 'lucide-react';
+import { Eye, Moon, Puzzle, Sliders, Sun } from 'lucide-react';
 import { useAccessibility } from './AccessibilityContext';
 
 /**
- * Compact mobile-first quick bar: Dark Mode + Voice Changer & Pitch Control + Eye-Rest status.
+ * Compact mobile-first quick bar: Dark Mode + Autism Calm Mode + Voice Changer + Eye-Rest status.
  */
 export default function AccessibilityQuickBar({ compact = false }) {
   const {
     darkMode,
     toggleDarkMode,
+    autismMode,
+    toggleAutismMode,
     eyeRestEnabled,
     eyeRestSecondsLeft,
     openVoiceChanger,
@@ -28,6 +30,23 @@ export default function AccessibilityQuickBar({ compact = false }) {
       >
         {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4 text-blue-600" />}
         {!compact && <span>{darkMode ? 'نهاري' : 'ليلي'}</span>}
+      </button>
+
+      <button
+        type="button"
+        data-testid="toggle-autism-mode-btn"
+        onClick={toggleAutismMode}
+        aria-pressed={autismMode}
+        aria-label={autismMode ? 'إيقاف الوضع الهادئ للتوحّد' : 'تفعيل الوضع الهادئ للتوحّد'}
+        title={autismMode ? 'الوضع الهادئ مفعّل' : 'الوضع الهادئ للتوحّد'}
+        className={`flex h-12 min-w-[48px] items-center justify-center gap-1.5 rounded-2xl px-3 text-xs font-black shadow-sm ring-1 transition active:scale-95 ${
+          autismMode
+            ? 'bg-[#2F5D50] text-white ring-[#2F5D50]'
+            : 'bg-[#FAF6F0] text-[#2F5D50] ring-[#D8D0C4]'
+        }`}
+      >
+        <Puzzle className="h-4 w-4" />
+        {!compact && <span>{autismMode ? 'هادئ ✓' : 'هادئ'}</span>}
       </button>
 
       <button

@@ -100,7 +100,8 @@
               "explanation": "صَحِيحٌ! إِنَّهُ حَدَثٌ شَخْصِيٌّ لَا يُنْسَى فِي حَيَاةِ كُلِّ طِفْلٍ."
             }
           ],
-          "audioFile": "./audio/history_geo/u1-l1.mp3"
+          "audioFile": "./audio/history_geo/u1-l1.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u1-l2",
@@ -186,7 +187,8 @@
               "explanation": "صَحِيحٌ! وَهُوَ مِنْ أَشْهَرِ المَعَالِمِ الوَطَنِيَّةِ فِي الجَزَائِرِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u1-l2.mp3"
+          "audioFile": "./audio/history_geo/u1-l2.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u1-l3",
@@ -262,7 +264,8 @@
               "explanation": "صَحِيحٌ! كُلُّ مَا مَرَّ وَانْقَضَى يَنْتَمِي إِلَى المَاضِي."
             }
           ],
-          "audioFile": "./audio/history_geo/u1-l3.mp3"
+          "audioFile": "./audio/history_geo/u1-l3.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u1-l4",
@@ -338,7 +341,8 @@
               "explanation": "صَحِيحٌ! يُسَاعِدُنَا ذَلِكَ عَلَى فَهْمِ تَسَلْسُلِ الأَحْدَاثِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u1-l4.mp3"
+          "audioFile": "./audio/history_geo/u1-l4.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u1-l5",
@@ -420,7 +424,8 @@
               "explanation": "صَحِيحٌ! وَنَحْتَفِلُ بِهِمَا كُلَّ سَنَةٍ هِجْرِيَّةٍ."
             }
           ],
-          "audioFile": "./audio/history_geo/u1-l5.mp3"
+          "audioFile": "./audio/history_geo/u1-l5.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u1-l6",
@@ -501,7 +506,8 @@
               "explanation": "صَحِيحٌ! الخَرِيفُ ← الشِّتَاءُ ← الرَّبِيعُ ← الصَّيْفُ."
             }
           ],
-          "audioFile": "./audio/history_geo/u1-l6.mp3"
+          "audioFile": "./audio/history_geo/u1-l6.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         }
       ]
     },
@@ -586,7 +592,8 @@
               "explanation": "صَحِيحٌ! البَحْثُ وَالتَّنْقِيبُ يَكْشِفُ لَنَا بَقَايَا الإِنْسَانِ القَدِيمِ وَأَدَوَاتِهِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u2-l1.mp3"
+          "audioFile": "./audio/history_geo/u2-l1.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u2-l2",
@@ -669,7 +676,8 @@
               "explanation": "صَحِيحٌ! وَهُمَا مِنْ أَهَمِّ الآثَارِ العُمْرَانِيَّةِ القَدِيمَةِ فِي الجَزَائِرِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u2-l2.mp3"
+          "audioFile": "./audio/history_geo/u2-l2.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u2-l3",
@@ -743,7 +751,8 @@
               "explanation": "صَحِيحٌ! كَانَ يَعْتَمِدُ عَلَى الصَّيْدِ وَالتِقَاطِ الثِّمَارِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u2-l3.mp3"
+          "audioFile": "./audio/history_geo/u2-l3.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u2-l4",
@@ -817,7 +826,8 @@
               "explanation": "صَحِيحٌ! مِنْ 3200 ق.م إِلَى 476م."
             }
           ],
-          "audioFile": "./audio/history_geo/u2-l4.mp3"
+          "audioFile": "./audio/history_geo/u2-l4.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u2-l5",
@@ -905,7 +915,8 @@
               "explanation": "صَحِيحٌ! وَسَاهَمَ إِنْسَانُ شَمَالِ إِفْرِيقْيَا فِي تَطَوُّرِ الحَضَارَةِ الإِنْسَانِيَّةِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u2-l5.mp3"
+          "audioFile": "./audio/history_geo/u2-l5.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u2-l6",
@@ -997,7 +1008,8 @@
               "explanation": "صَحِيحٌ! وَهِيَ مَصْدَرٌ هَامٌّ لِلْمَعْلُومَةِ التَّارِيخِيَّةِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u2-l6.mp3"
+          "audioFile": "./audio/history_geo/u2-l6.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         }
       ]
     },
@@ -1081,7 +1093,8 @@
               "explanation": "صَحِيحٌ! وَهُوَ مَعْلَمٌ أَثَرِيٌّ وَمَصْدَرٌ مَادِّيٌّ هَامٌّ."
             }
           ],
-          "audioFile": "./audio/history_geo/u3-l1.mp3"
+          "audioFile": "./audio/history_geo/u3-l1.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u3-l2",
@@ -1167,7 +1180,8 @@
               "explanation": "صَحِيحٌ! فَهِيَ مَوْرُوثٌ حَضَارِيٌّ هَامٌّ تَنَاقَلَتْهُ الأَجْيَالُ."
             }
           ],
-          "audioFile": "./audio/history_geo/u3-l2.mp3"
+          "audioFile": "./audio/history_geo/u3-l2.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u3-l3",
@@ -1242,7 +1256,8 @@
               "explanation": "صَحِيحٌ! وَهِيَ مِنْ أَجْمَلِ المَوَاقِعِ الأَثَرِيَّةِ فِي الجَزَائِرِ وَالعَالَمِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u3-l3.mp3"
+          "audioFile": "./audio/history_geo/u3-l3.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u3-l4",
@@ -1324,7 +1339,8 @@
               "explanation": "صَحِيحٌ! وَتُعَدُّ عُمْلَتُهُ مَصْدَراً مَادِّيّاً تَارِيخِيّاً هَامّاً."
             }
           ],
-          "audioFile": "./audio/history_geo/u3-l4.mp3"
+          "audioFile": "./audio/history_geo/u3-l4.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u3-l5",
@@ -1410,7 +1426,8 @@
               "explanation": "صَحِيحٌ! فِي مَنْطِقَةِ الخَرُوبِ بِضَوَاحِي قُسَنْطِينَة."
             }
           ],
-          "audioFile": "./audio/history_geo/u3-l5.mp3"
+          "audioFile": "./audio/history_geo/u3-l5.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         },
         {
           "id": "u3-l6",
@@ -1491,7 +1508,8 @@
               "explanation": "صَحِيحٌ! لأَنَّهَا آثَارٌ مَلْمُوسَةٌ تَرَكَهَا الإِنْسَانُ القَدِيمُ."
             }
           ],
-          "audioFile": "./audio/history_geo/u3-l6.mp3"
+          "audioFile": "./audio/history_geo/u3-l6.mp3",
+          "themeBg": "bg_13_algeria_casbah"
         }
       ]
     },
@@ -1575,7 +1593,8 @@
               "explanation": "صَحِيحٌ! فَهِيَ مَرَافِقُ ثَابِتَةٌ وَمَعْرُوفَةٌ لِجَمِيعِ السُّكَّانِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u4-l1.mp3"
+          "audioFile": "./audio/history_geo/u4-l1.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u4-l2",
@@ -1670,7 +1689,8 @@
               "explanation": "صَحِيحٌ! وَيَكُونُ الجَنُوبُ خَلْفَكَ."
             }
           ],
-          "audioFile": "./audio/history_geo/u4-l2.mp3"
+          "audioFile": "./audio/history_geo/u4-l2.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u4-l3",
@@ -1745,7 +1765,8 @@
               "explanation": "صَحِيحٌ! فِي المَقْعَدِ الثَّانِي مِنَ الصَّفِّ الأَوَّلِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u4-l3.mp3"
+          "audioFile": "./audio/history_geo/u4-l3.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u4-l4",
@@ -1814,7 +1835,8 @@
               "explanation": "خَطَأٌ! المَعَالِمُ المَكَانِيَّةُ أَسَاسِيَّةٌ لِلِاسْتِدْلَالِ وَالتَّوَجُّهِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u4-l4.mp3"
+          "audioFile": "./audio/history_geo/u4-l4.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u4-l5",
@@ -1892,7 +1914,8 @@
               "explanation": "صَحِيحٌ! فَهِيَ مُخَصَّصَةٌ لِعُبُورِ المُشَاةِ بِأَمَانٍ."
             }
           ],
-          "audioFile": "./audio/history_geo/u4-l5.mp3"
+          "audioFile": "./audio/history_geo/u4-l5.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u4-l6",
@@ -1973,7 +1996,8 @@
               "explanation": "صَحِيحٌ! الرَّسْمُ التَّخْطِيطِيُّ أَدَاةٌ جُغْرَافِيَّةٌ وَاضِحَةٌ وَدَقِيقَةٌ."
             }
           ],
-          "audioFile": "./audio/history_geo/u4-l6.mp3"
+          "audioFile": "./audio/history_geo/u4-l6.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         }
       ]
     },
@@ -2071,7 +2095,8 @@
               "explanation": "صَحِيحٌ! وَيَقَعُ سَهْلُ مَتِيجَةَ فِي شَمَالِ الجَزَائِرِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u5-l1.mp3"
+          "audioFile": "./audio/history_geo/u5-l1.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u5-l2",
@@ -2147,7 +2172,8 @@
               "explanation": "صَحِيحٌ! لأَنَّ الطَّقْسَ سَرِيعُ التَّغَيُّرِ خِلَالَ فَتَرَاتٍ قَصِيرَةٍ."
             }
           ],
-          "audioFile": "./audio/history_geo/u5-l2.mp3"
+          "audioFile": "./audio/history_geo/u5-l2.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u5-l3",
@@ -2218,7 +2244,8 @@
               "explanation": "خَطَأٌ! المَدِينَةُ تَجَمُّعٌ سَكَنِيٌّ كَبِيرٌ يَضُمُّ عَدَداً أَكْبَرَ مِنَ السُّكَّانِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u5-l3.mp3"
+          "audioFile": "./audio/history_geo/u5-l3.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u5-l4",
@@ -2293,7 +2320,8 @@
               "explanation": "صَحِيحٌ! وَهِيَ تُشَكِّلُ جُزْءاً مِنْ تُرَاثِنَا وَنَشَاطِ الرِّيفِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u5-l4.mp3"
+          "audioFile": "./audio/history_geo/u5-l4.mp3",
+          "themeBg": "bg_11_geometry_plaza"
         },
         {
           "id": "u5-l5",
@@ -2379,7 +2407,8 @@
               "explanation": "صَحِيحٌ! لأَنَّهَا تُعْطِي مُنْتَجَاتٍ مَلْمُوسَةً."
             }
           ],
-          "audioFile": "./audio/history_geo/u5-l5.mp3"
+          "audioFile": "./audio/history_geo/u5-l5.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u5-l6",
@@ -2448,7 +2477,8 @@
               "explanation": "خَطَأٌ! كُلُّ عَمَلٍ شَرِيفٍ لَهُ قِيمَةٌ كَبِيرَةٌ وَيُلَبِّي حَاجَاتِ المُجْتَمَعِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u5-l6.mp3"
+          "audioFile": "./audio/history_geo/u5-l6.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         },
         {
           "id": "u5-l7",
@@ -2529,7 +2559,8 @@
               "explanation": "صَحِيحٌ! هَذِهِ هِيَ القِيمَةُ العَظِيمَةُ لِلْعَمَلِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u5-l7.mp3"
+          "audioFile": "./audio/history_geo/u5-l7.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         }
       ]
     },
@@ -2614,7 +2645,8 @@
               "explanation": "صَحِيحٌ! عَكْسَ المَدِينَةِ الَّتِي تَغْلِبُ عَلَيْهَا العَنَاصِرُ العُمْرَانِيَّةُ."
             }
           ],
-          "audioFile": "./audio/history_geo/u6-l1.mp3"
+          "audioFile": "./audio/history_geo/u6-l1.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u6-l2",
@@ -2700,7 +2732,8 @@
               "explanation": "صَحِيحٌ! فَهِيَ مُنْشَآتٌ شَيَّدَهَا الإِنْسَانُ."
             }
           ],
-          "audioFile": "./audio/history_geo/u6-l2.mp3"
+          "audioFile": "./audio/history_geo/u6-l2.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u6-l3",
@@ -2774,7 +2807,8 @@
               "explanation": "صَحِيحٌ! لأَنَّ الأَرَاضِي الزِّرَاعِيَّةَ هِيَ الخَزَّانُ الطَّبِيعِيُّ لِتَوْفِيرِ الغِذَاءِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u6-l3.mp3"
+          "audioFile": "./audio/history_geo/u6-l3.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u6-l4",
@@ -2848,7 +2882,8 @@
               "explanation": "صَحِيحٌ! هَذَا يُحَافِظُ عَلَى خُصُوبَةِ التُّرْبَةِ وَإِنْتَاجِهَا."
             }
           ],
-          "audioFile": "./audio/history_geo/u6-l4.mp3"
+          "audioFile": "./audio/history_geo/u6-l4.mp3",
+          "themeBg": "bg_01_nature_meadow"
         },
         {
           "id": "u6-l5",
@@ -2923,7 +2958,8 @@
               "explanation": "خَطَأٌ! تَلَوُّثُ المِيَاهِ يُؤَدِّي إِلَى انْتِشَارِ الأَوْبِئَةِ وَالأَمْرَاضِ الخَطِيرَةِ."
             }
           ],
-          "audioFile": "./audio/history_geo/u6-l5.mp3"
+          "audioFile": "./audio/history_geo/u6-l5.mp3",
+          "themeBg": "bg_12_sahara_oasis"
         }
       ]
     }
