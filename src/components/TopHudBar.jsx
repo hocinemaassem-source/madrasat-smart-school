@@ -43,7 +43,7 @@ export default function TopHudBar({
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-gradient-to-b from-sky-100 to-amber-100 ring-2 ring-amber-400">
             <img
-              src={profile?.avatar || './assets/art/avatar-boy.png'}
+              src={profile?.avatar || './assets/art/avatar-boy.webp'}
               alt={profile?.name || 'عبد الرحمان'}
               className="h-full w-full object-contain pt-0.5"
             />

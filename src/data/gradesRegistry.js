@@ -3,13 +3,13 @@
 // JSON curriculum + offline media pack and flipping status to "unlocked".
 
 export const ART_ASSETS = {
-  gradesHubBg: './assets/art/grades-hub-bg.jpg',
-  g3CourtyardBg: './assets/art/g3-courtyard-bg.jpg',
-  teacherExplaining: './assets/art/teacher-explaining.png',
-  teacherCheering: './assets/art/teacher-cheering.png',
-  teacherEncouraging: './assets/art/teacher-encouraging.png',
-  avatarBoy: './assets/art/avatar-boy.png',
-  avatarGirl: './assets/art/avatar-girl.png',
+  gradesHubBg: './assets/art/grades-hub-bg.webp',
+  g3CourtyardBg: './assets/art/g3-courtyard-bg.webp',
+  teacherExplaining: './assets/art/teacher-explaining.webp',
+  teacherCheering: './assets/art/teacher-cheering.webp',
+  teacherEncouraging: './assets/art/teacher-encouraging.webp',
+  avatarBoy: './assets/art/avatar-boy.webp',
+  avatarGirl: './assets/art/avatar-girl.webp',
 };
 
 // Starting point of the student avatar on the Grades Hub path (bottom center)

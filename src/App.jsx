@@ -333,7 +333,7 @@ function SchoolAppShell() {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center bg-[#F8FAFC] p-6 text-center dark:bg-[#0F172A]">
         <img
-          src="./assets/art/teacher-explaining.png"
+          src="./assets/art/teacher-explaining.webp"
           alt="مدرسة الإخوة"
           className="h-32 w-32 animate-float-slow object-contain"
         />

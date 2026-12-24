@@ -1,0 +1,360 @@
+{
+  "style_suffixes": {
+    "lesson": "3D Pixar animation style, warm lighting, vibrant colors, child-friendly, NO text, NO letters, NO watermarks",
+    "autism": "calm pastel sensory-friendly 3D illustration, soft uncluttered cream background, NO text, NO letters, NO watermarks"
+  },
+  "lessons": [
+    {
+      "id": "arabic-u1-l2",
+      "subject": "arabic",
+      "title_ar": "أنا لست أنانياً",
+      "output": "public/assets/lessons/arabic_u1_l2_not_selfish.webp",
+      "prompt": "A cheerful young boy sharing colorful toy blocks and fresh apples with his smiling friends in a cozy sunlit living room"
+    },
+    {
+      "id": "arabic-u1-l5",
+      "subject": "arabic",
+      "title_ar": "الوعد هو الوعد",
+      "output": "public/assets/lessons/arabic_u1_l5_promise.webp",
+      "prompt": "Two honest Algerian school friends shaking hands under an olive tree near a traditional stone courtyard, warm golden afternoon light"
+    },
+    {
+      "id": "arabic-u1-l7",
+      "subject": "arabic",
+      "title_ar": "الديك المغرور",
+      "output": "public/assets/lessons/arabic_u1_l7_proud_rooster.webp",
+      "prompt": "A proud colorful rooster strutting on a sunny farm fence while little chicks and a wise hen watch from the barn"
+    },
+    {
+      "id": "arabic-u1-l8",
+      "subject": "arabic",
+      "title_ar": "الفراشة والنملة",
+      "output": "public/assets/lessons/arabic_u1_l8_butterfly_ant.webp",
+      "prompt": "A delicate colorful butterfly landing near a hardworking little ant carrying a wheat grain in a blooming green meadow"
+    },
+    {
+      "id": "arabic-si-lounis",
+      "subject": "arabic",
+      "title_ar": "مطحنة سي لونيس",
+      "output": "public/assets/lessons/arabic_si_lounis_mill.webp",
+      "prompt": "An old stone watermill by a sparkling mountain stream in Kabylie Algeria with a kind elderly miller holding a wooden grain scoop"
+    },
+    {
+      "id": "arabic-music",
+      "subject": "arabic",
+      "title_ar": "كم أحب الموسيقى",
+      "output": "public/assets/lessons/arabic_love_music.webp",
+      "prompt": "A joyful young girl playing a classical wooden oud in a bright music conservatory room with soft musical glow"
+    },
+    {
+      "id": "math-u1-l1",
+      "subject": "math",
+      "title_ar": "الأعداد من 0 إلى 99",
+      "output": "public/assets/lessons/math_u1_l1_numbers.webp",
+      "prompt": "Colorful wooden counting abacus beads and stackable pastel cubes arranged neatly on a bright classroom desk"
+    },
+    {
+      "id": "math-u1-l3",
+      "subject": "math",
+      "title_ar": "مقارنة أطوال",
+      "output": "public/assets/lessons/math_u1_l3_lengths.webp",
+      "prompt": "Cute cartoon pencils, ribbons, and a wooden ruler lined up side by side on a sunny table to compare short and long"
+    },
+    {
+      "id": "science-u1-l1",
+      "subject": "science",
+      "title_ar": "أغذيتي متنوعة",
+      "output": "public/assets/lessons/science_u1_l1_varied_food.webp",
+      "prompt": "A colorful wooden picnic table filled with fresh fruits, crisp vegetables, milk, bread, and honey in a sunny garden"
+    },
+    {
+      "id": "science-u1-l3",
+      "subject": "science",
+      "title_ar": "النبض ودقات القلب",
+      "output": "public/assets/lessons/science_u1_l3_heartbeat.webp",
+      "prompt": "A friendly young doctor child listening with a toy stethoscope to a happy teddy bear in a bright clinic"
+    },
+    {
+      "id": "science-u2-l1",
+      "subject": "science",
+      "title_ar": "أنماط التنقل عند الحيوان",
+      "output": "public/assets/lessons/science_u2_l1_animal_movement.webp",
+      "prompt": "A leaping gazelle, a swimming blue fish in a clear pond, and a soaring eagle over green hills in harmony"
+    },
+    {
+      "id": "islamic-u1-l1",
+      "subject": "islamic",
+      "title_ar": "أركان الإسلام وأركان الإيمان",
+      "output": "public/assets/lessons/islamic_u1_l1_pillars.webp",
+      "prompt": "Five glowing golden marble pillars inside a peaceful sunlit mosque courtyard with olive trees and lanterns"
+    },
+    {
+      "id": "islamic-u1-l6",
+      "subject": "islamic",
+      "title_ar": "الإحسان للوالدين",
+      "output": "public/assets/lessons/islamic_u1_l6_parents.webp",
+      "prompt": "A kind child warmly offering a cup of mint tea and fresh dates to smiling parents in a cozy Algerian home"
+    },
+    {
+      "id": "islamic-u1-l7",
+      "subject": "islamic",
+      "title_ar": "طفولة النبي ﷺ",
+      "output": "public/assets/lessons/islamic_u1_l7_childhood.webp",
+      "prompt": "Peaceful golden desert hills under a starry twilight sky with gentle sheep grazing near Bedouin tents"
+    },
+    {
+      "id": "civic-u1-l4",
+      "subject": "civic",
+      "title_ar": "صحتي في نظافتي",
+      "output": "public/assets/lessons/civic_u1_l4_hygiene.webp",
+      "prompt": "A sparkling clean bathroom sink with bubbly soap, a soft towel, and a cute toothbrush cup in morning sunlight"
+    },
+    {
+      "id": "civic-u2-l1",
+      "subject": "civic",
+      "title_ar": "التنوع الثقافي في وطني",
+      "output": "public/assets/lessons/civic_u2_l1_diversity.webp",
+      "prompt": "Happy children in traditional Algerian attire from Kabylie, Sahara, and Algiers holding hands at a festive cultural celebration"
+    },
+    {
+      "id": "history-u2-l1",
+      "subject": "history_geo",
+      "title_ar": "أنواع الآثار القديمة",
+      "output": "public/assets/lessons/history_u2_l1_antiquities.webp",
+      "prompt": "Ancient Roman stone columns and carved pottery vessels at Timgad Algeria bathed in warm sunset light"
+    },
+    {
+      "id": "english-u1-l1",
+      "subject": "english",
+      "title_ar": "Greetings & Introducing Myself",
+      "output": "public/assets/lessons/english_u1_l1_greetings.webp",
+      "prompt": "Two friendly students waving hello with big smiles at a bright school gate with backpacks"
+    },
+    {
+      "id": "english-u1-l2",
+      "subject": "english",
+      "title_ar": "My Family Members",
+      "output": "public/assets/lessons/english_u1_l2_family.webp",
+      "prompt": "A warm loving family of grandparents, parents, and two children smiling together in a sunny garden"
+    },
+    {
+      "id": "english-u2-l1",
+      "subject": "english",
+      "title_ar": "School Objects & Classroom",
+      "output": "public/assets/lessons/english_u2_l1_classroom.webp",
+      "prompt": "A tidy colorful classroom desk with a blue backpack, sharpened pencils, notebooks, and a globe"
+    }
+  ],
+  "autism_cards": [
+    {
+      "id": "pecs_food",
+      "category": "pecs",
+      "title_ar": "طعام",
+      "output": "public/assets/autism/cards/pecs_food.webp",
+      "prompt": "A single appetizing plate with a warm sandwich and sliced apple on a soft pastel tray"
+    },
+    {
+      "id": "pecs_water",
+      "category": "pecs",
+      "title_ar": "ماء",
+      "output": "public/assets/autism/cards/pecs_water.webp",
+      "prompt": "A clear rounded glass filled with pure sparkling water and a gentle blue straw"
+    },
+    {
+      "id": "pecs_study",
+      "category": "pecs",
+      "title_ar": "دراسة",
+      "output": "public/assets/autism/cards/pecs_study.webp",
+      "prompt": "An open picture book and a single pastel pencil resting neatly on a calm desk"
+    },
+    {
+      "id": "pecs_break",
+      "category": "pecs",
+      "title_ar": "استراحة",
+      "output": "public/assets/autism/cards/pecs_break.webp",
+      "prompt": "A cozy soft beanbag cushion with a small hourglass timer in a peaceful corner"
+    },
+    {
+      "id": "pecs_help",
+      "category": "pecs",
+      "title_ar": "مساعدة",
+      "output": "public/assets/autism/cards/pecs_help.webp",
+      "prompt": "Two gentle caring hands reaching out together in a warm supportive gesture"
+    },
+    {
+      "id": "pecs_sleep",
+      "category": "pecs",
+      "title_ar": "نوم",
+      "output": "public/assets/autism/cards/pecs_sleep.webp",
+      "prompt": "A soft fluffy pillow and pastel blanket under a calm smiling crescent moon"
+    },
+    {
+      "id": "pecs_toilet",
+      "category": "pecs",
+      "title_ar": "دورة المياه",
+      "output": "public/assets/autism/cards/pecs_toilet.webp",
+      "prompt": "A clean minimal white ceramic bathroom sink with a bar of pastel blue soap"
+    },
+    {
+      "id": "pecs_play",
+      "category": "pecs",
+      "title_ar": "لعب",
+      "output": "public/assets/autism/cards/pecs_play.webp",
+      "prompt": "Three smooth wooden pastel building blocks and a soft colorful ball"
+    },
+    {
+      "id": "pecs_read",
+      "category": "pecs",
+      "title_ar": "قراءة",
+      "output": "public/assets/autism/cards/pecs_read.webp",
+      "prompt": "A cozy open storybook with gentle star sparkles floating above its pages"
+    },
+    {
+      "id": "pecs_home",
+      "category": "pecs",
+      "title_ar": "البيت",
+      "output": "public/assets/autism/cards/pecs_home.webp",
+      "prompt": "A cute cozy pastel cottage house with a warm wooden door and small garden"
+    },
+    {
+      "id": "routine_wake_up",
+      "category": "routine",
+      "title_ar": "أستيقظ",
+      "output": "public/assets/autism/cards/routine_wake_up.webp",
+      "prompt": "A gentle golden morning sun rising beside a neat cozy bed with pastel sheets"
+    },
+    {
+      "id": "routine_wash_face",
+      "category": "routine",
+      "title_ar": "أغسل وجهي",
+      "output": "public/assets/autism/cards/routine_wash_face.webp",
+      "prompt": "Clear water droplets splashing softly into a clean sink beside a fluffy towel"
+    },
+    {
+      "id": "routine_brush_teeth",
+      "category": "routine",
+      "title_ar": "أنظف أسناني",
+      "output": "public/assets/autism/cards/routine_brush_teeth.webp",
+      "prompt": "A cute pastel blue toothbrush with a dab of mint toothpaste in a ceramic cup"
+    },
+    {
+      "id": "routine_breakfast",
+      "category": "routine",
+      "title_ar": "أتناول فطوري",
+      "output": "public/assets/autism/cards/routine_breakfast.webp",
+      "prompt": "A warm bowl of cereal, a small glass of milk, and a banana on a neat placemat"
+    },
+    {
+      "id": "routine_backpack",
+      "category": "routine",
+      "title_ar": "أحضر حقيبتي",
+      "output": "public/assets/autism/cards/routine_backpack.webp",
+      "prompt": "A neat sky-blue school backpack packed with a notebook and water bottle"
+    },
+    {
+      "id": "routine_school",
+      "category": "routine",
+      "title_ar": "أذهب إلى المدرسة",
+      "output": "public/assets/autism/cards/routine_school.webp",
+      "prompt": "A friendly little yellow school bus parked in front of a calm pastel schoolhouse"
+    },
+    {
+      "id": "routine_homework",
+      "category": "routine",
+      "title_ar": "أراجع دروسي",
+      "output": "public/assets/autism/cards/routine_homework.webp",
+      "prompt": "A tidy study lamp shining softly over an open notebook and colored pencils"
+    },
+    {
+      "id": "routine_bedtime",
+      "category": "routine",
+      "title_ar": "أنام باكراً",
+      "output": "public/assets/autism/cards/routine_bedtime.webp",
+      "prompt": "A peaceful starry night window beside a warm bedside lamp and cozy bed"
+    },
+    {
+      "id": "emotion_happy",
+      "category": "emotions",
+      "title_ar": "سعيد",
+      "output": "public/assets/autism/cards/emotion_happy.webp",
+      "prompt": "A cute round pastel yellow 3D character face with a warm joyful smile and sparkling eyes"
+    },
+    {
+      "id": "emotion_calm",
+      "category": "emotions",
+      "title_ar": "هادئ",
+      "output": "public/assets/autism/cards/emotion_calm.webp",
+      "prompt": "A cute round pastel mint 3D character face with a peaceful relaxed smile and closed eyes"
+    },
+    {
+      "id": "emotion_sad",
+      "category": "emotions",
+      "title_ar": "حزين",
+      "output": "public/assets/autism/cards/emotion_sad.webp",
+      "prompt": "A cute round pastel blue 3D character face with a gentle sad expression and one tiny tear"
+    },
+    {
+      "id": "emotion_angry",
+      "category": "emotions",
+      "title_ar": "غاضب",
+      "output": "public/assets/autism/cards/emotion_angry.webp",
+      "prompt": "A cute round pastel coral 3D character face with furrowed eyebrows and puffed cheeks"
+    },
+    {
+      "id": "emotion_tired",
+      "category": "emotions",
+      "title_ar": "متعب",
+      "output": "public/assets/autism/cards/emotion_tired.webp",
+      "prompt": "A cute round pastel lavender 3D character face with sleepy half-closed eyes yawning softly"
+    },
+    {
+      "id": "emotion_excited",
+      "category": "emotions",
+      "title_ar": "متحمس",
+      "output": "public/assets/autism/cards/emotion_excited.webp",
+      "prompt": "A cute round pastel peach 3D character face with big bright eyes and an excited grin"
+    },
+    {
+      "id": "emotion_proud",
+      "category": "emotions",
+      "title_ar": "فخور",
+      "output": "public/assets/autism/cards/emotion_proud.webp",
+      "prompt": "A cute round pastel gold 3D character face wearing a tiny star badge with a proud smile"
+    },
+    {
+      "id": "match_red_circle",
+      "category": "matching",
+      "title_ar": "دائرة حمراء",
+      "output": "public/assets/autism/cards/match_red_circle.webp",
+      "prompt": "A single smooth glossy pastel coral-red 3D sphere circle centered cleanly"
+    },
+    {
+      "id": "match_blue_square",
+      "category": "matching",
+      "title_ar": "مربع أزرق",
+      "output": "public/assets/autism/cards/match_blue_square.webp",
+      "prompt": "A single smooth glossy pastel sky-blue 3D rounded cube square centered cleanly"
+    },
+    {
+      "id": "match_yellow_triangle",
+      "category": "matching",
+      "title_ar": "مثلث أصفر",
+      "output": "public/assets/autism/cards/match_yellow_triangle.webp",
+      "prompt": "A single smooth glossy pastel sunny-yellow 3D rounded pyramid triangle centered cleanly"
+    },
+    {
+      "id": "match_green_star",
+      "category": "matching",
+      "title_ar": "نجمة خضراء",
+      "output": "public/assets/autism/cards/match_green_star.webp",
+      "prompt": "A single smooth glossy pastel mint-green 3D puffy five-pointed star centered cleanly"
+    },
+    {
+      "id": "match_purple_heart",
+      "category": "matching",
+      "title_ar": "قلب بنفسجي",
+      "output": "public/assets/autism/cards/match_purple_heart.webp",
+      "prompt": "A single smooth glossy pastel lavender-purple 3D rounded heart centered cleanly"
+    }
+  ]
+}

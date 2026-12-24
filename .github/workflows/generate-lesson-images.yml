@@ -1,0 +1,52 @@
+name: Generate Lesson & Autism Visuals
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "scripts/lessons_visual_manifest.json"
+      - "scripts/generate_lesson_images.py"
+      - ".github/workflows/generate-lesson-images.yml"
+  schedule:
+    # Daily automatic batch (03:15 UTC) until all manifest visuals are complete
+    - cron: "15 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-lesson-images
+  cancel-in-progress: false
+
+jobs:
+  generate-visuals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: python -m pip install --upgrade pip pillow
+
+      - name: Generate batch of 20 visuals (idempotent)
+        run: python scripts/generate_lesson_images.py --limit 20 --delay 2.5
+
+      - name: Commit and push generated WebP assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/lessons public/assets/autism/cards
+          if git diff --cached --quiet; then
+            echo "No new visual assets generated in this run."
+            exit 0
+          fi
+          git commit -m "chore(assets): auto-generate lesson & autism WebP visuals [skip ci]"
+          git pull --rebase origin main
+          git push origin main
