@@ -1576,5 +1576,293 @@
     "voice": "Aoede",
     "bytes": 188780,
     "updated_at": "2026-12-25T09:20:30Z"
+  },
+  "audio/history_geo/u6-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 203372,
+    "updated_at": "2026-12-25T09:25:53Z"
+  },
+  "audio/history_geo/u6-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 183404,
+    "updated_at": "2026-12-25T09:25:53Z"
+  },
+  "audio/history_geo/u6-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 143468,
+    "updated_at": "2026-12-25T09:25:53Z"
+  },
+  "audio/activity/u1-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 195884,
+    "updated_at": "2026-12-25T09:25:53Z"
+  },
+  "audio/activity/u1-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 156332,
+    "updated_at": "2026-12-25T09:26:57Z"
+  },
+  "audio/activity/u1-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 161708,
+    "updated_at": "2026-12-25T09:26:57Z"
+  },
+  "audio/activity/u2-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 160172,
+    "updated_at": "2026-12-25T09:26:57Z"
+  },
+  "audio/activity/u2-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 181484,
+    "updated_at": "2026-12-25T09:26:57Z"
+  },
+  "audio/activity/u2-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 140204,
+    "updated_at": "2026-12-25T09:29:10Z"
+  },
+  "audio/activity/u3-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 133868,
+    "updated_at": "2026-12-25T09:29:10Z"
+  },
+  "audio/activity/u3-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 139628,
+    "updated_at": "2026-12-25T09:29:10Z"
+  },
+  "audio/activity/u3-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 151532,
+    "updated_at": "2026-12-25T09:29:10Z"
+  },
+  "audio/activity/u4-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 145772,
+    "updated_at": "2026-12-25T09:32:49Z"
+  },
+  "audio/activity/u4-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 171884,
+    "updated_at": "2026-12-25T09:32:49Z"
+  },
+  "audio/activity/u4-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 184748,
+    "updated_at": "2026-12-25T09:32:49Z"
+  },
+  "audio/activity/u5-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 140012,
+    "updated_at": "2026-12-25T09:32:49Z"
+  },
+  "audio/activity/u5-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 150764,
+    "updated_at": "2026-12-25T09:35:17Z"
+  },
+  "audio/activity/u5-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 136172,
+    "updated_at": "2026-12-25T09:35:17Z"
+  },
+  "audio/activity/u6-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 140396,
+    "updated_at": "2026-12-25T09:35:17Z"
+  },
+  "audio/activity/u6-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 193580,
+    "updated_at": "2026-12-25T09:35:17Z"
+  },
+  "audio/activity/u6-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 228140,
+    "updated_at": "2026-12-25T09:36:04Z"
+  },
+  "audio/activity/u7-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 159788,
+    "updated_at": "2026-12-25T09:36:04Z"
+  },
+  "audio/activity/u7-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 153260,
+    "updated_at": "2026-12-25T09:36:04Z"
+  },
+  "audio/activity/u7-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 178604,
+    "updated_at": "2026-12-25T09:36:04Z"
+  },
+  "audio/activity/u8-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 158828,
+    "updated_at": "2026-12-25T09:37:10Z"
+  },
+  "audio/activity/u8-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 178220,
+    "updated_at": "2026-12-25T09:37:10Z"
+  },
+  "audio/math_activity/u1-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 241580,
+    "updated_at": "2026-12-25T09:37:10Z"
+  },
+  "audio/math_activity/u1-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 290156,
+    "updated_at": "2026-12-25T09:37:10Z"
+  },
+  "audio/math_activity/u1-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 190124,
+    "updated_at": "2026-12-25T09:38:10Z"
+  },
+  "audio/math_activity/u1-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 197996,
+    "updated_at": "2026-12-25T09:38:10Z"
+  },
+  "audio/math_activity/u1-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 266348,
+    "updated_at": "2026-12-25T09:38:10Z"
+  },
+  "audio/math_activity/u1-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 271340,
+    "updated_at": "2026-12-25T09:38:10Z"
+  },
+  "audio/math_activity/u1-l7.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 209324,
+    "updated_at": "2026-12-25T09:39:02Z"
+  },
+  "audio/math_activity/u1-l8.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 241388,
+    "updated_at": "2026-12-25T09:39:02Z"
+  },
+  "audio/math_activity/u1-l9.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 165932,
+    "updated_at": "2026-12-25T09:39:02Z"
+  },
+  "audio/math_activity/u1-l10.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 230828,
+    "updated_at": "2026-12-25T09:39:02Z"
+  },
+  "audio/math_activity/u2-l11.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 200492,
+    "updated_at": "2026-12-25T09:42:42Z"
+  },
+  "audio/math_activity/u2-l12.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 191852,
+    "updated_at": "2026-12-25T09:42:42Z"
+  },
+  "audio/math_activity/u2-l13.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 174572,
+    "updated_at": "2026-12-25T09:42:42Z"
+  },
+  "audio/math_activity/u2-l14.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 228524,
+    "updated_at": "2026-12-25T09:42:42Z"
+  },
+  "audio/math_activity/u2-l15.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 221996,
+    "updated_at": "2026-12-25T09:44:05Z"
+  },
+  "audio/math_activity/u2-l16.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 226412,
+    "updated_at": "2026-12-25T09:44:05Z"
+  },
+  "audio/math_activity/u2-l17.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 213548,
+    "updated_at": "2026-12-25T09:44:05Z"
+  },
+  "audio/math_activity/u2-l18.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 176492,
+    "updated_at": "2026-12-25T09:44:05Z"
+  },
+  "audio/math_activity/u2-l19.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 203948,
+    "updated_at": "2026-12-25T09:47:00Z"
+  },
+  "audio/math_activity/u2-l20.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 231212,
+    "updated_at": "2026-12-25T09:47:00Z"
+  },
+  "audio/math_activity/u2-l21.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 175916,
+    "updated_at": "2026-12-25T09:47:00Z"
+  },
+  "audio/math_activity/u2-l22.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 169196,
+    "updated_at": "2026-12-25T09:47:00Z"
   }
 }
