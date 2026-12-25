@@ -1288,5 +1288,293 @@
     "voice": "Aoede",
     "bytes": 104876,
     "updated_at": "2026-12-24T10:10:17Z"
+  },
+  "audio/civic/u1-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 146156,
+    "updated_at": "2026-12-25T08:59:37Z"
+  },
+  "audio/civic/u1-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 124076,
+    "updated_at": "2026-12-25T08:59:37Z"
+  },
+  "audio/civic/u1-l7.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 127148,
+    "updated_at": "2026-12-25T08:59:37Z"
+  },
+  "audio/civic/u2-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 138668,
+    "updated_at": "2026-12-25T08:59:37Z"
+  },
+  "audio/civic/u2-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 120044,
+    "updated_at": "2026-12-25T09:00:53Z"
+  },
+  "audio/civic/u2-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 83564,
+    "updated_at": "2026-12-25T09:00:53Z"
+  },
+  "audio/civic/u2-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 90668,
+    "updated_at": "2026-12-25T09:00:53Z"
+  },
+  "audio/civic/u2-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 109484,
+    "updated_at": "2026-12-25T09:00:53Z"
+  },
+  "audio/civic/u2-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 119660,
+    "updated_at": "2026-12-25T09:01:50Z"
+  },
+  "audio/civic/u3-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 154796,
+    "updated_at": "2026-12-25T09:01:50Z"
+  },
+  "audio/civic/u3-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 99884,
+    "updated_at": "2026-12-25T09:01:50Z"
+  },
+  "audio/civic/u3-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 99500,
+    "updated_at": "2026-12-25T09:01:50Z"
+  },
+  "audio/civic/u3-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 85676,
+    "updated_at": "2026-12-25T09:03:02Z"
+  },
+  "audio/civic/u3-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 110828,
+    "updated_at": "2026-12-25T09:03:02Z"
+  },
+  "audio/civic/u3-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 110060,
+    "updated_at": "2026-12-25T09:03:02Z"
+  },
+  "audio/history_geo/u1-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 147308,
+    "updated_at": "2026-12-25T09:03:02Z"
+  },
+  "audio/history_geo/u1-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 135788,
+    "updated_at": "2026-12-25T09:06:08Z"
+  },
+  "audio/history_geo/u1-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 136940,
+    "updated_at": "2026-12-25T09:06:08Z"
+  },
+  "audio/history_geo/u1-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 164012,
+    "updated_at": "2026-12-25T09:06:08Z"
+  },
+  "audio/history_geo/u1-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 185708,
+    "updated_at": "2026-12-25T09:06:08Z"
+  },
+  "audio/history_geo/u1-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 136556,
+    "updated_at": "2026-12-25T09:07:26Z"
+  },
+  "audio/history_geo/u2-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 147500,
+    "updated_at": "2026-12-25T09:07:26Z"
+  },
+  "audio/history_geo/u2-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 157292,
+    "updated_at": "2026-12-25T09:07:26Z"
+  },
+  "audio/history_geo/u2-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 150572,
+    "updated_at": "2026-12-25T09:07:26Z"
+  },
+  "audio/history_geo/u2-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 207596,
+    "updated_at": "2026-12-25T09:08:10Z"
+  },
+  "audio/history_geo/u2-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 155948,
+    "updated_at": "2026-12-25T09:08:10Z"
+  },
+  "audio/history_geo/u2-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 114860,
+    "updated_at": "2026-12-25T09:08:10Z"
+  },
+  "audio/history_geo/u3-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 165740,
+    "updated_at": "2026-12-25T09:08:10Z"
+  },
+  "audio/history_geo/u3-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 170924,
+    "updated_at": "2026-12-25T09:12:37Z"
+  },
+  "audio/history_geo/u3-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 168044,
+    "updated_at": "2026-12-25T09:12:37Z"
+  },
+  "audio/history_geo/u3-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 163244,
+    "updated_at": "2026-12-25T09:12:37Z"
+  },
+  "audio/history_geo/u3-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 182636,
+    "updated_at": "2026-12-25T09:12:37Z"
+  },
+  "audio/history_geo/u3-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 133100,
+    "updated_at": "2026-12-25T09:13:31Z"
+  },
+  "audio/history_geo/u4-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 137324,
+    "updated_at": "2026-12-25T09:13:31Z"
+  },
+  "audio/history_geo/u4-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 168236,
+    "updated_at": "2026-12-25T09:13:31Z"
+  },
+  "audio/history_geo/u4-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 112364,
+    "updated_at": "2026-12-25T09:13:31Z"
+  },
+  "audio/history_geo/u4-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 150764,
+    "updated_at": "2026-12-25T09:14:30Z"
+  },
+  "audio/history_geo/u4-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 128108,
+    "updated_at": "2026-12-25T09:14:30Z"
+  },
+  "audio/history_geo/u4-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 139052,
+    "updated_at": "2026-12-25T09:14:30Z"
+  },
+  "audio/history_geo/u5-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 184940,
+    "updated_at": "2026-12-25T09:14:30Z"
+  },
+  "audio/history_geo/u5-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 143084,
+    "updated_at": "2026-12-25T09:18:49Z"
+  },
+  "audio/history_geo/u5-l3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 155564,
+    "updated_at": "2026-12-25T09:18:49Z"
+  },
+  "audio/history_geo/u5-l4.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 163628,
+    "updated_at": "2026-12-25T09:18:49Z"
+  },
+  "audio/history_geo/u5-l5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 191276,
+    "updated_at": "2026-12-25T09:18:49Z"
+  },
+  "audio/history_geo/u5-l6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 149996,
+    "updated_at": "2026-12-25T09:20:30Z"
+  },
+  "audio/history_geo/u5-l7.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 139052,
+    "updated_at": "2026-12-25T09:20:30Z"
+  },
+  "audio/history_geo/u6-l1.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 200876,
+    "updated_at": "2026-12-25T09:20:30Z"
+  },
+  "audio/history_geo/u6-l2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 188780,
+    "updated_at": "2026-12-25T09:20:30Z"
   }
 }
