@@ -2584,5 +2584,293 @@
     "voice": "Aoede",
     "bytes": 13292,
     "updated_at": "2026-12-26T09:18:40Z"
+  },
+  "audio/words/ar/dfa81bd58cb2.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 17132,
+    "updated_at": "2026-12-26T09:19:13Z"
+  },
+  "audio/words/ar/815595716d07.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 14444,
+    "updated_at": "2026-12-26T09:19:13Z"
+  },
+  "audio/words/ar/0a5860982d03.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 13484,
+    "updated_at": "2026-12-26T09:19:13Z"
+  },
+  "audio/words/ar/c6aec9bfd4cf.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 14444,
+    "updated_at": "2026-12-26T09:19:13Z"
+  },
+  "audio/words/ar/5fad7f658d38.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 12908,
+    "updated_at": "2026-12-26T09:19:13Z"
+  },
+  "audio/words/ar/9f9cfca071d3.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 15404,
+    "updated_at": "2026-12-26T09:19:13Z"
+  },
+  "audio/words/ar/1fd6a1e9f025.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 13868,
+    "updated_at": "2026-12-26T09:19:13Z"
+  },
+  "audio/words/ar/ecfd82209a50.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 54572,
+    "updated_at": "2026-12-26T09:19:13Z"
+  },
+  "audio/words/ar/6bc1382d92b8.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 13484,
+    "updated_at": "2026-12-26T09:19:29Z"
+  },
+  "audio/words/ar/9e224f0a88ea.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 17900,
+    "updated_at": "2026-12-26T09:19:29Z"
+  },
+  "audio/words/ar/8364afb15241.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 15596,
+    "updated_at": "2026-12-26T09:19:29Z"
+  },
+  "audio/words/ar/1923845df286.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 9836,
+    "updated_at": "2026-12-26T09:19:29Z"
+  },
+  "audio/words/ar/2e5f828b834a.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 10796,
+    "updated_at": "2026-12-26T09:19:29Z"
+  },
+  "audio/words/ar/0b7ad179130e.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 10220,
+    "updated_at": "2026-12-26T09:19:29Z"
+  },
+  "audio/words/ar/8c97fb1e80bb.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 11948,
+    "updated_at": "2026-12-26T09:19:29Z"
+  },
+  "audio/words/ar/2a0f0d88e7db.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 23468,
+    "updated_at": "2026-12-26T09:19:29Z"
+  },
+  "audio/words/ar/2805eef9fd5b.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 15212,
+    "updated_at": "2026-12-26T09:20:07Z"
+  },
+  "audio/words/ar/57edcb53dd5d.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 13100,
+    "updated_at": "2026-12-26T09:20:07Z"
+  },
+  "audio/words/ar/8d0be570daae.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 11756,
+    "updated_at": "2026-12-26T09:20:07Z"
+  },
+  "audio/words/ar/10bfccddd64c.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 12908,
+    "updated_at": "2026-12-26T09:20:07Z"
+  },
+  "audio/words/ar/858fde3e3e5c.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 14636,
+    "updated_at": "2026-12-26T09:20:07Z"
+  },
+  "audio/words/ar/67f18286f608.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 12524,
+    "updated_at": "2026-12-26T09:20:07Z"
+  },
+  "audio/words/ar/c632796b6b86.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 23084,
+    "updated_at": "2026-12-26T09:20:07Z"
+  },
+  "audio/words/ar/b32bd67b952e.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 33068,
+    "updated_at": "2026-12-26T09:20:07Z"
+  },
+  "audio/words/ar/118a8248ebe5.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 14444,
+    "updated_at": "2026-12-26T09:23:20Z"
+  },
+  "audio/words/ar/f536bf147a47.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 12908,
+    "updated_at": "2026-12-26T09:23:20Z"
+  },
+  "audio/words/ar/164f89518a5c.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 15788,
+    "updated_at": "2026-12-26T09:23:20Z"
+  },
+  "audio/words/ar/c13d2b84f40f.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 13676,
+    "updated_at": "2026-12-26T09:23:20Z"
+  },
+  "audio/words/ar/6335eaf76d24.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 12524,
+    "updated_at": "2026-12-26T09:23:20Z"
+  },
+  "audio/words/ar/03709af6985e.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 20012,
+    "updated_at": "2026-12-26T09:23:20Z"
+  },
+  "audio/words/ar/81f4a499ded6.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 15404,
+    "updated_at": "2026-12-26T09:23:20Z"
+  },
+  "audio/words/ar/34077bd1b4ba.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 47852,
+    "updated_at": "2026-12-26T09:23:20Z"
+  },
+  "audio/words/ar/d163e3a3f949.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 12524,
+    "updated_at": "2026-12-26T09:23:38Z"
+  },
+  "audio/words/ar/88cdcefaa76f.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 13676,
+    "updated_at": "2026-12-26T09:23:38Z"
+  },
+  "audio/words/ar/f6e8dd3e7f0a.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 12908,
+    "updated_at": "2026-12-26T09:23:38Z"
+  },
+  "audio/words/ar/ee9466b68295.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 17132,
+    "updated_at": "2026-12-26T09:23:38Z"
+  },
+  "audio/words/ar/593eca15a887.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 15212,
+    "updated_at": "2026-12-26T09:23:38Z"
+  },
+  "audio/words/ar/ba02af66ed0e.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 15404,
+    "updated_at": "2026-12-26T09:23:38Z"
+  },
+  "audio/words/ar/c3ae5e2d8507.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 11180,
+    "updated_at": "2026-12-26T09:23:38Z"
+  },
+  "audio/words/ar/175766ba8408.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 20972,
+    "updated_at": "2026-12-26T09:23:38Z"
+  },
+  "audio/words/ar/aadc40d66da8.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 14252,
+    "updated_at": "2026-12-26T09:25:02Z"
+  },
+  "audio/words/ar/f80b56dca455.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 13868,
+    "updated_at": "2026-12-26T09:25:02Z"
+  },
+  "audio/words/ar/675185a515f8.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 24812,
+    "updated_at": "2026-12-26T09:25:02Z"
+  },
+  "audio/words/ar/44629a87bd1d.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 12332,
+    "updated_at": "2026-12-26T09:25:02Z"
+  },
+  "audio/words/ar/4561ca4c1575.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 12332,
+    "updated_at": "2026-12-26T09:25:02Z"
+  },
+  "audio/words/ar/34f01f67ca3b.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 25772,
+    "updated_at": "2026-12-26T09:25:02Z"
+  },
+  "audio/words/ar/c5dda1bf110b.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 14444,
+    "updated_at": "2026-12-26T09:25:02Z"
+  },
+  "audio/words/ar/7c26561688ad.mp3": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice": "Aoede",
+    "bytes": 19628,
+    "updated_at": "2026-12-26T09:25:02Z"
   }
 }
